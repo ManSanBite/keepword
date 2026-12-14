@@ -1,0 +1,13 @@
+LICENSE NOT CHOSEN YET
+
+All rights reserved until a license is chosen.
+
+The license depends on which keyboard base the app is built on:
+
+- HeliBoard  -> GPL-3.0. The full GPL-3.0 text replaces this file, and the
+                repository becomes public before the app is released.
+- FlorisBoard -> Apache-2.0 base. This project may stay closed source (keep
+                FlorisBoard's Apache-2.0 notices for the code taken from it).
+
+The cloud word helper in cloud/ is a separate program and can stay private
+either way.

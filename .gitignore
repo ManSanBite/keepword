@@ -1,0 +1,44 @@
+# Gradle / Android
+.gradle/
+build/
+/local.properties
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+/app/release/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.kotlin/
+.navigation/
+
+# Signing keys and secrets: never commit these
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+.env
+.env.*
+!.env.example
+service-account*.json
+
+# Cloud (Firebase / Node)
+node_modules/
+cloud/functions/lib/
+.firebase/
+firebase-debug*.log
+*.log
+
+# Python (matching score script, classifier training)
+__pycache__/
+.venv/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
