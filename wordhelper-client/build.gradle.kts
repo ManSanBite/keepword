@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace = "org.learningkeyboard.wordhelper"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 26

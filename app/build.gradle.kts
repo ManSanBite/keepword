@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "org.learningkeyboard.app"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         // Working name only. Change once the app name is chosen.

@@ -9,7 +9,7 @@ Plugin, let Dependabot's monthly pull request do it instead, so CI checks it fir
 |---|---|---|
 | Android Studio | Rabbit 3 (2026.2.3) or newer, stable channel | Editor, emulator, profiler, network inspector |
 | JDK | 21 (the one bundled with Android Studio is fine) | Runs Gradle. AGP 9.5 needs at least JDK 17 |
-| Android SDK Platform | API 36 (compileSdk and targetSdk) | Install from SDK Manager |
+| Android SDK Platform | API 37 (compileSdk) and API 36 (targetSdk) | Install both from SDK Manager |
 | Android SDK Build-Tools | 36.0.0 or newer | Required by AGP 9.5 |
 | Gradle | 9.6.0, via the wrapper (`./gradlew`) | Do not install Gradle yourself |
 | Git | any recent version | |
@@ -18,7 +18,7 @@ Plugin, let Dependabot's monthly pull request do it instead, so CI checks it fir
 | Python | 3.12+ | Later: matching score script and classifier training (Phase 2) |
 
 Project settings already in the build: Kotlin 2.4.20 (built into AGP 9.5.3), Jetpack Compose
-BOM 2026.09.00, minSdk 26 (Android 8.0), Java 17 bytecode.
+BOM 2026.09.00, compileSdk 37, targetSdk 36, minSdk 26 (Android 8.0), Java 17 bytecode.
 
 ## First run
 
