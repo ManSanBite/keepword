@@ -13,7 +13,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
 
@@ -27,10 +27,22 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
-      - name: Unit tests, lint and debug APK
-        run: ./gradlew --stacktrace testDebugUnitTest lintDebug assembleDebug
+      # HeliBoard's own tests and lint are skipped here: upstream runs them, and its tests
+      # need the special "runTests" variant. Our modules get the full checks.
+      - name: Unit tests, lint and debug APKs
+        run: >
+          ./gradlew --stacktrace
+          testDebugUnitTest lintDebug assembleDebug
+          -x :keyboard:testDebugUnitTest -x :keyboard:lintDebug
 
-      - name: Upload debug APK
+      - name: Upload keyboard debug APK
+        uses: actions/upload-artifact@v5
+        with:
+          name: keyboard-debug
+          path: keyboard/app/build/outputs/apk/debug/*.apk
+          retention-days: 14
+
+      - name: Upload companion app debug APK
         uses: actions/upload-artifact@v5
         with:
           name: app-debug

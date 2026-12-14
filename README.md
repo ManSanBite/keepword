@@ -15,10 +15,9 @@ Launch languages: Arabic and English. The app is free.
 
 ## Status
 
-Phase 0 (setup). The project skeleton, CI and the cloud folder are in place.
-**Waiting on one decision:** the keyboard base, HeliBoard (GPL-3.0, code must be public) or
-FlorisBoard (Apache-2.0, code can stay closed, about one more month of work).
-See [keyboard/README.md](keyboard/README.md). The repository is private until then.
+Phase 0 (setup). The keyboard is built on [HeliBoard](https://github.com/HeliBorg/HeliBoard)
+(chosen 2026-12-14), imported into `keyboard/`. Project skeleton, CI and the cloud folder are
+in place. How we change and update HeliBoard: [docs/heliboard.md](docs/heliboard.md).
 
 ## Repository layout
 
@@ -28,7 +27,7 @@ See [keyboard/README.md](keyboard/README.md). The repository is private until th
 | `learning/` | Matching engine (steps 1 to 3). No network code, ever |
 | `words/` | Saved words, details and use counts (Room database in Phase 1) |
 | `wordhelper-client/` | The only module that talks to the cloud |
-| `keyboard/` | The keyboard fork, added once the base is chosen |
+| `keyboard/` | HeliBoard, the keyboard itself (Gradle module `:keyboard`). Small hooks only |
 | `cloud/` | Firebase function that prepares each saved word's details, with a Firestore cache |
 | `tools/` | Build checks, such as the network rule below |
 | `docs/` | [Local development setup](docs/dev-setup.md) |
@@ -47,4 +46,7 @@ Only `wordhelper-client` may use the network, and it only ever sends a saved wor
 
 ## License
 
-Not chosen yet; it depends on the keyboard base. See [LICENSE](LICENSE).
+GPL-3.0, because the app is built on HeliBoard. See [LICENSE](LICENSE). The repository is
+private during early development and must be made public before the app is released.
+HeliBoard's notices are in `keyboard/` (including Apache-2.0 for the AOSP code it comes from).
+The cloud word helper in `cloud/` is a separate program.

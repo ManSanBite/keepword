@@ -11,6 +11,11 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // HeliBoard's color picker comes from JitPack; allow only that group.
+        maven {
+            url = uri("https://jitpack.io")
+            content { includeGroup("com.github.skydoves") }
+        }
     }
 }
 
@@ -25,5 +30,7 @@ include(":words")
 // The ONLY module allowed to talk to the cloud word helper
 include(":wordhelper-client")
 
-// The keyboard itself (HeliBoard or FlorisBoard fork) is added as ":keyboard"
-// once the base is chosen. See keyboard/README.md.
+// The keyboard itself: HeliBoard (GPL-3.0), imported with git subtree into keyboard/.
+// Keep changes inside keyboard/ small so upstream updates merge easily (see docs/heliboard.md).
+include(":keyboard")
+project(":keyboard").projectDir = file("keyboard/app")

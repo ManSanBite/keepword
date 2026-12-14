@@ -11,6 +11,7 @@ Plugin, let Dependabot's monthly pull request do it instead, so CI checks it fir
 | JDK | 21 (the one bundled with Android Studio is fine) | Runs Gradle. AGP 9.5 needs at least JDK 17 |
 | Android SDK Platform | API 37 (compileSdk) and API 36 (targetSdk) | Install both from SDK Manager |
 | Android SDK Build-Tools | 36.0.0 or newer | Required by AGP 9.5 |
+| Android NDK | 28.0.13004108 (installed automatically by Gradle) | HeliBoard's C++ dictionary code |
 | Gradle | 9.6.0, via the wrapper (`./gradlew`) | Do not install Gradle yourself |
 | Git | any recent version | |
 | Node.js | 22 LTS | Only for the cloud word helper in `cloud/` |
@@ -42,7 +43,9 @@ BOM 2026.09.00, compileSdk 37, targetSdk 36, minSdk 26 (Android 8.0), Java 17 by
 
 ## Testing the keyboard on a phone
 
-Once the keyboard module exists (after the base is chosen), install the debug APK, then on the
+Build the keyboard with `./gradlew :keyboard:assembleDebug` (the first build also downloads the
+Android NDK, which HeliBoard needs for its C++ dictionary code). Install
+`keyboard/app/build/outputs/apk/debug/*.apk`, then on the
 phone open **Settings > System > Keyboard > On-screen keyboard > Manage keyboards**, turn the
 keyboard on, and pick it with the keyboard switch button while typing. Use a real phone for
 typing tests: the emulator does not show how typing feels.

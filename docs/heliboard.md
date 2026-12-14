@@ -1,0 +1,56 @@
+# Working with HeliBoard
+
+The keyboard is built on [HeliBoard](https://github.com/HeliBorg/HeliBoard) (GPL-3.0),
+imported into `keyboard/` with `git subtree`. Gradle sees `keyboard/app` as the `:keyboard`
+module. HeliBoard's own root files in `keyboard/` (its `settings.gradle`, wrapper, fastlane)
+are kept only so upstream updates merge cleanly; they are not used by our build.
+
+Imported version: 4.3-beta2, upstream commit `106386356f0f` (2026-11-15).
+
+## Rules for changing HeliBoard code
+
+1. Put new logic in our own modules (`learning`, `words`, `wordhelper-client`, `app`), not in
+   `keyboard/`. The keyboard only gets small hooks that call into them.
+2. Mark every change inside `keyboard/` with a `// learning-keyboard:` comment, so it is easy
+   to find when an upstream update conflicts.
+3. Never add network code to `keyboard/`. CI fails if you do (`tools/check-network-usage.sh`).
+
+Changes made so far inside `keyboard/`:
+- `keyboard/app/build.gradle.kts`: plugin versions come from our root build, and the module
+  depends on `:learning` and `:words`.
+
+## Taking an upstream update
+
+```bash
+git subtree pull --prefix=keyboard https://github.com/HeliBorg/HeliBoard main --squash
+```
+Then build, fix any conflicts in the `learning-keyboard:` spots, and run the app on a phone.
+
+## Where to hook in (Phase 1)
+
+| What we need | Where in HeliBoard (`keyboard/app/src/main/java/helium314/keyboard/latin/`) |
+|---|---|
+| Get the current sentence while typing | `inputlogic/InputLogic.java` (text before the cursor, word being composed) |
+| Add our saved word to the suggestions | `suggestions/Suggest.kt`, `getSuggestedWords(...)` |
+| Show the soft highlight in the bar | `suggestions/SuggestionStripView.kt`, `setSuggestions(...)` |
+| Know the user tapped our word (count a use) | `LatinIME.java`, `pickSuggestionManually(...)` |
+| The keyboard service itself | `LatinIME.java` (`InputMethodService`) |
+
+## Not changed yet (decide when the app name is chosen)
+
+- App id is still `helium314.keyboard` (debug: `helium314.keyboard.debug`), so our debug build
+  replaces a HeliBoard debug build on the same phone, but installs next to the normal HeliBoard.
+  Rebranding means changing the app id, the provider authorities in
+  `keyboard/app/src/*/res/values/clip_provider.xml` and `gesture_data.xml`, the app name and
+  the icon (the icon is CC BY-SA 4.0, so we will make our own).
+- The companion app (`app/`) is still a separate APK. Plan: turn it into a library that the
+  keyboard includes, so users install one app.
+
+## Licensing
+
+- The whole app is GPL-3.0 (see `LICENSE`). Before the app is published, the full source code
+  must be public, for example by making this repository public.
+- `keyboard/LICENSE-Apache-2.0` (from AOSP) and `keyboard/LICENSE-CC-BY-SA-4.0` (HeliBoard icon)
+  stay in place. Keep HeliBoard's copyright notices.
+- The cloud word helper (`cloud/`) is a separate program and can stay private.
+- Swipe typing needs a closed-source library the user adds themselves; we must not ship it.

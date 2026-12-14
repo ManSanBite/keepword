@@ -2,8 +2,9 @@ import com.android.build.api.variant.ApplicationVariant
 
 plugins {
     id("com.android.application")
-    kotlin("plugin.serialization") version "2.4.0"
-    kotlin("plugin.compose") version "2.4.0"
+    // learning-keyboard: plugin versions come from the root build (gradle/libs.versions.toml)
+    kotlin("plugin.serialization")
+    kotlin("plugin.compose")
 }
 
 android {
@@ -116,6 +117,10 @@ android {
 }
 
 dependencies {
+    // learning-keyboard: our own modules (matching engine and saved words)
+    implementation(project(":learning"))
+    implementation(project(":words"))
+
     // androidx
     implementation("androidx.core:core-ktx:1.17.0") // 1.18.0 requires minSdk 23
     implementation("androidx.recyclerview:recyclerview:1.4.0")
