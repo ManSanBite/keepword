@@ -31,6 +31,7 @@ android {
             isJniDebuggable = false
         }
         create("nouserlib") { // same as release, but does not allow the user to provide a library
+            matchingFallbacks += "release" // learning-keyboard: our library modules only have debug/release
             isMinifyEnabled = true
             isShrinkResources = false
             isDebuggable = false
@@ -44,10 +45,12 @@ android {
             applicationIdSuffix = ".debug"
         }
         create("runTests") { // build variant for running tests on CI that skips tests known to fail
+            matchingFallbacks += "debug" // learning-keyboard
             isMinifyEnabled = false
             isJniDebuggable = false
         }
         create("debugNoMinify") { // for faster builds in IDE
+            matchingFallbacks += "debug" // learning-keyboard
             isDebuggable = true
             isMinifyEnabled = false
             isJniDebuggable = false

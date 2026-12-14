@@ -17,7 +17,7 @@ Imported version: 4.3-beta2, upstream commit `106386356f0f` (2026-11-15).
 
 Changes made so far inside `keyboard/`:
 - `keyboard/app/build.gradle.kts`: plugin versions come from our root build, and the module
-  depends on `:learning` and `:words`.
+  depends on `:learning` and `:words`, and its extra build types fall back to our modules' debug/release.
 
 ## Taking an upstream update
 
