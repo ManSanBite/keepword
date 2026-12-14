@@ -24,8 +24,8 @@ BOM 2026.09.00, minSdk 26 (Android 8.0), Java 17 bytecode.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/ManSanBite/learning-keyboard.git
-   cd learning-keyboard
+   git clone https://github.com/ManSanBite/learning-keyboard-.git
+   cd learning-keyboard-
    ```
 2. Open the folder in Android Studio (File > Open). Let it sync Gradle. If it asks for a
    missing SDK, accept the install.
