@@ -265,9 +265,10 @@ val colorPrefsAndResIds = listOf(
     KeyboardTheme.COLOR_GESTURE to R.string.select_color_gesture,
 )
 
+// learning-keyboard: key-borders default comes from Defaults (was a hard-coded false)
 private fun getColorPrefsToHideInitially(prefs: SharedPreferences): List<String> {
     return listOf(KeyboardTheme.COLOR_SUGGESTION_TEXT, KeyboardTheme.COLOR_SPACEBAR_TEXT, KeyboardTheme.COLOR_GESTURE) +
-            if (prefs.getBoolean(Settings.PREF_THEME_KEY_BORDERS, false)) listOf(KeyboardTheme.COLOR_SPACEBAR_TEXT)
+            if (prefs.getBoolean(Settings.PREF_THEME_KEY_BORDERS, Defaults.PREF_THEME_KEY_BORDERS)) listOf(KeyboardTheme.COLOR_SPACEBAR_TEXT)
             else listOf(KeyboardTheme.COLOR_FUNCTIONAL_KEYS)
 }
 

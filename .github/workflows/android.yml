@@ -27,6 +27,12 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
+      - name: Restore shared debug signing key
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then echo "$DEBUG_KEYSTORE_BASE64" | base64 -d > debug.keystore; else echo "No DEBUG_KEYSTORE_BASE64 secret; using this runner's own debug key"; fi
+
       # HeliBoard's own tests and lint are skipped here: upstream runs them, and its tests
       # need the special "runTests" variant. Our modules get the full checks.
       - name: Unit tests, lint and debug APKs

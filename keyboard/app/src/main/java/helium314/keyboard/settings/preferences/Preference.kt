@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings.preferences
 
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.foundation.layout.widthIn
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -92,7 +94,10 @@ fun Preference(
                 ),
                 LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant
             ) {
+                // learning-keyboard: cap the value at 40% of the screen width, so a long value
+                // (like a long list entry) can't push the setting's name off the screen.
                 Row(
+                    modifier = Modifier.widthIn(max = (LocalConfiguration.current.screenWidthDp * 0.4f).dp),
                     horizontalArrangement = Arrangement.spacedBy(
                         space = 8.dp,
                         alignment = Alignment.End

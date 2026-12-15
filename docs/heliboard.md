@@ -16,6 +16,11 @@ Imported version: 4.3-beta2, upstream commit `106386356f0f` (2026-11-15).
 3. Never add network code to `keyboard/`. CI fails if you do (`tools/check-network-usage.sh`).
 
 Changes made so far inside `keyboard/`:
+- `App.kt`: `Settings.init` runs before the parallel startup jobs (fixes a startup crash).
+- `Preference.kt`: a setting's value is capped at 40% of the screen width, so long values don't push the name off screen.
+- `Defaults.kt`: key borders, vibration and emoji key on; clipboard history kept 60 minutes.
+- `MainSettingsScreen.kt`: HeliBoard's gesture data collection screen is hidden (`SHOW_HELIBOARD_GESTURE_DATA`, also checked in `SettingsActivity.kt` for its reminder dialog).
+- `ColorsScreen.kt`: reads the key-borders default from `Defaults` instead of a hard-coded `false`.
 - `keyboard/app/build.gradle.kts`: plugin versions come from our root build, and the module
   depends on `:learning` and `:words`, and its extra build types fall back to our modules' debug/release.
 
