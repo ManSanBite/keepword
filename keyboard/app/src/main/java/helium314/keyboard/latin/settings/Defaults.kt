@@ -48,7 +48,7 @@ object Defaults {
     fun PREF_ICON_STYLE(prefs: SharedPreferences) = prefs.getString(Settings.PREF_THEME_STYLE, PREF_THEME_STYLE)!!
     const val PREF_ACCENT_SHIFTED_ICON = false
     const val PREF_THEME_COLORS = KeyboardTheme.THEME_LIGHT
-    const val PREF_THEME_COLORS_NIGHT = KeyboardTheme.THEME_DARK
+    const val PREF_THEME_COLORS_NIGHT = KeyboardTheme.THEME_DARKER // learning-keyboard: in "dark" the keys are almost the background colour, so they look merged
     const val PREF_THEME_KEY_BORDERS = true // learning-keyboard: Gboard and Samsung show key shapes
     @JvmField
     val PREF_THEME_DAY_NIGHT = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
