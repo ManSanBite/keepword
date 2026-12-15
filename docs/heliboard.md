@@ -19,6 +19,7 @@ Changes made so far inside `keyboard/`:
 - `App.kt`: `Settings.init` runs before the parallel startup jobs (fixes a startup crash).
 - `Preference.kt`: a setting's value can take at most part of the row, so long values don't push the name off screen.
 - `Defaults.kt`: key borders, vibration and emoji key on; clipboard history kept 60 minutes.
+- `build.gradle.kts`: debug builds are signed with the shared `debug.keystore` in the repo root.
 - `MainSettingsScreen.kt`: HeliBoard's gesture data collection screen is hidden.
 - `keyboard/app/build.gradle.kts`: plugin versions come from our root build, and the module
   depends on `:learning` and `:words`, and its extra build types fall back to our modules' debug/release.
