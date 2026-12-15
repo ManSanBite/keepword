@@ -16,11 +16,14 @@ import androidx.core.content.edit
 import helium314.keyboard.keyboard.KeyboardActionListener.SwipeAction
 import helium314.keyboard.keyboard.KeyboardSwitcher
 import helium314.keyboard.latin.R
+import helium314.keyboard.latin.RichInputMethodManager
+import helium314.keyboard.latin.learning.SystemSubtypes
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.prefs
 import helium314.keyboard.settings.dialogs.ListPickerDialog
 import helium314.keyboard.settings.preferences.Preference
+import helium314.keyboard.settings.preferences.SwitchPreference
 
 enum class LanguageSwitch(val title: Int) {
     GLOBE_KEY(R.string.learning_language_switch_globe),
@@ -71,4 +74,19 @@ fun LanguageSwitchPreference() {
             description = stringResource(R.string.learning_language_switch_summary),
         )
     }
+}
+
+/** Android 14+ only: lets Android's own keyboard button switch between the enabled languages. */
+@Composable
+fun SystemLanguagesPreference() {
+    if (!SystemSubtypes.supported) return
+    SwitchPreference(
+        name = stringResource(R.string.learning_system_languages),
+        key = SystemSubtypes.PREF,
+        default = SystemSubtypes.DEFAULT,
+        description = stringResource(R.string.learning_system_languages_summary),
+        onCheckedChange = {
+            if (RichInputMethodManager.isInitialized()) RichInputMethodManager.getInstance().refreshSubtypeCaches()
+        },
+    )
 }

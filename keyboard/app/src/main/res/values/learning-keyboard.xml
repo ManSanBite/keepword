@@ -25,4 +25,6 @@
     <string name="learning_language_switch_globe">Globe key next to the space bar</string>
     <string name="learning_language_switch_space_swipe">Swipe the space bar left or right</string>
     <string name="learning_language_switch_long_press">Long-press the space bar only</string>
+    <string name="learning_system_languages">Languages on Android\'s keyboard button</string>
+    <string name="learning_system_languages_summary">Android\'s button under the keyboard switches your languages. Turn off if the keyboard acts up.</string>
 </resources>
