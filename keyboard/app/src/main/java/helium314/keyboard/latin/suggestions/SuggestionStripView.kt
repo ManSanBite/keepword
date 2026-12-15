@@ -68,6 +68,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import helium314.keyboard.latin.learning.QuickSave
 import helium314.keyboard.latin.learning.QuickSaveCandidate
+import helium314.keyboard.latin.learning.ReplacementOffer
 
 @SuppressLint("InflateParams")
 class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int) :
@@ -82,6 +83,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         fun removeSuggestion(word: String?)
         fun removeExternalSuggestions()
         fun onSwipeDownOnToolbar()
+        // learning-keyboard: the user tapped a saved word offered in place of a typed word
+        fun replaceWithSavedWord(offer: ReplacementOffer)
     }
 
     private val moreSuggestionsContainer: View
@@ -91,6 +94,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     private val originalWordBackgrounds = HashMap<TextView, Drawable?>()
     private var quickSaveCandidate: QuickSaveCandidate? = null
     private var showingSavedFeedback = false
+    private var replacementOffer: ReplacementOffer? = null
     private val dividerViews = ArrayList<View>()
 
     init {
@@ -260,6 +264,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         isExternalSuggestionVisible = false
         updateKeys()
         applySavedWordHighlights() // learning-keyboard
+        applyReplacementOffer() // learning-keyboard
         updateQuickSaveVisibility() // learning-keyboard
     }
 
@@ -361,9 +366,31 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             context, suggestedWords, suggestionsStrip, this
         )
         applySavedWordHighlights()
+        applyReplacementOffer()
     }
 
-    /** Shows the learner's saved words in their own color among the normal suggestions. */
+    /** A saved word to offer in place of a typed word, or null. Call before [setSuggestions]. */
+    fun setReplacementOffer(offer: ReplacementOffer?) {
+        replacementOffer = offer
+    }
+
+    /**
+     * Shows the replacement offer in the first suggestion slot (the side away from the save button),
+     * with the saved-word color. The middle slot, which space bar autocorrect uses, is left alone.
+     */
+    private fun applyReplacementOffer() {
+        val offer = replacementOffer ?: return
+        if (isExternalSuggestionVisible || suggestedWords is PunctuationSuggestions) return
+        val slot = wordViews.firstOrNull { it.parent === suggestionsStrip } ?: return
+        if (slot === wordViews.getOrNull(layoutHelper.centerPositionInStrip())) return // only one word shown
+        slot.text = offer.replacement
+        slot.contentDescription = offer.replacement
+        slot.tag = offer
+        slot.isEnabled = true
+        slot.setTextColor(Settings.getValues().mColors.get(ColorType.SUGGESTED_WORD))
+        slot.background = savedWordBackground(originalWordBackgrounds[slot])
+    }
+ in their own color among the normal suggestions. */
     private fun applySavedWordHighlights() {
         val store = QuickSave.store(context)
         for (wordView in wordViews) {
@@ -444,6 +471,10 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             setToolbarVisibility(toolbarContainer.visibility != VISIBLE)
         }
 
+        if (tag is ReplacementOffer) { // learning-keyboard
+            listener.replaceWithSavedWord(tag)
+            return
+        }
         // tag for word views is set in SuggestionStripLayoutHelper (setupWordViewsTextAndColor, layoutPunctuationSuggestions)
         if (tag is Int) {
             if (tag >= suggestedWords.size) {

@@ -27,6 +27,13 @@ Changes made so far inside `keyboard/`:
 - `res/layout/suggestions_strip.xml`: the quick-save button view, between the suggestions and the pinned keys.
 - `res/values/learning-keyboard.xml` (new, ours): strings and sizes for the learning features.
 - `DictionaryFacilitator.java` / `DictionaryFacilitatorImpl.kt`: `getMainDictionaryFrequency(word)`.
+- `latin/learning/Replacement.kt` (new, ours): offers a saved word in place of the word just typed,
+  in the right grammar form, using `learning/WordReplacer.kt` and the WordNet thesaurus in
+  `learning/src/main/assets/learning/` (built by `tools/build_thesaurus.py`).
+- `LatinIME.java`: asks `Replacement` for an offer next to `QuickSave`, and `replaceWithSavedWord(...)`
+  swaps the word in the text (new method of `SuggestionStripView.Listener`).
+- `suggestions/SuggestionStripView.kt`: shows the offer in the first suggestion slot, in the saved-word color;
+  `SuggestionStripLayoutHelper.java`: `centerPositionInStrip()`.
 
 ## Taking an upstream update
 

@@ -154,6 +154,11 @@ final class SuggestionStripLayoutHelper {
         return mMaxMoreSuggestionsRow;
     }
 
+    // learning-keyboard: the slot that space bar autocorrect uses
+    public int centerPositionInStrip() {
+        return mCenterPositionInStrip;
+    }
+
     private int getMoreSuggestionsHeight() {
         return mMaxMoreSuggestionsRow * mMoreSuggestionsRowHeight + mMoreSuggestionsBottomGap;
     }

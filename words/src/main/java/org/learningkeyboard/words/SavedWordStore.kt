@@ -23,6 +23,14 @@ class SavedWordStore private constructor(context: Context) {
     private val io: ExecutorService = Executors.newSingleThreadExecutor()
 
     @Volatile private var keys: Set<String> = emptySet()
+        set(value) { field = value; version++ }
+
+    /** Goes up whenever the saved words change, so callers can rebuild what they derive from them. */
+    @Volatile var version = 0
+        private set
+
+    /** The saved words (lowercase). Fast, safe on the UI thread. */
+    fun snapshot(): Set<String> = keys
 
     init {
         io.execute { keys = loadKeys() }

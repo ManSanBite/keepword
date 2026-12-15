@@ -49,9 +49,12 @@ import helium314.keyboard.latin.common.ColorType;
 import helium314.keyboard.latin.common.Constants;
 import helium314.keyboard.latin.common.InputPointers;
 import helium314.keyboard.latin.define.DebugFlags;
+import helium314.keyboard.latin.dictionary.Dictionary; // learning-keyboard
 import helium314.keyboard.latin.dictionary.history.UserHistoryDictUtils;
 import helium314.keyboard.latin.inputlogic.InputLogic;
 import helium314.keyboard.latin.learning.QuickSave; // learning-keyboard
+import helium314.keyboard.latin.learning.Replacement; // learning-keyboard
+import helium314.keyboard.latin.learning.ReplacementOffer; // learning-keyboard
 import helium314.keyboard.latin.settings.Settings;
 import helium314.keyboard.latin.settings.SettingsSubtype;
 import helium314.keyboard.latin.settings.SettingsValues;
@@ -1331,6 +1334,10 @@ public class LatinIME extends InputMethodService implements
             mSuggestionStripView.setQuickSaveCandidate(QuickSave.candidateFor(this,
                     mInputLogic.mLastComposedWord, mDictionaryFacilitator,
                     currentSettingsValues.mIncognitoModeEnabled || currentSettingsValues.mInputAttributes.mIsPasswordField));
+            // learning-keyboard: offer a saved word in place of the word just typed
+            mSuggestionStripView.setReplacementOffer(Replacement.offerFor(this, suggestedWords,
+                    mInputLogic.mLastComposedWord, mInputLogic.mConnection, mDictionaryFacilitator,
+                    currentSettingsValues.mIncognitoModeEnabled || currentSettingsValues.mInputAttributes.mIsPasswordField));
             mSuggestionStripView.setSuggestions(suggestedWords,
                     mRichImm.getCurrentSubtype().isRtlSubtype());
             // Auto hide the toolbar if dictionary suggestions are available
@@ -1370,6 +1377,33 @@ public class LatinIME extends InputMethodService implements
         InputTransaction completeInputTransaction = mInputLogic.onPickSuggestionManually(
                 mSettings.getCurrent(), suggestionInfo, mKeyboardSwitcher.getKeyboardCapsMode(), mHandler);
         updateStateAfterInputTransaction(completeInputTransaction);
+    }
+
+    // learning-keyboard: put the saved word in place of the typed word
+    @Override
+    public void replaceWithSavedWord(final ReplacementOffer offer) {
+        if (offer.isComposing()) {
+            // the word is still being typed: pick the saved word like a normal suggestion
+            pickSuggestionManually(new SuggestedWordInfo(offer.getReplacement(), "", Integer.MAX_VALUE,
+                    SuggestedWordInfo.KIND_CORRECTION, Dictionary.DICTIONARY_USER_TYPED,
+                    SuggestedWordInfo.NOT_AN_INDEX, SuggestedWordInfo.NOT_A_CONFIDENCE, null));
+            if (!offer.getReplacement().equalsIgnoreCase(offer.getSavedWord()))
+                QuickSave.store(this).recordUse(offer.getSavedWord());
+            return;
+        }
+        // the word was finished: swap it in the text, keeping the space after it
+        final RichInputConnection connection = mInputLogic.mConnection;
+        final String expected = offer.getTyped() + offer.getSeparator();
+        final CharSequence before = connection.getTextBeforeCursor(expected.length(), 0);
+        if (before != null && expected.contentEquals(before)) {
+            connection.beginBatchEdit();
+            connection.deleteTextBeforeCursor(expected.length());
+            connection.commitText(offer.getReplacement() + offer.getSeparator(), 1);
+            connection.endBatchEdit();
+            mInputLogic.mLastComposedWord = LastComposedWord.NOT_A_COMPOSED_WORD;
+            QuickSave.store(this).recordUse(offer.getSavedWord());
+        }
+        setNeutralSuggestionStrip();
     }
 
     /**
