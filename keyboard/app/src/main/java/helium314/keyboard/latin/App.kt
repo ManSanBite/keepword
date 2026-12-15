@@ -27,6 +27,10 @@ class App : Application() {
         app = this
         val ctx: Context = this
         DebugFlags.init(this) // needed by several other inits, so do it first
+        // learning-keyboard: Settings must be ready before SubtypeSettings.init, which reads
+        // Settings.isTablet through SettingsSubtype's defaults. In parallel it raced and crashed
+        // the app on a fresh start ("keeps stopping"). Settings.init only stores the context.
+        Settings.init(ctx)
 
         val scope = CoroutineScope(Dispatchers.Default)
         // other inits can be in parallel, except what depends on SubtypeSettings
@@ -37,7 +41,6 @@ class App : Application() {
                 checkVersionUpgrade(ctx)
             },
             scope.launch { FoldableUtils.init(ctx) },
-            scope.launch { Settings.init(ctx) },
             // upgrade toolbar on every debug apk start because we may work on adding a new toolbar key
             scope.launch { if (BuildConfig.DEBUG) upgradeToolbarPrefs(prefs()) },
             scope.launch { transferOldPinnedClips(ctx) }, // todo: remove in a few months, maybe end 2026
