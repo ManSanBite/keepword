@@ -64,6 +64,8 @@ object DictionaryFactory {
         DictionaryInfoUtils.getAssetsDictionaryList(context)
             // file name is <type>_<language tag>.dict
             ?.groupBy { it.substringBefore("_") }
+            // learning-keyboard: bundled emoji dicts follow the emoji suggestions setting, like added ones
+            ?.filterKeys { useEmojiDict || it != Dictionary.TYPE_EMOJI }
             ?.forEach { (dictType, dicts) ->
                 if (cachedDicts.any { it.name == "$dictType.dict" })
                     return@forEach // dictionary is already extracted (can't be old because of cleanup on upgrade)
