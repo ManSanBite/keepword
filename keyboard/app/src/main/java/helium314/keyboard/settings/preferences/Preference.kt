@@ -92,7 +92,10 @@ fun Preference(
                 ),
                 LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant
             ) {
+                // learning-keyboard: cap the value's width, so a long value (like a long list
+                // entry) can't push the setting's name off the screen or squeeze it to nothing.
                 Row(
+                    modifier = Modifier.weight(0.6f, fill = false),
                     horizontalArrangement = Arrangement.spacedBy(
                         space = 8.dp,
                         alignment = Alignment.End
