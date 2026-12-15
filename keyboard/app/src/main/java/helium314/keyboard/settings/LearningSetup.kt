@@ -26,9 +26,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.content.edit
 import helium314.keyboard.latin.BuildConfig
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.common.LocaleUtils.constructLocale
+import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.locale
 import helium314.keyboard.latin.utils.JniUtils
@@ -50,6 +52,8 @@ object LearningSetup {
             SubtypeSettings.getEnabledSubtypes(true).forEach { SubtypeSettings.addEnabledSubtype(prefs, it) }
         val arabic = SubtypeSettings.getResourceSubtypesForLocale(ARABIC.constructLocale()).firstOrNull() ?: return
         SubtypeSettings.addEnabledSubtype(prefs, arabic)
+        // Learners switch between the two languages often, so show the globe key.
+        prefs.edit { putBoolean(Settings.PREF_SHOW_LANGUAGE_SWITCH_KEY, true) }
     }
 }
 
@@ -74,17 +78,17 @@ fun LearningSetupExtraSteps(background: Color, tint: Color) {
         }
     }
     if (arabicAdded)
-        ActionRow(stringResource(R.string.lk_setup_arabic_added), R.drawable.ic_setup_check, null)
+        ActionRow(stringResource(R.string.learning_setup_arabic_added), R.drawable.ic_setup_check, null)
     else if (!LearningSetup.isArabicKeyboardEnabled())
-        ActionRow(stringResource(R.string.lk_setup_add_arabic), R.drawable.ic_settings_languages) {
+        ActionRow(stringResource(R.string.learning_setup_add_arabic), R.drawable.ic_settings_languages) {
             LearningSetup.addArabicKeyboard(ctx)
             arabicAdded = true
         }
     if (BuildConfig.BUILD_TYPE != "nouserlib") {
         if (JniUtils.sHaveGestureLib)
-            ActionRow(stringResource(R.string.lk_setup_swipe_typing_on), R.drawable.ic_setup_check, null)
+            ActionRow(stringResource(R.string.learning_setup_swipe_typing_on), R.drawable.ic_setup_check, null)
         else
-            ActionRow(stringResource(R.string.lk_setup_swipe_typing), R.drawable.ic_settings_gesture) { showGestureDialog = true }
+            ActionRow(stringResource(R.string.learning_setup_swipe_typing), R.drawable.ic_settings_gesture) { showGestureDialog = true }
         LoadGestureLibDialogs(showGestureDialog) { showGestureDialog = false }
     }
 }

@@ -57,7 +57,7 @@ fun BasicSettingsScreen(
     }
     SearchSettingsScreen(
         onClickBack = onClickBack,
-        title = stringResource(R.string.lk_basic_settings_title),
+        title = stringResource(R.string.learning_basic_settings_title),
         settings = emptyList(),
     ) {
         Scaffold(contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)) { innerPadding ->
@@ -72,8 +72,8 @@ fun BasicSettingsScreen(
                     if (key != null) SettingsActivity.settingsContainer[key]?.Preference()
                 }
                 Preference(
-                    name = stringResource(R.string.lk_more_settings),
-                    description = stringResource(R.string.lk_more_settings_summary),
+                    name = stringResource(R.string.learning_more_settings),
+                    description = stringResource(R.string.learning_more_settings_summary),
                     onClick = onClickMore,
                     icon = R.drawable.ic_settings_advanced
                 ) { NextScreenIcon() }

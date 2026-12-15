@@ -24,9 +24,8 @@ Changes made so far inside `keyboard/`:
 - Settings start on our short `screens/BasicSettingsScreen.kt`; HeliBoard's full list moved to the
   `MoreSettings` route (`SettingsNavHost.kt`).
 - Setup wizard: `WelcomeWizard.kt` calls `LearningSetupExtraSteps` (`settings/LearningSetup.kt`) on its
-  last step, to add the Arabic keyboard and turn on swipe typing. `LoadGestureLibPreference.kt` was split
+  last step, to add the Arabic keyboard (and show the globe key) and turn on swipe typing. `LoadGestureLibPreference.kt` was split
   so its dialogs (`LoadGestureLibDialogs`) can be reused there.
-- Our strings are in `res/values/learning_keyboard_strings.xml` (prefix `lk_`).
 - `keyboard/app/build.gradle.kts`: plugin versions come from our root build, and the module
   depends on `:learning` and `:words`, and its extra build types fall back to our modules' debug/release.
 - `latin/learning/QuickSave.kt` (new, ours): decides when to show the "+ word" quick-save button,
