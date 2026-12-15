@@ -55,7 +55,8 @@ object QuickSave {
      */
     @JvmStatic
     fun candidateFor(
-        context: Context, last: LastComposedWord, facilitator: DictionaryFacilitator, noLearning: Boolean
+        context: Context, last: LastComposedWord, facilitator: DictionaryFacilitator, noLearning: Boolean,
+        countUses: Boolean,
     ): QuickSaveCandidate? {
         if (last === lastSeen) return current?.takeUnless { it.handled }
         // muted by what was typed, so an ignored fix for a typo does not mute the correct word
@@ -67,8 +68,8 @@ object QuickSave {
             return null
         }
         val store = store(context)
-        // a finished saved word is a real use of it
-        store.recordUse(committed)
+        // a finished saved word is a real use of it (not counted where the text box asks not to learn)
+        if (countUses) store.recordUse(committed)
         current = try {
             decide(committed, facilitator, store)
         } catch (e: Exception) {
