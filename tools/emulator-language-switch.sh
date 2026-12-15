@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Temporary check: with English + Arabic enabled in the keyboard, does Android's keyboard button
+# Temporary check (all subtypes registered): with English + Arabic enabled in the keyboard, does Android's keyboard button
 # under the keyboard appear, and does its picker list both languages?
 set -u
 OUT=preview

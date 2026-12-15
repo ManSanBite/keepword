@@ -9,7 +9,6 @@ import android.view.inputmethod.InputMethodInfo
 import android.view.inputmethod.InputMethodManager
 import android.view.inputmethod.InputMethodSubtype
 import helium314.keyboard.latin.utils.Log
-import helium314.keyboard.latin.utils.SubtypeUtilsAdditional
 
 object SystemSubtypes {
     private const val TAG = "SystemSubtypes"
@@ -25,9 +24,10 @@ object SystemSubtypes {
         val ids = enabled.map { it.hashCode() }.sorted()
         if (ids == lastSynced) return
         try {
-            // Built-in layouts are in method.xml. Custom layouts are only known to Android as "additional" subtypes.
+            // The manifest only declares a placeholder subtype (method_dummy.xml), so Android knows
+            // our languages only once they are added as "additional" subtypes.
             @Suppress("DEPRECATION")
-            imm.setAdditionalInputMethodSubtypes(ime.id, enabled.filter { SubtypeUtilsAdditional.isAdditionalSubtype(it) }.toTypedArray())
+            imm.setAdditionalInputMethodSubtypes(ime.id, enabled.toTypedArray())
             imm.setExplicitlyEnabledInputMethodSubtypes(ime.id, ids.toIntArray())
             lastSynced = ids
         } catch (e: Exception) {
