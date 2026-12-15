@@ -1,0 +1,143 @@
+--- query-services
+3 services found:
+  Service #0:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    ServiceInfo:
+      name=com.android.inputmethod.latin.LatinIME
+      packageName=com.google.android.inputmethod.latin
+      labelRes=0x7f1402e5 nonLocalizedLabel=null icon=0x0 banner=0x0
+      enabled=true exported=true directBootAware=true
+      permission=android.permission.BIND_INPUT_METHOD
+      flags=0x0
+      ApplicationInfo:
+        name=com.google.android.apps.inputmethod.latin.ImeLatinApp
+        packageName=com.google.android.inputmethod.latin
+        labelRes=0x7f1402e5 nonLocalizedLabel=null icon=0x7f110003 banner=0x0
+        className=com.google.android.apps.inputmethod.latin.ImeLatinApp
+        processName=com.google.android.inputmethod.latin
+        taskAffinity=null
+        uid=10142 flags=0x20cabe45 privateFlags=0x8c081110 theme=0x7f150013
+        requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+        sourceDir=/product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk
+        resourceDirs=[/product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk, /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+        overlayPaths=[/product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk, /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+        seinfo=default:targetSdkVersion=33
+        seinfoUser=:complete
+        dataDir=/data/user/0/com.google.android.inputmethod.latin
+        deviceProtectedDataDir=/data/user_de/0/com.google.android.inputmethod.latin
+        credentialProtectedDataDir=/data/user/0/com.google.android.inputmethod.latin
+        sharedLibraryFiles=[/system_ext/framework/androidx.window.extensions.jar, /system_ext/framework/androidx.window.sidecar.jar]
+        enabled=true minSdkVersion=23 targetSdkVersion=33 versionCode=99078520 targetSandboxVersion=1
+        supportsRtl=true
+        fullBackupContent=true
+        crossProfile=true
+        HiddenApiEnforcementPolicy=2
+        usesNonSdkApi=false
+        allowsPlaybackCapture=true
+        nativeHeapZeroInitialized=0
+        enableOnBackInvokedCallback=false
+        createTimestamp=79764
+  Service #1:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    ServiceInfo:
+      name=com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService
+      packageName=com.google.android.tts
+      labelRes=0x7f14014b nonLocalizedLabel=null icon=0x0 banner=0x0
+      enabled=true exported=true directBootAware=false
+      permission=android.permission.BIND_INPUT_METHOD
+      flags=0x0
+      ApplicationInfo:
+        name=com.google.android.apps.speech.tts.googletts.GoogleTTSRoot_Application
+        packageName=com.google.android.tts
+        labelRes=0x7f14002a nonLocalizedLabel=null icon=0x7f110001 banner=0x0
+        className=com.google.android.apps.speech.tts.googletts.GoogleTTSRoot_Application
+        processName=com.google.android.tts
+        taskAffinity=null
+        uid=10147 flags=0x24cbbe45 privateFlags=0x8c081100 theme=0x7f150225
+        requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+        sourceDir=/product/app/GoogleTTS/GoogleTTS.apk
+        resourceDirs=[/product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk, /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+        overlayPaths=[/product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk, /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+        seinfo=default:targetSdkVersion=33
+        seinfoUser=:complete
+        dataDir=/data/user/0/com.google.android.tts
+        deviceProtectedDataDir=/data/user_de/0/com.google.android.tts
+        credentialProtectedDataDir=/data/user/0/com.google.android.tts
+        sharedLibraryFiles=[/system_ext/framework/androidx.window.extensions.jar, /system_ext/framework/androidx.window.sidecar.jar]
+        enabled=true minSdkVersion=26 targetSdkVersion=33 versionCode=210411863 targetSandboxVersion=1
+        supportsRtl=true
+        fullBackupContent=@xml/2132213763
+        dataExtractionRules=@xml/2132213764
+        crossProfile=false
+        HiddenApiEnforcementPolicy=2
+        usesNonSdkApi=false
+        allowsPlaybackCapture=true
+        nativeHeapZeroInitialized=0
+        enableOnBackInvokedCallback=false
+        createTimestamp=79764
+  Service #2:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    ServiceInfo:
+      name=helium314.keyboard.latin.LatinIME
+      packageName=helium314.keyboard.debug
+      labelRes=0x7f0e008c nonLocalizedLabel=null icon=0x0 banner=0x0
+      enabled=true exported=true directBootAware=true
+      permission=android.permission.BIND_INPUT_METHOD
+      flags=0x0
+      ApplicationInfo:
+        name=helium314.keyboard.latin.App
+        packageName=helium314.keyboard.debug
+        labelRes=0x7f0e008c nonLocalizedLabel=null icon=0x7f0d0001 banner=0x0
+        className=helium314.keyboard.latin.App
+        processName=helium314.keyboard.debug
+        taskAffinity=helium314.keyboard.debug
+        uid=10192 flags=0x30e8be46 privateFlags=0x8c001100 theme=0x0
+        requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+        sourceDir=/data/app/~~JdL8wPEEKuX1Bq-ClVMecg==/helium314.keyboard.debug-7-3gmlml8IvLvAtzu5rHUQ==/base.apk
+        resourceDirs=[/product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk, /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+        overlayPaths=[/product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk, /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+        seinfo=default:targetSdkVersion=37
+        seinfoUser=:complete
+        dataDir=/data/user/0/helium314.keyboard.debug
+        deviceProtectedDataDir=/data/user_de/0/helium314.keyboard.debug
+        credentialProtectedDataDir=/data/user/0/helium314.keyboard.debug
+        enabled=true minSdkVersion=21 targetSdkVersion=37 versionCode=4301 targetSandboxVersion=1
+        supportsRtl=true
+        fullBackupContent=true
+        crossProfile=false
+        HiddenApiEnforcementPolicy=2
+        usesNonSdkApi=false
+        allowsPlaybackCapture=true
+        nativeHeapZeroInitialized=0
+        localeConfigRes=0x7f110005
+        enableOnBackInvokedCallback=true
+        createTimestamp=79764
+--- package services
+      android.view.InputMethod:
+        1575673 helium314.keyboard.debug/helium314.keyboard.latin.LatinIME filter e790930 permission android.permission.BIND_INPUT_METHOD
+          Action: "android.view.InputMethod"
+      android.service.textservice.SpellCheckerService:
+        575b9a9 helium314.keyboard.debug/helium314.keyboard.latin.spellcheck.AndroidSpellCheckerService filter 367bb2e permission android.permission.BIND_TEXT_SERVICE
+          Action: "android.service.textservice.SpellCheckerService"
+--- ime list -a
+com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService
+--- logcat
+12-15 12:13:44.810   527   527 I SystemServiceManager: Starting com.android.server.inputmethod.InputMethodManagerService$Lifecycle
+12-15 12:13:58.382   527   527 D SystemServerTiming: OnBootPhase_480_com.android.server.inputmethod.InputMethodManagerService$Lifecycle
+12-15 12:13:58.382   527   527 V SystemServerTiming: OnBootPhase_480_com.android.server.inputmethod.InputMethodManagerService$Lifecycle took to complete: 0ms
+12-15 12:13:58.493   527   527 D SystemServerTiming: OnBootPhase_500_com.android.server.inputmethod.InputMethodManagerService$Lifecycle
+12-15 12:13:58.493   527   527 V SystemServerTiming: OnBootPhase_500_com.android.server.inputmethod.InputMethodManagerService$Lifecycle took to complete: 0ms
+12-15 12:13:58.860   527   527 D SystemServerTiming: OnBootPhase_520_com.android.server.inputmethod.InputMethodManagerService$Lifecycle
+12-15 12:13:58.860   527   527 V SystemServerTiming: OnBootPhase_520_com.android.server.inputmethod.InputMethodManagerService$Lifecycle took to complete: 0ms
+12-15 12:13:58.959   527   527 D SystemServerTiming: OnBootPhase_550_com.android.server.inputmethod.InputMethodManagerService$Lifecycle
+12-15 12:13:58.964   527   527 V SystemServerTiming: OnBootPhase_550_com.android.server.inputmethod.InputMethodManagerService$Lifecycle took to complete: 5ms
+12-15 12:14:00.376   527   527 D SystemServerTiming: OnBootPhase_600_com.android.server.inputmethod.InputMethodManagerService$Lifecycle
+12-15 12:14:00.376   527   527 V SystemServerTiming: OnBootPhase_600_com.android.server.inputmethod.InputMethodManagerService$Lifecycle took to complete: 0ms
+12-15 12:14:01.287   527   527 D SystemServerTimingAsync: ssm.onStartUser-0_com.android.server.inputmethod.InputMethodManagerService$Lifecycle
+12-15 12:14:01.287   527   527 V SystemServerTimingAsync: ssm.onStartUser-0_com.android.server.inputmethod.InputMethodManagerService$Lifecycle took to complete: 0ms
+12-15 12:14:07.808   527   559 D ActivityManagerTiming: OnBootPhase_1000_com.android.server.inputmethod.InputMethodManagerService$Lifecycle
+12-15 12:14:07.808   527   559 V ActivityManagerTiming: OnBootPhase_1000_com.android.server.inputmethod.InputMethodManagerService$Lifecycle took to complete: 0ms
+12-15 12:14:08.659   527   567 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.inputmethod.InputMethodManagerService$Lifecycle
+12-15 12:14:08.659   527   567 V SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.inputmethod.InputMethodManagerService$Lifecycle took to complete: 1ms
+12-15 12:14:08.766   527   650 W InputMethodManagerService: Illegal subtype state: old subtype = null, new subtype = android.view.inputmethod.InputMethodSubtype@70bfcd7e
