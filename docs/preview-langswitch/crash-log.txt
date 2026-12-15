@@ -1,0 +1,53 @@
+--------- beginning of crash
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: FATAL EXCEPTION: Blocking Thread #3
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: Process: com.google.android.gm, PID: 2589
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: android.os.RemoteException: The com.google.android.gms.auth.accounts provider is not available.
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at qwz.k(PG:7)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at aaaa.a(PG:4)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at zxe.g(PG:9)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at zxa.invokeSuspend(PG:4)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at zxa.invoke(PG:2)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at zxc.invokeSuspend(PG:3)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at bbcd.resumeWith(PG:5)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at bbjb.run(PG:8)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at bbjo.k(PG:15)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at bbej.t(PG:10)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at bbej.w(PG:2)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at kle.apply(PG:29)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at aemz.a(PG:17)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at avfd.a(PG:3)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at avep.c(PG:2)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at aver.run(PG:9)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at yqa.run(PG:1)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at wvy.run(PG:9)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1012)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	at yqd.run(PG:6)
+12-15 11:57:57.078  2589  3041 E AndroidRuntime: 	Suppressed: bbiz: [bbku{Cancelling}@f2d3465, ErrorLogging[avgy@754453a[ypr@d555eb[Running, pool size = 12, active threads = 8, queued tasks = 0, completed tasks = 38]]]]
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: FATAL EXCEPTION: Blocking Thread #7
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: Process: com.google.android.gm, PID: 3467
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: android.os.RemoteException: The com.google.android.gms.auth.accounts provider is not available.
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at qwz.k(PG:7)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at aaaa.a(PG:4)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at zxe.g(PG:9)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at zxa.invokeSuspend(PG:4)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at zxa.invoke(PG:2)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at zxc.invokeSuspend(PG:3)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at bbcd.resumeWith(PG:5)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at bbjb.run(PG:8)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at bbjo.k(PG:15)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at bbej.t(PG:10)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at bbej.w(PG:2)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at kle.apply(PG:29)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at aemz.a(PG:17)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at avfd.a(PG:3)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at avep.c(PG:2)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at aver.run(PG:9)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at yqa.run(PG:1)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at wvy.run(PG:9)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1012)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	at yqd.run(PG:6)
+12-15 11:58:08.291  3467  3666 E AndroidRuntime: 	Suppressed: bbiz: [bbku{Cancelling}@a67142e, ErrorLogging[avgy@f9dcbcf[ypr@b63095c[Running, pool size = 16, active threads = 8, queued tasks = 0, completed tasks = 39]]]]
