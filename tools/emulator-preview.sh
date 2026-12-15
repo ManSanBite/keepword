@@ -121,5 +121,7 @@ sleep 4
 shot keyboard-dark-mode
 adb shell cmd uimode night no
 
+adb logcat -d -b crash > "$OUT/crash-log.txt" || true
+adb logcat -d | grep -iE "AndroidRuntime|FATAL|helium314" | tail -300 > "$OUT/app-log.txt" || true
 rm -f "$OUT/.ui.xml"
 ls -la "$OUT"

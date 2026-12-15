@@ -66,7 +66,7 @@ jobs:
         if: always() && github.ref_type == 'branch' && startsWith(github.ref_name, 'claude/')
         run: |
           rm -rf docs/preview && mkdir -p docs/preview
-          cp preview/*.png preview/*.xml docs/preview/ 2>/dev/null || true
+          cp preview/*.png preview/*.xml preview/*.txt docs/preview/ 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/preview
