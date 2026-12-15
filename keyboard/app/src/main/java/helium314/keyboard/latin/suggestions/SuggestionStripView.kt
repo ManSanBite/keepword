@@ -525,6 +525,14 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
                 false
             }
         }
+        // learning-keyboard: long-press offers to save this suggestion with the "+ word" button
+        (wordView.tag as? Int)?.takeIf { it < suggestedWords.size && suggestedWords !is PunctuationSuggestions }?.let { index ->
+            val language = Settings.getValues().mLocale.language
+            QuickSave.candidateForSuggestion(context, suggestedWords.getWord(index), language)?.let {
+                setQuickSaveCandidate(it)
+                updateQuickSaveVisibility()
+            }
+        }
         if (DebugFlags.DEBUG_ENABLED && (isShowingMoreSuggestionPanel || !showMoreSuggestions())) {
             showSourceDict(wordView)
             return true

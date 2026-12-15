@@ -12,16 +12,17 @@ object QuickSaveRules {
     const val NOT_IN_DICTIONARY = -1
 
     /**
-     * Words at or above this frequency are everyday words (roughly the most common 2,000),
-     * so they are not offered. A first guess; tune it on a phone.
+     * Words at or above this frequency are everyday words, so they are not offered.
+     * In HeliBoard's English (US) dictionary, 126 is the frequency of the 3,000th most common
+     * word ("apartment"); "weather" (132) is not offered, "brilliant" (115) is.
      */
-    const val COMMON_WORD_MIN_FREQUENCY = 160
+    const val COMMON_WORD_MIN_FREQUENCY = 126
 
     /** Shortest word worth offering. */
     const val MIN_LENGTH = 3
 
-    /** A spelling fix may differ from what was typed by at most this many letters. */
-    const val MAX_FIX_DISTANCE = 2
+    /** A spelling fix may differ from what was typed by at most this many letters (more for long words). */
+    fun maxFixDistance(length: Int): Int = maxOf(2, (length + 1) / 3)
 
     /** After the button is ignored this many times for a word, that word is not offered again. */
     const val IGNORES_BEFORE_MUTE = 2
@@ -33,9 +34,29 @@ object QuickSaveRules {
         return word.all { it.isLetter() || it == '\'' || it == '’' || it == '-' }
     }
 
-    /** True for a name such as "Paris": capitalized, and only the capitalized form is a known word. */
-    fun looksLikeName(word: String, lowerCaseFrequency: Int): Boolean =
-        word.first().isUpperCase() && word.drop(1).any { it.isLowerCase() } && lowerCaseFrequency == NOT_IN_DICTIONARY
+    /**
+     * True for a name such as "Paris": capitalized, and the dictionary knows only the capitalized form.
+     * A capitalized typo such as "Briliant" is not a name: the dictionary knows neither form.
+     */
+    fun looksLikeName(word: String, frequency: Int, lowerCaseFrequency: Int): Boolean =
+        word.first().isUpperCase() && word.drop(1).any { it.isLowerCase() }
+            && frequency != NOT_IN_DICTIONARY && lowerCaseFrequency == NOT_IN_DICTIONARY
+
+    fun isArabic(word: String): Boolean = word.any { it in '\u0600'..'\u06FF' }
+
+    /** Arabic everyday and function words, never offered (there is no Arabic dictionary in the app yet). */
+    fun isCommonArabic(word: String): Boolean = TextNormalizer.normalize(word) in arabicCommonWords
+
+    private val arabicCommonWords: Set<String> = (
+        "في من على الى إلى عن مع هذا هذه ذلك تلك هو هي هم هن انا أنا انت أنت انتي أنتي نحن انتم أنتم " +
+        "كان كانت يكون تكون كانوا ليس ليست لم لن لا ما ماذا لماذا كيف متى اين أين اي أي كل بعض " +
+        "او أو ثم بل لكن لكن قد لقد ان أن إن انه أنه إنه الذي التي الذين اللي يا اذا إذا لو حتى " +
+        "عند عندي عندك عنده بين قبل بعد فوق تحت هنا هناك الان الآن اليوم امس أمس بكرة غدا غداً " +
+        "نعم لا ايوه اه آه طيب تمام شكرا شكراً مرحبا السلام عليكم وعليكم ان شاء الله الله الحمد لله " +
+        "و ف ب ل ك به بها بهم له لها لهم لي لك منه منها فيه فيها عليه عليها اني إني انك إنك " +
+        "جدا جداً كثير قليل شي شيء حاجة واحد اثنين كمان برضه بس مش مو هيك كده كذا ايش شو وين " +
+        "يعني والله ابي أبي ابغى أبغى عايز عاوز بدي اريد أريد"
+    ).split(' ').filter { it.isNotBlank() }.map { TextNormalizer.normalize(it) }.toSet()
 
     fun isCommon(frequency: Int): Boolean = frequency >= COMMON_WORD_MIN_FREQUENCY
 
@@ -50,7 +71,7 @@ object QuickSaveRules {
             .map { it.lowercase() }
             .filter { it != t && isWordShaped(it) }
             .filter { frequencyOf(it) != NOT_IN_DICTIONARY }
-            .firstOrNull { editDistance(t, it) <= MAX_FIX_DISTANCE }
+            .firstOrNull { editDistance(t, it) <= maxFixDistance(t.length) }
     }
 
     /** Levenshtein distance; swapping two neighbouring letters counts as one change. */

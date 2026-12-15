@@ -24,26 +24,40 @@ class QuickSaveRulesTest {
     }
 
     @Test fun names() {
-        assertTrue(QuickSaveRules.looksLikeName("Paris", NOT_IN_DICTIONARY))
-        assertFalse(QuickSaveRules.looksLikeName("Exhausted", 120))
-        assertFalse(QuickSaveRules.looksLikeName("NASA", NOT_IN_DICTIONARY))
-        assertFalse(QuickSaveRules.looksLikeName("exhausted", 120))
+        assertTrue(QuickSaveRules.looksLikeName("Paris", 150, NOT_IN_DICTIONARY))
+        assertFalse(QuickSaveRules.looksLikeName("Exhausted", NOT_IN_DICTIONARY, 120))
+        assertFalse(QuickSaveRules.looksLikeName("NASA", 150, NOT_IN_DICTIONARY))
+        assertFalse(QuickSaveRules.looksLikeName("exhausted", 120, 120))
+        // a capitalized typo is not a name
+        assertFalse(QuickSaveRules.looksLikeName("Briliant", NOT_IN_DICTIONARY, NOT_IN_DICTIONARY))
     }
 
     @Test fun commonWords() {
         assertTrue(QuickSaveRules.isCommon(222))
-        assertFalse(QuickSaveRules.isCommon(120))
+        assertTrue(QuickSaveRules.isCommon(132)) // weather
+        assertFalse(QuickSaveRules.isCommon(115)) // brilliant
         assertFalse(QuickSaveRules.isCommon(NOT_IN_DICTIONARY))
     }
 
     @Test fun fixesMisspelling() {
         assertEquals("exhausted", QuickSaveRules.pickSpellingFix("exausted", listOf("exausted", "exhausted"), frequencyOf))
         assertEquals("exhausted", QuickSaveRules.pickSpellingFix("Exhuasted", listOf("exhausted"), frequencyOf))
+        val longWords: (String) -> Int = { if (it == "misunderstanding") 97 else NOT_IN_DICTIONARY }
+        assertEquals("misunderstanding",
+            QuickSaveRules.pickSpellingFix("missudnstanding", listOf("misunderstanding"), longWords))
     }
 
     @Test fun noFixWhenTooFarOrUnknown() {
         assertNull(QuickSaveRules.pickSpellingFix("xyzzy", listOf("exhausted"), frequencyOf))
         assertNull(QuickSaveRules.pickSpellingFix("exausted", listOf("exausteds"), frequencyOf))
+    }
+
+    @Test fun arabicCommonWords() {
+        assertTrue(QuickSaveRules.isArabic("مرهق"))
+        assertFalse(QuickSaveRules.isArabic("tired"))
+        assertTrue(QuickSaveRules.isCommonArabic("في"))
+        assertTrue(QuickSaveRules.isCommonArabic("إن"))
+        assertFalse(QuickSaveRules.isCommonArabic("مرهق"))
     }
 
     @Test fun editDistanceCountsSwapAsOne() {

@@ -92,11 +92,17 @@ object QuickSave {
         val lower = word.lowercase(locale)
         if (store.contains(lower) || ignores.isMuted(lower)) return null
 
+        val language = locale.language.ifEmpty { "en" }
+        if (QuickSaveRules.isArabic(word)) {
+            // no Arabic dictionary in the app yet: skip everyday words, no spelling fix
+            if (QuickSaveRules.isCommonArabic(word)) return null
+            return QuickSaveCandidate(word, lower, isSpellingFix = false, needsSpellingCheck = false, "ar")
+        }
+
         val frequency = facilitator.getMainDictionaryFrequency(word)
         val lowerFrequency = if (lower == word) frequency else facilitator.getMainDictionaryFrequency(lower)
-        if (QuickSaveRules.looksLikeName(word, lowerFrequency)) return null
+        if (QuickSaveRules.looksLikeName(word, frequency, lowerFrequency)) return null
         val best = maxOf(frequency, lowerFrequency)
-        val language = locale.language.ifEmpty { "en" }
 
         if (best != QuickSaveRules.NOT_IN_DICTIONARY) {
             // a known word: offer it unless it is an everyday word
@@ -112,7 +118,20 @@ object QuickSave {
             if (store.contains(fix) || QuickSaveRules.isCommon(facilitator.getMainDictionaryFrequency(fix))) return null
             return QuickSaveCandidate(word, fix, isSpellingFix = true, needsSpellingCheck = false, language)
         }
-        return QuickSaveCandidate(word, lower, isSpellingFix = false, needsSpellingCheck = true, language)
+        // unknown and no fix found: most likely a typo, so never offer to save it
+        return null
+    }
+
+    /**
+     * Long-press on a suggestion: offer to save that word on purpose, even an everyday word.
+     * Returns null if it is already saved or is not a word.
+     */
+    @JvmStatic
+    fun candidateForSuggestion(context: Context, suggestion: String, language: String): QuickSaveCandidate? {
+        val word = suggestion.trim()
+        if (word.length < 2 || !word.all { it.isLetter() || it == '\'' || it == '’' || it == '-' }) return null
+        if (store(context).contains(word)) return null
+        return QuickSaveCandidate(word, word.lowercase(), isSpellingFix = false, needsSpellingCheck = false, language)
     }
 
     /** Asks the keyboard's own dictionaries for the best spelling, the same way its spell checker does. */
