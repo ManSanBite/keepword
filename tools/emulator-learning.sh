@@ -60,8 +60,8 @@ x=sys.stdin.read()
 for n in re.findall(r"<node [^>]*>", x):
     if "android.widget.EditText" in n:
         a,b,c,d=map(int,re.search(r"bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"",n).groups()); print((a+c)//2,(b+d)//2); break')
-echo "text box at: ${XY:-not found, tapping screen top}"
-adb shell input tap ${XY:-540 600}
+echo "text box at: ${XY:-not found, tapping the first name box}"
+adb shell input tap ${XY:-540 880}  # the "First name" box on a Pixel 6
 sleep 3
 shot keyboard-open
 

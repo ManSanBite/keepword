@@ -47,6 +47,35 @@ class QuickSaveRulesTest {
             QuickSaveRules.pickSpellingFix("missudnstanding", listOf("misunderstanding"), longWords))
     }
 
+    @Test fun prefersTheWordALearnerMeant() {
+        // frequencies from the app's English dictionary; the keyboard listed "porches" first
+        val dict = mapOf("porches" to 79, "purchase" to 131, "purchases" to 105, "perches" to 60, "punches" to 92)
+        val freq: (String) -> Int = { dict[it] ?: NOT_IN_DICTIONARY }
+        assertEquals("purchase", QuickSaveRules.pickSpellingFix("Purches", listOf("porches", "perches", "punches", "purchase"), freq))
+        val dict2 = mapOf("beautiful" to 129, "bountiful" to 70)
+        assertEquals("beautiful", QuickSaveRules.pickSpellingFix("beutiful", listOf("bountiful", "beautiful")) { dict2[it] ?: NOT_IN_DICTIONARY })
+        val dict3 = mapOf("receive" to 135, "relieve" to 110)
+        assertEquals("receive", QuickSaveRules.pickSpellingFix("recieve", listOf("relieve", "receive")) { dict3[it] ?: NOT_IN_DICTIONARY })
+        val dict4 = mapOf("exhausted" to 108, "existed" to 118, "weird" to 117, "wired" to 104)
+        val freq4: (String) -> Int = { dict4[it] ?: NOT_IN_DICTIONARY }
+        assertEquals("exhausted", QuickSaveRules.pickSpellingFix("exausted", listOf("existed", "exhausted"), freq4))
+        assertEquals("weird", QuickSaveRules.pickSpellingFix("wierd", listOf("wired", "weird"), freq4))
+    }
+
+    @Test fun neighbourKeys() {
+        assertTrue(QuickSaveRules.areNeighbourKeys('a', 'q'))
+        assertTrue(QuickSaveRules.areNeighbourKeys('a', 'w'))
+        assertTrue(QuickSaveRules.areNeighbourKeys('w', 's'))
+        assertTrue(QuickSaveRules.areNeighbourKeys('n', 'm'))
+        assertFalse(QuickSaveRules.areNeighbourKeys('a', 'e'))
+        assertFalse(QuickSaveRules.areNeighbourKeys('q', 'z'))
+    }
+
+    @Test fun onlyTheMostCommonWordsAreSkippedAsFixes() {
+        assertFalse(QuickSaveRules.isVeryCommon(131)) // purchase
+        assertTrue(QuickSaveRules.isVeryCommon(160)) // because
+    }
+
     @Test fun noFixWhenTooFarOrUnknown() {
         assertNull(QuickSaveRules.pickSpellingFix("xyzzy", listOf("exhausted"), frequencyOf))
         assertNull(QuickSaveRules.pickSpellingFix("exausted", listOf("exausteds"), frequencyOf))

@@ -116,7 +116,8 @@ object QuickSave {
         }
         val fix = findSpellingFix(lower, facilitator)
         if (fix != null) {
-            if (store.contains(fix) || QuickSaveRules.isCommon(facilitator.getMainDictionaryFrequency(fix))) return null
+            // a misspelling shows the word is still being learned, so only the most common words are skipped
+            if (store.contains(fix) || QuickSaveRules.isVeryCommon(facilitator.getMainDictionaryFrequency(fix))) return null
             return QuickSaveCandidate(word, fix, isSpellingFix = true, language)
         }
         // unknown and no fix found: most likely a typo, so never offer to save it
