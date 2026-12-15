@@ -42,6 +42,12 @@ PY
 clear_field() { adb shell input keyevent KEYCODE_MOVE_END; for i in $(seq 1 60); do adb shell input keyevent KEYCODE_DEL; done; sleep 1; }
 
 adb wait-for-device
+unzip -l keyboard/app/build/outputs/apk/debug/*.apk | grep -E "learning/|emoji_" || echo "no learning assets in the APK"
+# keep the screen on and unlocked for the whole test
+adb shell svc power stayon true
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell wm dismiss-keyguard
+adb shell settings put system screen_off_timeout 1800000
 pip3 install --quiet pillow 2>/dev/null || true
 adb install -r -g keyboard/app/build/outputs/apk/debug/*.apk || { echo "keyboard APK did not install"; exit 1; }
 adb shell ime enable "$IME_ID"
