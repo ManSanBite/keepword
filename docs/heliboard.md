@@ -18,6 +18,15 @@ Imported version: 4.3-beta2, upstream commit `106386356f0f` (2026-11-15).
 Changes made so far inside `keyboard/`:
 - `keyboard/app/build.gradle.kts`: plugin versions come from our root build, and the module
   depends on `:learning` and `:words`, and its extra build types fall back to our modules' debug/release.
+- `latin/learning/QuickSave.kt` (new, ours): decides when to show the "+ word" quick-save button,
+  finds the spelling fix, saves words and counts uses. Rules live in `learning/QuickSaveRules.kt`,
+  storage in `words/SavedWordStore.kt`.
+- `LatinIME.java` `setSuggestedWords(...)`: asks `QuickSave` for the word to offer before showing suggestions.
+- `suggestions/SuggestionStripView.kt`: the quick-save button (shown at the end of the bar), and
+  saved words drawn with a soft yellow background among the normal suggestions.
+- `res/layout/suggestions_strip.xml`: the quick-save button view, between the suggestions and the pinned keys.
+- `res/values/learning-keyboard.xml` (new, ours): strings and sizes for the learning features.
+- `DictionaryFacilitator.java` / `DictionaryFacilitatorImpl.kt`: `getMainDictionaryFrequency(word)`.
 
 ## Taking an upstream update
 

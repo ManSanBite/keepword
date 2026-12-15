@@ -51,6 +51,7 @@ import helium314.keyboard.latin.common.InputPointers;
 import helium314.keyboard.latin.define.DebugFlags;
 import helium314.keyboard.latin.dictionary.history.UserHistoryDictUtils;
 import helium314.keyboard.latin.inputlogic.InputLogic;
+import helium314.keyboard.latin.learning.QuickSave; // learning-keyboard
 import helium314.keyboard.latin.settings.Settings;
 import helium314.keyboard.latin.settings.SettingsSubtype;
 import helium314.keyboard.latin.settings.SettingsValues;
@@ -1326,6 +1327,10 @@ public class LatinIME extends InputMethodService implements
                 || currentSettingsValues.mInputAttributes.mApplicationSpecifiedCompletionOn
                 // We should clear the contextual strip if there is no suggestion from dictionaries.
                 || noSuggestionsFromDictionaries) {
+            // learning-keyboard: offer the "+ word" button for the word just finished
+            mSuggestionStripView.setQuickSaveCandidate(QuickSave.candidateFor(this,
+                    mInputLogic.mLastComposedWord, mDictionaryFacilitator,
+                    currentSettingsValues.mIncognitoModeEnabled || currentSettingsValues.mInputAttributes.mIsPasswordField));
             mSuggestionStripView.setSuggestions(suggestedWords,
                     mRichImm.getCurrentSubtype().isRtlSubtype());
             // Auto hide the toolbar if dictionary suggestions are available

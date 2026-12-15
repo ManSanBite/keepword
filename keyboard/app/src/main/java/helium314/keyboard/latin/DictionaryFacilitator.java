@@ -133,6 +133,12 @@ public interface DictionaryFacilitator {
 
     boolean isValidSpellingWord(final String word);
 
+    // learning-keyboard: frequency of the word in the main dictionaries (highest over all locales),
+    // or Dictionary.NOT_A_PROBABILITY if no main dictionary knows it. Used by the quick-save button.
+    default int getMainDictionaryFrequency(final String word) {
+        return helium314.keyboard.latin.dictionary.Dictionary.NOT_A_PROBABILITY;
+    }
+
     boolean isValidSuggestionWord(final String word);
 
     void clearUserHistoryDictionary(final Context context);
