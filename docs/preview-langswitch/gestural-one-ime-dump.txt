@@ -1,0 +1,4 @@
+          resourceDirs=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+          overlayPaths=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk, /data/resource-cache/com.android.systemui-neutral-mtkY.frro, /data/resource-cache/com.android.systemui-accent-8YNL.frro, /data/resource-cache/com.android.systemui-dynamic-nHRj.frro]
+          resourceDirs=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+          overlayPaths=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk, /data/resource-cache/com.android.systemui-neutral-mtkY.frro, /data/resource-cache/com.android.systemui-accent-8YNL.frro, /data/resource-cache/com.android.systemui-dynamic-nHRj.frro]
