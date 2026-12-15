@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="enabled_subtypes">ar&#167;KeyboardLayoutSet=MAIN:arabic;en-US&#167;KeyboardLayoutSet=MAIN:qwerty</string>
+    <int name="version_code" value="4301" />
+    <int name="emoji_max_sdk" value="35" />
+</map>

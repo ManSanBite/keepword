@@ -1,0 +1,194 @@
+--- query-services
+3 services found:
+  Service #0:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    ServiceInfo:
+      name=com.android.inputmethod.latin.LatinIME
+      packageName=com.google.android.inputmethod.latin
+      enabled=true exported=true directBootAware=true
+      permission=android.permission.BIND_INPUT_METHOD
+      flags=0x0
+      ApplicationInfo:
+        name=com.google.android.apps.inputmethod.latin.ImeLatinApp
+        packageName=com.google.android.inputmethod.latin
+        labelRes=0x7f14038f nonLocalizedLabel=null icon=0x7f110003 banner=0x0
+        className=com.google.android.apps.inputmethod.latin.ImeLatinApp
+        processName=com.google.android.inputmethod.latin
+        taskAffinity=com.google.android.inputmethod.latin
+        uid=10154 flags=0x20cabe45 privateFlags=0x8c881110 theme=0x7f15001e
+        requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+        sourceDir=/product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk
+        resourceDirs=[/product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk, /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+        overlayPaths=[/product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk, /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+        seinfo=default:targetSdkVersion=34:partition=product
+        seinfoUser=:complete
+        dataDir=/data/user/0/com.google.android.inputmethod.latin
+        deviceProtectedDataDir=/data/user_de/0/com.google.android.inputmethod.latin
+        credentialProtectedDataDir=/data/user/0/com.google.android.inputmethod.latin
+        sharedLibraryFiles=[/system_ext/framework/androidx.window.extensions.jar, /system_ext/framework/androidx.window.sidecar.jar]
+        enabled=true minSdkVersion=23 targetSdkVersion=34 versionCode=143544272 targetSandboxVersion=1
+        supportsRtl=true
+        fullBackupContent=true
+        crossProfile=true
+        HiddenApiEnforcementPolicy=2
+        usesNonSdkApi=false
+        allowsPlaybackCapture=true
+        gwpAsanMode=1
+        nativeHeapZeroInitialized=0
+        enableOnBackInvokedCallback=true
+        allowCrossUidActivitySwitchFromBelow=true
+        createTimestamp=99507
+  Service #1:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    ServiceInfo:
+      name=com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService
+      packageName=com.google.android.tts
+      labelRes=0x7f140145 nonLocalizedLabel=null icon=0x0 banner=0x0
+      enabled=true exported=true directBootAware=false
+      permission=android.permission.BIND_INPUT_METHOD
+      flags=0x0
+      ApplicationInfo:
+        name=com.google.android.apps.speech.tts.googletts.GoogleTTSRoot_Application
+        packageName=com.google.android.tts
+        labelRes=0x7f14002a nonLocalizedLabel=null icon=0x7f110001 banner=0x0
+        className=com.google.android.apps.speech.tts.googletts.GoogleTTSRoot_Application
+        processName=com.google.android.tts
+        taskAffinity=null
+        uid=10165 flags=0x24cbbe45 privateFlags=0x8c081100 theme=0x7f15022e
+        requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+        sourceDir=/product/app/GoogleTTS/GoogleTTS.apk
+        resourceDirs=[/product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk, /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+        overlayPaths=[/product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk, /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+        seinfo=default:targetSdkVersion=34:partition=product
+        seinfoUser=:complete
+        dataDir=/data/user/0/com.google.android.tts
+        deviceProtectedDataDir=/data/user_de/0/com.google.android.tts
+        credentialProtectedDataDir=/data/user/0/com.google.android.tts
+        sharedLibraryFiles=[/system_ext/framework/androidx.window.extensions.jar, /system_ext/framework/androidx.window.sidecar.jar]
+        enabled=true minSdkVersion=26 targetSdkVersion=34 versionCode=210476567 targetSandboxVersion=1
+        supportsRtl=true
+        fullBackupContent=@xml/2132213763
+        dataExtractionRules=@xml/2132213764
+        crossProfile=false
+        HiddenApiEnforcementPolicy=2
+        usesNonSdkApi=false
+        allowsPlaybackCapture=true
+        nativeHeapZeroInitialized=0
+        enableOnBackInvokedCallback=false
+        allowCrossUidActivitySwitchFromBelow=true
+        createTimestamp=99507
+  Service #2:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    ServiceInfo:
+      name=helium314.keyboard.latin.LatinIME
+      packageName=helium314.keyboard.debug
+      labelRes=0x7f0e008c nonLocalizedLabel=null icon=0x0 banner=0x0
+      enabled=true exported=true directBootAware=true
+      permission=android.permission.BIND_INPUT_METHOD
+      flags=0x0
+      ApplicationInfo:
+        name=helium314.keyboard.latin.App
+        packageName=helium314.keyboard.debug
+        labelRes=0x7f0e008c nonLocalizedLabel=null icon=0x7f0d0001 banner=0x0
+        className=helium314.keyboard.latin.App
+        processName=helium314.keyboard.debug
+        taskAffinity=helium314.keyboard.debug
+        uid=10209 flags=0x30e8be46 privateFlags=0x8c001100 theme=0x0
+        requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+        sourceDir=/data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.apk
+        resourceDirs=[/product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk, /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+        overlayPaths=[/product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk, /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+        seinfo=default:targetSdkVersion=37
+        seinfoUser=:complete
+        dataDir=/data/user/0/helium314.keyboard.debug
+        deviceProtectedDataDir=/data/user_de/0/helium314.keyboard.debug
+        credentialProtectedDataDir=/data/user/0/helium314.keyboard.debug
+        enabled=true minSdkVersion=21 targetSdkVersion=37 versionCode=4301 targetSandboxVersion=1
+        supportsRtl=true
+        fullBackupContent=true
+        crossProfile=false
+        HiddenApiEnforcementPolicy=2
+        usesNonSdkApi=false
+        allowsPlaybackCapture=true
+        nativeHeapZeroInitialized=0
+        localeConfigRes=0x7f110005
+        enableOnBackInvokedCallback=true
+        allowCrossUidActivitySwitchFromBelow=true
+        createTimestamp=99507
+--- package services
+      android.view.InputMethod:
+        9e1655d helium314.keyboard.debug/helium314.keyboard.latin.LatinIME filter 4c8aed2 permission android.permission.BIND_INPUT_METHOD
+          Action: "android.view.InputMethod"
+      android.service.textservice.SpellCheckerService:
+        7229ba3 helium314.keyboard.debug/helium314.keyboard.latin.spellcheck.AndroidSpellCheckerService filter 83a1ea0 permission android.permission.BIND_TEXT_SERVICE
+          Action: "android.service.textservice.SpellCheckerService"
+--- ime list -a
+com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService
+helium314.keyboard.debug/helium314.keyboard.latin.LatinIME
+com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+--- dumpsys input_method (ours)
+        mSubtypeNameOverride= mPkLanguageTag= mPkLayoutType= mSubtypeId=0 mSubtypeLocale= mSubtypeLanguageTag= mSubtypeMode=voice mIsAuxiliary=true mOverridesImplicitlyEnabledSubtype=true mIsAsciiCapable=false mSubtypeHashCode=-1943950323
+  InputMethod #1:
+    mId=helium314.keyboard.debug/helium314.keyboard.latin.LatinIME mSettingsActivityName=helium314.keyboard.settings.SettingsActivity mLanguageSettingsActivityName=null mIsVrOnly=false mIsVirtualDeviceOnly=false mSupportsSwitchingToNextInputMethod=true mInlineSuggestionsEnabled=true mSupportsInlineSuggestionsWithTouchExploration=false mSuppressesSpellChecker=false mShowInInputMethodPicker=true mSupportsStylusHandwriting=false mSupportsConnectionlessStylusHandwriting=false mStylusHandwritingSettingsActivityAttr=null
+    mIsDefaultResId=0x7f050005
+    Service:
+      priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+      ServiceInfo:
+        name=helium314.keyboard.latin.LatinIME
+        packageName=helium314.keyboard.debug
+        labelRes=0x7f0e008c nonLocalizedLabel=null icon=0x0 banner=0x0
+        enabled=true exported=true directBootAware=true
+--
+        flags=0x0
+        ApplicationInfo:
+          name=helium314.keyboard.latin.App
+          packageName=helium314.keyboard.debug
+          labelRes=0x7f0e008c nonLocalizedLabel=null icon=0x7f0d0001 banner=0x0
+          className=helium314.keyboard.latin.App
+          processName=helium314.keyboard.debug
+          taskAffinity=helium314.keyboard.debug
+          uid=10209 flags=0x30e8be46 privateFlags=0x8c001100 theme=0x0
+          requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+          sourceDir=/data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.apk
+          resourceDirs=[/product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk, /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+          overlayPaths=[/product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk, /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+          seinfo=default:targetSdkVersion=37
+          seinfoUser=:complete
+          dataDir=/data/user/0/helium314.keyboard.debug
+          deviceProtectedDataDir=/data/user_de/0/helium314.keyboard.debug
+          credentialProtectedDataDir=/data/user/0/helium314.keyboard.debug
+--- logcat
+12-15 12:30:50.950   595   595 I SystemServiceManager: Starting com.android.server.inputmethod.InputMethodManagerService$Lifecycle
+12-15 12:31:08.494   595   621 D ActivityManagerTiming: OnBootPhase_1000_com.android.server.inputmethod.InputMethodManagerService$Lifecycle
+12-15 12:31:08.494   595   621 V ActivityManagerTiming: OnBootPhase_1000_com.android.server.inputmethod.InputMethodManagerService$Lifecycle took to complete: 0ms
+12-15 12:31:18.042   595   748 D InputMethodManagerService: Initializing Handwriting Spy
+12-15 12:31:19.493   595   657 V BackupManagerService: [UserID:0] restoreAtInstall pkg=helium314.keyboard.debug token=1 restoreSet=0
+12-15 12:31:19.637   595   657 I AppsFilter: interaction: PackageSetting{4679b9e com.android.microdroid.empty_payload/10199} -> PackageSetting{bbb967f helium314.keyboard.debug/10209} BLOCKED
+12-15 12:31:21.619  1153  1153 D CarrierSvcBindHelper: onPackageAdded: helium314.keyboard.debug
+12-15 12:31:21.660  1153  1350 D ImsResolver: maybeAddedImsService, packageName: helium314.keyboard.debug
+12-15 12:31:22.641   595   612 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.apk' with 2 weak references
+12-15 12:31:24.009  1254  1297 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{helium314.keyboard.debug/helium314.keyboard.settings.SettingsActivity}
+12-15 12:31:25.291  1254  1271 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.apk' with 1 weak references
+12-15 12:31:27.832  1254  1297 D PackageUpdatedTask: Package updated: mOp=ADD packages=[helium314.keyboard.debug]
+12-15 12:31:28.240  1254  1297 D SessionCommitReceiver: Removing PromiseIcon for package: helium314.keyboard.debug, install reason: 0, alreadyAddedPromiseIcon: false
+12-15 12:31:29.239  1254  1271 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.apk' with 1 weak references
+12-15 12:31:30.579   768   768 I artd    : Dex parent of /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.apk is not writable: Permission denied
+12-15 12:31:30.579   768   768 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~ChL0oGrVljovnO9lSO3ooQ==@helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==@base.apk@classes.dex)
+12-15 12:31:30.579   768   768 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~ChL0oGrVljovnO9lSO3ooQ==@helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==@base.apk@classes.dex with executable: 0
+12-15 12:31:30.579   768   768 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~ChL0oGrVljovnO9lSO3ooQ==@helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==@base.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~ChL0oGrVljovnO9lSO3ooQ==@helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==@base.apk@classes.vdex does not exist.
+12-15 12:31:30.579   768   768 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/oat/x86_64/base.odex)
+12-15 12:31:30.579   768   768 I artd    : Loading /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/oat/x86_64/base.odex with executable: 0
+12-15 12:31:30.579   768   768 I artd    : OatFileAssistant test for existing oat file /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/oat/x86_64/base.odex: File /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/oat/x86_64/base.vdex does not exist.
+12-15 12:31:30.579   768   768 I artd    : GetBestInfo checking vdex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~ChL0oGrVljovnO9lSO3ooQ==@helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==@base.apk@classes.vdex)
+12-15 12:31:30.579   768   768 I artd    : unable to open vdex file /data/dalvik-cache/x86_64/data@app@~~ChL0oGrVljovnO9lSO3ooQ==@helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~ChL0oGrVljovnO9lSO3ooQ==@helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==@base.apk@classes.vdex does not exist.
+12-15 12:31:30.579   768   768 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~ChL0oGrVljovnO9lSO3ooQ==@helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~ChL0oGrVljovnO9lSO3ooQ==@helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==@base.apk@classes.vdex does not exist.
+12-15 12:31:30.579   768   768 I artd    : GetBestInfo checking vdex next to the dex file (/data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/oat/x86_64/base.vdex)
+12-15 12:31:30.579   768   768 I artd    : unable to open vdex file /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/oat/x86_64/base.vdex: File /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/oat/x86_64/base.vdex does not exist.
+12-15 12:31:30.579   768   768 I artd    : OatFileAssistant test for existing oat file /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/oat/x86_64/base.vdex: File /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/oat/x86_64/base.vdex does not exist.
+12-15 12:31:30.579   768   768 I artd    : GetBestInfo checking dm (/data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.dm)
+12-15 12:31:30.579   768   768 W ziparchive: Unable to open '/data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.dm': No such file or directory
+12-15 12:31:30.579   768   768 I artd    : OatFileAssistant test for existing oat file /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.dm: I/O error
+12-15 12:31:30.579   768   768 I artd    : GetBestInfo checking dm (/data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.dm)
+12-15 12:31:30.579   768   768 W ziparchive: Unable to open '/data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.dm': No such file or directory
+12-15 12:31:30.579   768   768 I artd    : OatFileAssistant test for existing oat file /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.dm: I/O error
+12-15 12:31:30.866   980   980 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: helium314.keyboard.debug, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}

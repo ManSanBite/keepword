@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="version_code" value="4301" />
+    <int name="emoji_max_sdk" value="35" />
+</map>

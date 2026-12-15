@@ -1,0 +1,50 @@
+12-15 12:32:17.422  3517  3517 I LatinIME: Hardware accelerated drawing: true
+12-15 12:32:17.454  3517  3517 D WindowTokenClient: Only apply configuration update to Resources because shouldReportConfigChange is false. context=helium314.keyboard.latin.LatinIME@5072fde, config={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.50 fontWeightAdjustment=0}, display ID=0
+12-15 12:32:17.930  3517  3720 I LatinIME:LogUtils: Dictionary info: dictionary = userunigram.ar ; version = 1797337937 ; date = ?
+12-15 12:32:17.969  3517  3673 I startup : Starting helium314.keyboard.debug version 4.3-beta2 (4301) on Android 15 (SDK 35)
+12-15 12:32:18.092  3517  3671 I LatinIME:LogUtils: Dictionary info: dictionary = emoji:ar ; version = 20 ; date = 1790093485
+12-15 12:32:18.112  3517  3671 I LatinIME:LogUtils: Dictionary info: dictionary = emoji:ar ; version = 20 ; date = 1790093485
+12-15 12:32:18.118  3517  3720 I LatinIME:LogUtils: Dictionary info: dictionary = UserHistoryDictionary.ar ; version = 1797337938 ; date = ?
+12-15 12:32:18.207   595   748 W InputMethodManagerService: Delegator package does not match. Ignoring startStylusHandwriting
+12-15 12:32:18.292  3517  3517 D LatinIME: onInitializeInterface
+12-15 12:32:18.347  3517  3517 D LatinIME: onInlineSuggestionsResponse called
+12-15 12:32:18.347  3517  3517 D LatinIME: onCreateInlineSuggestionsRequest called
+12-15 12:32:18.407  3517  3517 D LatinIME: onStartInputInternal: hint locales [], found matching subtype: false
+12-15 12:32:18.409  3517  3671 I LatinIME:LogUtils: Dictionary info: dictionary = main:ar ; version = 18 ; date = 1542212847
+12-15 12:32:18.410  3517  3671 I LatinIME:LogUtils: Dictionary info: dictionary = main:ar ; version = 18 ; date = 1542212847
+12-15 12:32:18.415   595  1512 D AutofillInlineSuggestionsRequestSession: onInlineSuggestionsRequest() received: InlineSuggestionsRequest { maxSuggestionCount = 6, inlinePresentationSpecs = [InlinePresentationSpec { minSize = 100x105, maxSize = 740x105, style = Bundle[mParcelledData.dataSize=1584] }, InlinePresentationSpec { minSize = 100x105, maxSize = 740x105, style = Bundle[mParcelledData.dataSize=1584] }, InlinePresentationSpec { minSize = 100x105, maxSize = 740x105, style = Bundle[mParcelledData.dataSize=1584] }], hostPackageName = helium314.keyboard.debug, supportedLocales = [], extras = Bundle[EMPTY_PARCEL], hostInputToken = android.os.BinderProxy@be253d4, hostDisplayId = 0, inlineTooltipPresentationSpec = null }
+12-15 12:32:19.047  3517  3517 I LatinIME: Starting input. Cursor position = 0,0
+12-15 12:32:19.048  3517  3517 D LatinIME: editorInfo: inputType: 0x00100001, imeOptions: 0x10000003, all caps: false, sentence caps: false, word caps: false
+12-15 12:32:22.593  3551  3557 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.apk' with 1 weak references
+12-15 12:32:22.867  3517  3804 D ProfileInstaller: Installing profile for helium314.keyboard.debug
+12-15 12:32:22.894  1644  1653 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.apk' with 1 weak references
+12-15 12:32:24.105   979   991 W ndroid.systemui: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.apk' with 2 weak references
+12-15 12:32:24.203  1443  1455 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+12-15 12:32:25.696   595   612 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+12-15 12:32:26.962  3208  3216 W gs.intelligence: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.apk' with 1 weak references
+12-15 12:32:36.069  3517  3517 I ActivityThread: ApplicationInfo updating for helium314.keyboard.debug, new timestamp: 165605
+12-15 12:32:36.429   595   618 V ActivityTaskManager: Sending to IME proc helium314.keyboard.debug new config {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.6 s.91 fontWeightAdjustment=0}
+12-15 12:32:36.493  3517  3517 I LatinIME: onConfigurationChanged
+12-15 12:32:36.513   595   618 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.6 s.80 fontWeightAdjustment=0} unchanged for IME proc helium314.keyboard.debug
+12-15 12:32:36.594  3517  3517 D LatinIME: onInitializeInterface
+12-15 12:32:36.596  3517  3517 D LatinIME: onStartInputInternal: hint locales [], found matching subtype: false
+12-15 12:32:36.618  3517  3517 I ImeTracker: helium314.keyboard.debug:a3f9dbf7: onRequestShow at ORIGIN_IME reason RESET_NEW_CONFIGURATION fromUser false
+12-15 12:32:36.814  3517  3517 I LatinIME: Starting input. Cursor position = 0,0
+12-15 12:32:36.814  3517  3517 D LatinIME: editorInfo: inputType: 0x00100001, imeOptions: 0x10000003, all caps: false, sentence caps: false, word caps: false
+12-15 12:32:37.562  3517  3517 D LatinIME: onCreateInlineSuggestionsRequest called
+12-15 12:32:37.566   595   705 D AutofillInlineSuggestionsRequestSession: onInlineSuggestionsRequest() received: InlineSuggestionsRequest { maxSuggestionCount = 6, inlinePresentationSpecs = [InlinePresentationSpec { minSize = 100x105, maxSize = 740x105, style = Bundle[mParcelledData.dataSize=1584] }, InlinePresentationSpec { minSize = 100x105, maxSize = 740x105, style = Bundle[mParcelledData.dataSize=1584] }, InlinePresentationSpec { minSize = 100x105, maxSize = 740x105, style = Bundle[mParcelledData.dataSize=1584] }], hostPackageName = helium314.keyboard.debug, supportedLocales = [], extras = Bundle[EMPTY_PARCEL], hostInputToken = android.os.BinderProxy@be253d4, hostDisplayId = 0, inlineTooltipPresentationSpec = null }
+12-15 12:32:38.647  3517  3517 I LatinIME: onFinishInputView
+12-15 12:32:38.649  3517  3517 I LatinIME: onFinishInput
+12-15 12:32:38.656   595   748 W InputMethodManagerService: Delegator package does not match. Ignoring startStylusHandwriting
+12-15 12:32:38.661  3517  3517 D LatinIME: onInlineSuggestionsResponse called
+12-15 12:32:38.661  3517  3517 D LatinIME: onStartInputInternal: hint locales [], found matching subtype: false
+12-15 12:32:38.711  3517  3517 I LatinIME: Starting input. Cursor position = 0,0
+12-15 12:32:38.724  3517  3517 D LatinIME: editorInfo: inputType: 0x00100001, imeOptions: 0x10000003, all caps: false, sentence caps: false, word caps: false
+12-15 12:32:39.270   595  1822 I ImeTracker: helium314.keyboard.debug:a3f9dbf7: onCancelled at PHASE_WM_SHOW_IME_RUNNER
+12-15 12:32:40.208  3208  3216 W gs.intelligence: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.apk' with 1 weak references
+12-15 12:32:43.091   595   612 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.apk' with 1 weak references
+12-15 12:32:43.095   595   612 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+12-15 12:32:51.967   595   612 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+12-15 12:32:52.101   595   612 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.apk' with 1 weak references
+12-15 12:32:52.160  1644  1653 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.apk' with 2 weak references
+12-15 12:32:52.276  4121  4128 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ChL0oGrVljovnO9lSO3ooQ==/helium314.keyboard.debug-Wkg-rIY0jPRhegWp264_eg==/base.apk' with 1 weak references
