@@ -10,7 +10,12 @@ N=0
 
 shot() { N=$((N+1)); f=$(printf "%02d-%s.png" "$N" "$1"); adb exec-out screencap -p > "$OUT/$f"; echo "saved $f"; }
 
-dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/.ui.xml"; }
+dump() {
+  adb shell rm -f /sdcard/ui.xml
+  local r; r=$(adb shell uiautomator dump /sdcard/ui.xml 2>&1)
+  adb shell cat /sdcard/ui.xml > "$OUT/.ui.xml" 2>/dev/null
+  [ -s "$OUT/.ui.xml" ] || echo "ui dump failed: $r"
+}
 
 # Prints "x y" for the centre of the first node whose text (or desc) equals $1, or of the
 # first EditText when $1 is "EDIT".
