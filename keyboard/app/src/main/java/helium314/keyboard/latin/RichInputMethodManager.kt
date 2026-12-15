@@ -14,7 +14,6 @@ import android.view.inputmethod.InputMethodSubtype
 import helium314.keyboard.compat.locale
 import helium314.keyboard.latin.common.Constants
 import helium314.keyboard.latin.common.LocaleUtils.getBestMatch
-import helium314.keyboard.latin.learning.SystemSubtypes // learning-keyboard
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.LanguageOnSpacebarUtils
 import helium314.keyboard.latin.utils.Log
@@ -125,11 +124,6 @@ class RichInputMethodManager private constructor() {
         inputMethodInfoCache.clear()
         currentRichInputMethodSubtype = RichInputMethodSubtype.get(SubtypeSettings.getSelectedSubtype(context.prefs()))
         scope.launch { updateShortcutIme() }
-        // learning-keyboard: keep Android's list of our enabled languages up to date
-        scope.launch {
-            val ime = runCatching { inputMethodInfoCache.inputMethodOfThisIme }.getOrNull() ?: return@launch
-            SystemSubtypes.sync(imm, ime, SubtypeSettings.getEnabledSubtypes(true))
-        }
     }
 
     fun switchToShortcutIme(inputMethodService: InputMethodService) = scope.launch {
