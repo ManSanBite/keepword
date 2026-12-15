@@ -11,4 +11,12 @@
     <!-- Shown briefly after a long-press saved the word as typed -->
     <string name="learning_quick_save_kept_spelling">Saved as typed: %s</string>
     <dimen name="learning_quick_save_max_width">120dp</dimen>
+    <!-- Settings: the short first page and the extra setup steps -->
+    <string name="learning_basic_settings_title">Settings</string>
+    <string name="learning_more_settings">More settings</string>
+    <string name="learning_more_settings_summary">Appearance, text correction, toolbar, dictionaries and more</string>
+    <string name="learning_setup_add_arabic">Add the Arabic keyboard</string>
+    <string name="learning_setup_arabic_added">Arabic keyboard added. Tap the globe key to switch between English and Arabic.</string>
+    <string name="learning_setup_swipe_typing">Turn on swipe typing (optional)</string>
+    <string name="learning_setup_swipe_typing_on">Swipe typing is on</string>
 </resources>
