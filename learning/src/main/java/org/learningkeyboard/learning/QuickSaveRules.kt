@@ -18,6 +18,12 @@ object QuickSaveRules {
      */
     const val COMMON_WORD_MIN_FREQUENCY = 126
 
+    /**
+     * A misspelled word shows the user is still learning it, so its fix is offered unless it is one
+     * of the few hundred most common words. 150 is about the 400th word ("because" is 160).
+     */
+    const val VERY_COMMON_WORD_MIN_FREQUENCY = 150
+
     /** Shortest word worth offering. */
     const val MIN_LENGTH = 3
 
@@ -63,18 +69,98 @@ object QuickSaveRules {
 
     fun isCommon(frequency: Int): Boolean = frequency >= COMMON_WORD_MIN_FREQUENCY
 
+    fun isVeryCommon(frequency: Int): Boolean = frequency >= VERY_COMMON_WORD_MIN_FREQUENCY
+
     /**
-     * Picks the spelling fix for [typed] from the dictionary's suggestions, best first.
+     * Picks the spelling fix for [typed] from the dictionary's suggestions.
      * A fix must be a known word ([frequencyOf] not [NOT_IN_DICTIONARY]), word-shaped and close
-     * to what was typed. Returns null if none qualifies.
+     * to what was typed. Among those, the one with the lowest [fixCost] wins: learners mostly get
+     * the start of a word right and mix up vowels or neighbouring keys, so "purches" is "purchase",
+     * not "porches". Returns null if none qualifies.
      */
-    fun pickSpellingFix(typed: String, suggestionsBestFirst: List<String>, frequencyOf: (String) -> Int): String? {
+    fun pickSpellingFix(typed: String, suggestions: List<String>, frequencyOf: (String) -> Int): String? {
         val t = typed.lowercase()
-        return suggestionsBestFirst.asSequence()
+        return suggestions.asSequence()
             .map { it.lowercase() }
-            .filter { it != t && isWordShaped(it) }
-            .filter { frequencyOf(it) != NOT_IN_DICTIONARY }
-            .firstOrNull { editDistance(t, it) <= maxFixDistance(t.length) }
+            .distinct()
+            .filter { it != t && isWordShaped(it) && editDistance(t, it) <= maxFixDistance(t.length) }
+            .map { it to frequencyOf(it) }
+            .filter { it.second != NOT_IN_DICTIONARY }
+            .minByOrNull { (word, frequency) -> fixCost(t, word, frequency) }
+            ?.first
+    }
+
+    /**
+     * How unlikely it is that [typed] was meant to be [word]: [spellingCost] less a little for
+     * more common words (up to 0.5 for the most common).
+     */
+    fun fixCost(typed: String, word: String, frequency: Int): Double =
+        spellingCost(typed, word) - 0.5 * frequency.coerceIn(0, 255) / 255.0
+
+    /**
+     * Edit distance with learner-friendly costs. A changed vowel, a neighbouring key, or a missing or
+     * extra vowel or "h" costs less than other changes. A change in the first third of the word costs more
+     * and one in the last third less, since the start of a word is rarely wrong.
+     */
+    fun spellingCost(typed: String, word: String): Double {
+        val a = typed.lowercase()
+        val b = word.lowercase()
+        fun weight(i: Int) = when {
+            a.isEmpty() -> 1.0
+            i * 3 < a.length -> 1.5
+            i * 3 >= a.length * 2 -> 0.6
+            else -> 1.0
+        }
+        val d = Array(a.length + 1) { DoubleArray(b.length + 1) }
+        for (i in 1..a.length) d[i][0] = d[i - 1][0] + insertCost(a[i - 1]) * weight(i - 1)
+        for (j in 1..b.length) d[0][j] = d[0][j - 1] + insertCost(b[j - 1]) * weight(0)
+        for (i in 1..a.length) {
+            val w = weight(i - 1)
+            for (j in 1..b.length) {
+                val sub = if (a[i - 1] == b[j - 1]) 0.0 else substituteCost(a[i - 1], b[j - 1]) * w
+                var v = minOf(
+                    d[i - 1][j] + insertCost(a[i - 1]) * w,
+                    d[i][j - 1] + insertCost(b[j - 1]) * w,
+                    d[i - 1][j - 1] + sub,
+                )
+                if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) {
+                    // two letters swapped; swapped vowels ("wierd") are the most common
+                    val swap = if (a[i - 1] in VOWELS && a[i - 2] in VOWELS) 0.5 else 0.7
+                    v = minOf(v, d[i - 2][j - 2] + swap * w)
+                }
+                d[i][j] = v
+            }
+        }
+        return d[a.length][b.length]
+    }
+
+    private const val VOWELS = "aeiouy"
+
+    // a missing or extra vowel or silent "h" ("exausted") is a cheap mistake
+    private fun insertCost(c: Char) = if (c in VOWELS || c == 'h') 0.6 else 1.0
+
+    private fun substituteCost(x: Char, y: Char) = when {
+        x in VOWELS && y in VOWELS -> 0.6
+        areNeighbourKeys(x, y) -> 0.6
+        else -> 1.0
+    }
+
+    private val qwertyRows = listOf("qwertyuiop", "asdfghjkl", "zxcvbnm")
+
+    /** True if [x] and [y] touch on a QWERTY keyboard (same row next to each other, or the row above or below). */
+    fun areNeighbourKeys(x: Char, y: Char): Boolean {
+        fun pos(c: Char): Pair<Int, Int>? {
+            for ((row, keys) in qwertyRows.withIndex()) keys.indexOf(c).let { if (it >= 0) return row to it }
+            return null
+        }
+        val (rx, cx) = pos(x) ?: return false
+        val (ry, cy) = pos(y) ?: return false
+        return when (kotlin.math.abs(rx - ry)) {
+            0 -> kotlin.math.abs(cx - cy) == 1
+            // each row sits about half a key to the right of the one above
+            1 -> if (rx < ry) cy == cx || cy == cx - 1 else cx == cy || cx == cy - 1
+            else -> false
+        }
     }
 
     /** Levenshtein distance; swapping two neighbouring letters counts as one change. */

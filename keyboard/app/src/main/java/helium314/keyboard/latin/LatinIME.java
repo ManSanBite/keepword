@@ -55,6 +55,7 @@ import helium314.keyboard.latin.inputlogic.InputLogic;
 import helium314.keyboard.latin.learning.QuickSave; // learning-keyboard
 import helium314.keyboard.latin.learning.Replacement; // learning-keyboard
 import helium314.keyboard.latin.learning.ReplacementOffer; // learning-keyboard
+import helium314.keyboard.latin.settings.Defaults; // learning-keyboard
 import helium314.keyboard.latin.settings.Settings;
 import helium314.keyboard.latin.settings.SettingsSubtype;
 import helium314.keyboard.latin.settings.SettingsValues;
@@ -1331,11 +1332,14 @@ public class LatinIME extends InputMethodService implements
                 // We should clear the contextual strip if there is no suggestion from dictionaries.
                 || noSuggestionsFromDictionaries) {
             // learning-keyboard: the "+ word" button for the word just finished, and a saved word
-            // offered in place of the word just typed (mIncognitoModeEnabled includes "no learning" fields)
-            final boolean noLearning = currentSettingsValues.mIncognitoModeEnabled
-                    || currentSettingsValues.mInputAttributes.mIsPasswordField;
+            // offered in place of the word just typed. Off in password fields and in the user's own
+            // incognito mode. A text box that only asks not to learn from typing (many chat apps do)
+            // still gets them, since nothing is kept unless the user taps, but no use is counted silently.
+            final boolean noLearning = currentSettingsValues.mInputAttributes.mIsPasswordField
+                    || KtxKt.prefs(this).getBoolean(Settings.PREF_ALWAYS_INCOGNITO_MODE, Defaults.PREF_ALWAYS_INCOGNITO_MODE);
             mSuggestionStripView.setQuickSaveCandidate(QuickSave.candidateFor(this,
-                    mInputLogic.mLastComposedWord, mDictionaryFacilitator, noLearning));
+                    mInputLogic.mLastComposedWord, mDictionaryFacilitator, noLearning,
+                    !currentSettingsValues.mIncognitoModeEnabled));
             mSuggestionStripView.setReplacementOffer(Replacement.offerFor(this, suggestedWords,
                     mInputLogic.mLastComposedWord, mInputLogic.mConnection, mDictionaryFacilitator, noLearning));
             mSuggestionStripView.setSuggestions(suggestedWords,

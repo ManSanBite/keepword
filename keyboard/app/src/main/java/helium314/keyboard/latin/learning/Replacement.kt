@@ -51,11 +51,12 @@ object Replacement {
         facilitator: DictionaryFacilitator, noLearning: Boolean
     ): ReplacementOffer? {
         if (noLearning || suggestedWords is PunctuationSuggestions) return null
-        if (facilitator.currentLocale.language != "en") return null
+        if (facilitator.currentLocale.language != "en") return null.also { Log.d(TAG, "not English: ${facilitator.currentLocale}") }
         val store = QuickSave.store(context)
-        if (store.snapshot().isEmpty()) return null
-        if (!facilitator.hasAtLeastOneInitializedMainDictionary()) return null
+        if (store.snapshot().isEmpty()) return null.also { Log.d(TAG, "no saved words") }
+        if (!facilitator.hasAtLeastOneInitializedMainDictionary()) return null.also { Log.d(TAG, "no main dictionary") }
         if (thesaurus == null) {
+            Log.d(TAG, "thesaurus not loaded yet")
             startLoading(context)
             return null
         }
@@ -78,12 +79,14 @@ object Replacement {
             } else {
                 word = last.mCommittedWord?.toString().orEmpty()
                 separator = last.mSeparatorString ?: ""
-                if (word.isEmpty() || word.contains(' ')) return null
-                if (connection.getTextBeforeCursor(word.length + separator.length, 0)?.toString() != word + separator) return null
+                if (word.isEmpty() || word.contains(' ')) return null.also { Log.d(TAG, "no finished word: '$word'") }
+                val before = connection.getTextBeforeCursor(word.length + separator.length, 0)?.toString()
+                if (before != word + separator) return null.also { Log.d(TAG, "text before cursor '$before' is not '$word$separator'") }
             }
             if (word != lastWord) {
                 lastWord = word
                 lastResult = replacer.replacementFor(word, forms)
+                Log.d(TAG, "'$word' -> ${lastResult ?: "no saved word fits"} (saved: ${store.snapshot().size})")
             }
             val out = lastResult ?: return null
             ReplacementOffer(word, out, forms.byForm[out.lowercase()] ?: out, !composing.isNullOrEmpty(), separator)
@@ -112,9 +115,10 @@ object Replacement {
         val assets = context.applicationContext.assets
         ExecutorUtils.getBackgroundExecutor(ExecutorUtils.KEYBOARD).execute {
             try {
-                thesaurus = assets.open("learning/thesaurus_en.tsv.gz").use { entries ->
-                    assets.open("learning/exceptions_en.tsv.gz").use { exceptions -> Thesaurus.load(entries, exceptions) }
+                thesaurus = assets.open("learning/thesaurus_en.tsv").use { entries ->
+                    assets.open("learning/exceptions_en.tsv").use { exceptions -> Thesaurus.load(entries, exceptions) }
                 }
+                Log.i(TAG, "thesaurus loaded")
             } catch (e: Exception) {
                 Log.e(TAG, "could not load the thesaurus", e)
                 loading = false // try again on a later word

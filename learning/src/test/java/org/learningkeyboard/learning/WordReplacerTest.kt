@@ -2,6 +2,7 @@ package org.learningkeyboard.learning
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
@@ -9,8 +10,8 @@ class WordReplacerTest {
 
     // the real thesaurus shipped in the app
     private val thesaurus = Thesaurus.load(
-        File("src/main/assets/learning/thesaurus_en.tsv.gz").inputStream(),
-        File("src/main/assets/learning/exceptions_en.tsv.gz").inputStream(),
+        File("src/main/assets/learning/thesaurus_en.tsv").inputStream(),
+        File("src/main/assets/learning/exceptions_en.tsv").inputStream(),
     )
     private val dictionary = setOf(
         "exhaust", "exhausts", "exhausted", "exhausting", "tired", "tiring", "clever", "cleverer", "smart",
@@ -19,6 +20,13 @@ class WordReplacerTest {
     private val replacer = WordReplacer(thesaurus) { it in dictionary }
 
     private fun replace(typed: String, vararg saved: String) = replacer.replacementFor(typed, replacer.savedForms(saved.toList()))
+
+    @Test fun assetsAreNotGzipped() {
+        // the Android build unpacks .gz assets, so the keyboard could not find a .gz name on the phone
+        val assets = File("src/main/assets/learning").list().orEmpty()
+        assertTrue(assets.none { it.endsWith(".gz") })
+        assertTrue("thesaurus_en.tsv" in assets && "exceptions_en.tsv" in assets)
+    }
 
     @Test fun savedBaseFormFitsAsAdjective() {
         // saved "exhaust", typed "tired": the sentence needs "exhausted"

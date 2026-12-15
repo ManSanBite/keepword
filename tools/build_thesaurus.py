@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds learning/src/main/assets/learning/thesaurus_en.tsv.gz and exceptions_en.tsv.gz.
+"""Builds learning/src/main/assets/learning/thesaurus_en.tsv and exceptions_en.tsv.
 
 Needs: pip install nltk, WordNet 3.0 in ~/nltk_data/corpora/wordnet, and a word list of the
 keyboard's English dictionary ("frequency<TAB>word" per line, extracted from
@@ -12,7 +12,6 @@ used in that part of speech (WordNet tag count), so the phone can tell "spent" (
 
 Usage: build_thesaurus.py <wordlist.tsv> <out dir>
 """
-import gzip
 import os
 import sys
 
@@ -49,14 +48,14 @@ for pos in "avr":
         rel = sorted({l for g in group for l in g.lemma_names() if l != lem and ok(l)})
         rows[f"{lem}|{pos}"] = (count(lem, pos), rel)
 
-with gzip.open(os.path.join(out, "thesaurus_en.tsv.gz"), "wt", compresslevel=9) as o:
+with open(os.path.join(out, "thesaurus_en.tsv"), "w", encoding="utf-8") as o:
     o.write("# Built from WordNet 3.0 (c) 2006 Princeton University, see WORDNET-LICENSE. Format: lemma|pos <tab> tag count <tab> words that can replace it (most common sense only), pos a=adjective v=verb r=adverb\n")
     for k in sorted(rows):
         c, rel = rows[k]
         o.write(f"{k}\t{c}\t{','.join(rel)}\n")
 
 wn_dir = os.path.join(os.path.expanduser("~"), "nltk_data", "corpora", "wordnet")
-with gzip.open(os.path.join(out, "exceptions_en.tsv.gz"), "wt", compresslevel=9) as o:
+with open(os.path.join(out, "exceptions_en.tsv"), "w", encoding="utf-8") as o:
     o.write("# Irregular forms from WordNet 3.0 verb.exc and adj.exc. Format: form <tab> lemma|pos\n")
     for fn, p in [("verb.exc", "v"), ("adj.exc", "a")]:
         for line in open(os.path.join(wn_dir, fn)):
