@@ -20,7 +20,6 @@ build/
 # Signing keys and secrets: never commit these
 *.jks
 *.keystore
-!/debug.keystore
 keystore.properties
 google-services.json
 .env

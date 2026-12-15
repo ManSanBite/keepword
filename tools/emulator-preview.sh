@@ -46,6 +46,7 @@ scroll_down() { adb shell input swipe 540 1900 540 700 400; sleep 1.5; }
 # Screenshots a screen and up to 4 more pages while scrolling changes something.
 shoot_scrolled() {
   local name=$1 prev="" cur
+  dump
   shot "$name"
   for i in 1 2 3 4; do
     prev=$(md5sum < "$OUT/.ui.xml" 2>/dev/null); scroll_down; dump
@@ -57,13 +58,13 @@ shoot_scrolled() {
 
 adb wait-for-device
 
-adb install -r -g keyboard/app/build/outputs/apk/debug/*.apk
+adb install -r -g keyboard/app/build/outputs/apk/debug/*.apk || { echo "keyboard APK did not install"; exit 1; }
 
 # 1) First run, as a new user sees it: open the app before the keyboard is enabled.
 launch
 shot first-run-wizard
 dump; cp "$OUT/.ui.xml" "$OUT/first-run.xml"
-tap_text "Enable HeliBoard" || tap_text "Enable in settings" || true
+tap_text "Enable in Settings" || true
 sleep 3
 shot system-enable-screen
 adb shell am force-stop "$IME_PKG"

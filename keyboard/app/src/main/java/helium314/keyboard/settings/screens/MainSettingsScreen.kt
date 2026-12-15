@@ -130,4 +130,4 @@ private fun PreviewScreen() {
 }
 
 // learning-keyboard: HeliBoard's gesture data collection is for HeliBoard itself, not for our users
-private const val SHOW_HELIBOARD_GESTURE_DATA = false
+const val SHOW_HELIBOARD_GESTURE_DATA = false

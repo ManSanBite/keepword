@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings
 
+import helium314.keyboard.settings.screens.SHOW_HELIBOARD_GESTURE_DATA // learning-keyboard
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -144,7 +145,7 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
                                 },
                                 content = { Text("Crash report files found") },
                             )
-                        } else if (JniUtils.sHaveGestureLib && System.currentTimeMillis() < END_DATE_EPOCH_MILLIS + TWO_WEEKS_IN_MILLIS) {
+                        } else if (SHOW_HELIBOARD_GESTURE_DATA && JniUtils.sHaveGestureLib && System.currentTimeMillis() < END_DATE_EPOCH_MILLIS + TWO_WEEKS_IN_MILLIS) { // learning-keyboard: flag
                             GestureDataGatheringSettings.GestureDataPromotionReminderDialog()
                         }
                     }
