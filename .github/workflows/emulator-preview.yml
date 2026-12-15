@@ -6,9 +6,8 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
-    paths:
-      - ".github/workflows/emulator-preview.yml"
-      - "tools/emulator-preview.sh"
+    paths-ignore:
+      - "docs/**"
 
 permissions:
   contents: write
