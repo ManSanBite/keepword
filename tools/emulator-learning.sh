@@ -56,10 +56,12 @@ adb shell setprop log.tag.Replacement DEBUG
 adb shell setprop log.tag.QuickSave DEBUG
 adb logcat -c
 
-# The companion app's "Try the keyboard here" box, which takes focus and opens the keyboard.
+# The companion app's "Try the keyboard here" box.
 adb install -r -g app/build/outputs/apk/debug/*.apk || { echo "app APK did not install"; exit 1; }
 adb shell monkey -p org.learningkeyboard.app -c android.intent.category.LAUNCHER 1 >/dev/null
 sleep 8
+adb shell input tap 540 580  # the text box on a Pixel 6 screen: focus alone does not open the keyboard
+sleep 4
 shot keyboard-open
 
 # 1) Save "exhausted" with the button.
