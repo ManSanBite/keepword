@@ -182,6 +182,7 @@ fun WelcomeWizard(
                         painterResource(R.drawable.sym_keyboard_language_switch),
                         close
                     )
+                    LearningSetupExtraSteps(stepBackgroundColor, textColor) // learning-keyboard
                     Spacer(Modifier.height(4.dp))
                     Row(
                         Modifier.clickable { finish() }

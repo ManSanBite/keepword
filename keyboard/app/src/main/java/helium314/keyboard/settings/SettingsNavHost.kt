@@ -24,6 +24,7 @@ import helium314.keyboard.settings.screens.DebugScreen
 import helium314.keyboard.settings.screens.DictionaryScreen
 import helium314.keyboard.settings.screens.GestureTypingScreen
 import helium314.keyboard.settings.screens.LanguageScreen
+import helium314.keyboard.settings.screens.BasicSettingsScreen // learning-keyboard
 import helium314.keyboard.settings.screens.MainSettingsScreen
 import helium314.keyboard.settings.screens.PersonalDictionariesScreen
 import helium314.keyboard.settings.screens.PersonalDictionaryScreen
@@ -65,7 +66,15 @@ fun SettingsNavHost(
         popEnterTransition = { slideInHorizontally(initialOffsetX = { -it * dir }, animationSpec = animation) },
         popExitTransition = { slideOutHorizontally(targetOffsetX = { +it * dir }, animationSpec = animation) }
     ) {
+        // learning-keyboard: a short Basic page first; HeliBoard's full list is under "More settings"
         composable(SettingsDestination.Settings) {
+            BasicSettingsScreen(
+                onClickLanguage = { navController.navigate(SettingsDestination.Languages) },
+                onClickMore = { navController.navigate(SettingsDestination.MoreSettings) },
+                onClickBack = ::goBack,
+            )
+        }
+        composable(SettingsDestination.MoreSettings) {
             MainSettingsScreen(
                 onClickAbout = { navController.navigate(SettingsDestination.About) },
                 onClickTextCorrection = { navController.navigate(SettingsDestination.TextCorrection) },
@@ -146,6 +155,7 @@ fun SettingsNavHost(
 
 object SettingsDestination {
     const val Settings = "settings"
+    const val MoreSettings = "more_settings" // learning-keyboard
     const val About = "about"
     const val TextCorrection = "text_correction"
     const val Preferences = "preferences"
