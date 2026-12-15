@@ -34,10 +34,10 @@ class WordReplacer(private val thesaurus: Thesaurus, private val isKnownWord: (S
             if (s.contains(' ')) continue
             map[s] = s
             for (a in analyze(s)) {
-                map.putIfAbsent(a.lemma, s)
+                if (a.lemma !in map) map[a.lemma] = s
                 for (form in Form.entries) {
                     if (form == Form.BASE || form == Form.IRREGULAR) continue
-                    inflect(a.lemma, a.pos, form)?.let { map.putIfAbsent(it, s) }
+                    inflect(a.lemma, a.pos, form)?.let { if (it !in map) map[it] = s }
                 }
             }
         }

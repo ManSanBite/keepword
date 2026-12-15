@@ -390,7 +390,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         slot.setTextColor(Settings.getValues().mColors.get(ColorType.SUGGESTED_WORD))
         slot.background = savedWordBackground(originalWordBackgrounds[slot])
     }
- in their own color among the normal suggestions. */
+
+    /** Shows the learner's saved words in their own color among the normal suggestions. */
     private fun applySavedWordHighlights() {
         val store = QuickSave.store(context)
         for (wordView in wordViews) {
