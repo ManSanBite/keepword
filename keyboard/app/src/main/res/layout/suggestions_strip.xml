@@ -55,6 +55,26 @@
             android:gravity="center_horizontal"
             android:hapticFeedbackEnabled="false"
             android:soundEffectsEnabled="false" />
+        <!-- learning-keyboard: the "+ word" quick-save button, at the end of the bar, never in the middle -->
+        <TextView
+            android:id="@+id/learning_quick_save"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:maxWidth="@dimen/learning_quick_save_max_width"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:hapticFeedbackEnabled="false"
+            android:soundEffectsEnabled="false"
+            android:visibility="gone" />
         <LinearLayout
             android:id="@+id/pinned_keys"
             android:orientation="horizontal"

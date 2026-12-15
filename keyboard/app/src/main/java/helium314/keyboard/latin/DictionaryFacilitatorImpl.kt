@@ -581,6 +581,11 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
     override fun isValidSpellingWord(word: String): Boolean =
         dictionaryGroups.any { isValidWord(word, DictionaryFacilitator.ALL_DICTIONARY_TYPES, it) }
 
+    // learning-keyboard: used by the quick-save button to skip everyday words
+    override fun getMainDictionaryFrequency(word: String): Int =
+        dictionaryGroups.maxOfOrNull { it.getDict(Dictionary.TYPE_MAIN)?.getFrequency(word) ?: Dictionary.NOT_A_PROBABILITY }
+            ?: Dictionary.NOT_A_PROBABILITY
+
     // this is unused, so leave it for now (redirecting to isValidWord seems to defeat the purpose...)
     override fun isValidSuggestionWord(word: String): Boolean {
         return isValidWord(word, DictionaryFacilitator.ALL_DICTIONARY_TYPES, dictionaryGroups[0])

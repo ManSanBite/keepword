@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- learning-keyboard: strings and sizes for the learning features. Kept in their own file
+     so HeliBoard updates merge cleanly. -->
+<resources>
+    <!-- The quick-save button in the suggestion bar. %s is the word that will be saved. -->
+    <string name="learning_quick_save_label">+ %s</string>
+    <!-- Shown for one second after the word was saved -->
+    <string name="learning_quick_save_done">✓ Saved</string>
+    <!-- Spoken by screen readers. %s is the word. -->
+    <string name="learning_quick_save_description">Save %s to my words</string>
+    <!-- Shown briefly after a long-press saved the word as typed -->
+    <string name="learning_quick_save_kept_spelling">Saved as typed: %s</string>
+    <dimen name="learning_quick_save_max_width">120dp</dimen>
+</resources>

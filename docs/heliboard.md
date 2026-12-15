@@ -23,6 +23,22 @@ Changes made so far inside `keyboard/`:
 - `ColorsScreen.kt`: reads the key-borders default from `Defaults` instead of a hard-coded `false`.
 - `keyboard/app/build.gradle.kts`: plugin versions come from our root build, and the module
   depends on `:learning` and `:words`, and its extra build types fall back to our modules' debug/release.
+- `latin/learning/QuickSave.kt` (new, ours): decides when to show the "+ word" quick-save button,
+  finds the spelling fix, saves words and counts uses. Rules live in `learning/QuickSaveRules.kt`,
+  storage in `words/SavedWordStore.kt`.
+- `LatinIME.java` `setSuggestedWords(...)`: asks `QuickSave` for the word to offer before showing suggestions.
+- `suggestions/SuggestionStripView.kt`: the quick-save button (shown at the end of the bar), and
+  saved words drawn with a soft yellow background among the normal suggestions.
+- `res/layout/suggestions_strip.xml`: the quick-save button view, between the suggestions and the pinned keys.
+- `res/values/learning-keyboard.xml` (new, ours): strings and sizes for the learning features.
+- `DictionaryFacilitator.java` / `DictionaryFacilitatorImpl.kt`: `getMainDictionaryFrequency(word)`.
+- `latin/learning/Replacement.kt` (new, ours): offers a saved word in place of the word just typed,
+  in the right grammar form, using `learning/WordReplacer.kt` and the WordNet thesaurus in
+  `learning/src/main/assets/learning/` (built by `tools/build_thesaurus.py`).
+- `LatinIME.java`: asks `Replacement` for an offer next to `QuickSave`, and `replaceWithSavedWord(...)`
+  swaps the word in the text (new method of `SuggestionStripView.Listener`).
+- `suggestions/SuggestionStripView.kt`: shows the offer in the first suggestion slot, in the saved-word color;
+  `SuggestionStripLayoutHelper.java`: `centerPositionInStrip()`.
 
 ## Taking an upstream update
 

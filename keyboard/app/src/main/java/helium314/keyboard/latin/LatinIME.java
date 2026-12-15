@@ -49,8 +49,12 @@ import helium314.keyboard.latin.common.ColorType;
 import helium314.keyboard.latin.common.Constants;
 import helium314.keyboard.latin.common.InputPointers;
 import helium314.keyboard.latin.define.DebugFlags;
+import helium314.keyboard.latin.dictionary.Dictionary; // learning-keyboard
 import helium314.keyboard.latin.dictionary.history.UserHistoryDictUtils;
 import helium314.keyboard.latin.inputlogic.InputLogic;
+import helium314.keyboard.latin.learning.QuickSave; // learning-keyboard
+import helium314.keyboard.latin.learning.Replacement; // learning-keyboard
+import helium314.keyboard.latin.learning.ReplacementOffer; // learning-keyboard
 import helium314.keyboard.latin.settings.Settings;
 import helium314.keyboard.latin.settings.SettingsSubtype;
 import helium314.keyboard.latin.settings.SettingsValues;
@@ -1326,6 +1330,14 @@ public class LatinIME extends InputMethodService implements
                 || currentSettingsValues.mInputAttributes.mApplicationSpecifiedCompletionOn
                 // We should clear the contextual strip if there is no suggestion from dictionaries.
                 || noSuggestionsFromDictionaries) {
+            // learning-keyboard: the "+ word" button for the word just finished, and a saved word
+            // offered in place of the word just typed (mIncognitoModeEnabled includes "no learning" fields)
+            final boolean noLearning = currentSettingsValues.mIncognitoModeEnabled
+                    || currentSettingsValues.mInputAttributes.mIsPasswordField;
+            mSuggestionStripView.setQuickSaveCandidate(QuickSave.candidateFor(this,
+                    mInputLogic.mLastComposedWord, mDictionaryFacilitator, noLearning));
+            mSuggestionStripView.setReplacementOffer(Replacement.offerFor(this, suggestedWords,
+                    mInputLogic.mLastComposedWord, mInputLogic.mConnection, mDictionaryFacilitator, noLearning));
             mSuggestionStripView.setSuggestions(suggestedWords,
                     mRichImm.getCurrentSubtype().isRtlSubtype());
             // Auto hide the toolbar if dictionary suggestions are available
@@ -1365,6 +1377,24 @@ public class LatinIME extends InputMethodService implements
         InputTransaction completeInputTransaction = mInputLogic.onPickSuggestionManually(
                 mSettings.getCurrent(), suggestionInfo, mKeyboardSwitcher.getKeyboardCapsMode(), mHandler);
         updateStateAfterInputTransaction(completeInputTransaction);
+    }
+
+    // learning-keyboard: put the saved word in place of the typed word
+    @Override
+    public void replaceWithSavedWord(final ReplacementOffer offer) {
+        if (offer.isComposing()) {
+            // the word is still being typed: pick the saved word like a normal suggestion
+            pickSuggestionManually(new SuggestedWordInfo(offer.getReplacement(), "", Integer.MAX_VALUE,
+                    SuggestedWordInfo.KIND_CORRECTION, Dictionary.DICTIONARY_USER_TYPED,
+                    SuggestedWordInfo.NOT_AN_INDEX, SuggestedWordInfo.NOT_A_CONFIDENCE, null));
+            if (!offer.getReplacement().equalsIgnoreCase(offer.getSavedWord()))
+                QuickSave.store(this).recordUse(offer.getSavedWord());
+            return;
+        }
+        // the word was finished: swap it in the text, keeping the space after it
+        if (Replacement.applyToFinishedWord(this, offer, mInputLogic.mConnection))
+            mInputLogic.mLastComposedWord = LastComposedWord.NOT_A_COMPOSED_WORD;
+        setNeutralSuggestionStrip();
     }
 
     /**

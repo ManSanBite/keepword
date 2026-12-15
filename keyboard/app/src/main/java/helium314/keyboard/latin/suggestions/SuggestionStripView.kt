@@ -12,6 +12,7 @@ import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
 import android.text.TextUtils
 import android.util.AttributeSet
 import android.util.TypedValue
@@ -65,6 +66,9 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import helium314.keyboard.latin.learning.QuickSave
+import helium314.keyboard.latin.learning.QuickSaveCandidate
+import helium314.keyboard.latin.learning.ReplacementOffer
 
 @SuppressLint("InflateParams")
 class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int) :
@@ -79,11 +83,19 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         fun removeSuggestion(word: String?)
         fun removeExternalSuggestions()
         fun onSwipeDownOnToolbar()
+        // learning-keyboard: the user tapped a saved word offered in place of a typed word
+        fun replaceWithSavedWord(offer: ReplacementOffer)
     }
 
     private val moreSuggestionsContainer: View
     private val wordViews = ArrayList<TextView>()
     private val debugInfoViews = ArrayList<TextView>()
+    // learning-keyboard: saved-word highlight and the "+ word" quick-save button
+    private val originalWordBackgrounds = HashMap<TextView, Drawable?>()
+    private val savedWordBackgrounds = HashMap<TextView, Drawable>() // made once per word view
+    private var quickSaveCandidate: QuickSaveCandidate? = null
+    private var showingSavedFeedback = false
+    private var replacementOffer: ReplacementOffer? = null
     private val dividerViews = ArrayList<View>()
 
     init {
@@ -99,6 +111,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             word.setOnClickListener(this)
             word.setOnLongClickListener(this)
             colors.setBackground(word, ColorType.STRIP_BACKGROUND)
+            originalWordBackgrounds[word] = word.background // learning-keyboard: restored when a word is not saved
             wordViews.add(word)
             val divider = inflater.inflate(R.layout.suggestion_divider, null)
             dividerViews.add(divider)
@@ -117,6 +130,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     private val pinnedKeys: ViewGroup = findViewById(R.id.pinned_keys)
     private val suggestionsStrip: ViewGroup = findViewById(R.id.suggestions_strip)
     private val toolbarExpandKey = findViewById<ImageButton>(R.id.suggestions_strip_toolbar_key)
+    private val quickSaveView: TextView = findViewById(R.id.learning_quick_save) // learning-keyboard
     private val incognitoIcon = KeyboardIconsSet.instance.getNewDrawable(ToolbarKey.INCOGNITO.name, context)
     private val toolbarArrowIcon = KeyboardIconsSet.instance.getNewDrawable(KeyboardIconsSet.NAME_TOOLBAR_KEY, context)
     private val defaultToolbarBackground: Drawable = toolbarExpandKey.background
@@ -175,6 +189,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         }
 
         updateKeys()
+        setupQuickSaveView(colors) // learning-keyboard
     }
 
     private lateinit var listener: Listener
@@ -237,6 +252,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         }
 
         toolbarExpandKey.scaleX = (if (toolbarVisible) -1f else 1f) * direction
+        updateQuickSaveVisibility() // learning-keyboard
     }
 
     fun setSuggestions(suggestions: SuggestedWords, isRtlLanguage: Boolean) {
@@ -248,11 +264,15 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         )
         isExternalSuggestionVisible = false
         updateKeys()
+        applySavedWordHighlights() // learning-keyboard
+        applyReplacementOffer() // learning-keyboard
+        updateQuickSaveVisibility() // learning-keyboard
     }
 
     fun setExternalSuggestionView(view: View?, addCloseButton: Boolean) {
         clear()
         isExternalSuggestionVisible = true
+        updateQuickSaveVisibility() // learning-keyboard: no quick-save button over clipboard or inline suggestions
 
         if (addCloseButton) {
             val wrapper = LinearLayout(context)
@@ -283,6 +303,131 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     fun dismissMoreSuggestionsPanel() {
         moreSuggestionsView.dismissPopupKeysPanel()
     }
+
+    // learning-keyboard: start of the learning features in the suggestion bar
+
+    /** The word the "+ word" button should offer, or null to hide it. Call before [setSuggestions]. */
+    fun setQuickSaveCandidate(candidate: QuickSaveCandidate?) {
+        if (showingSavedFeedback) return // let the "Saved" check mark finish
+        if (candidate === quickSaveCandidate) return
+        quickSaveCandidate = candidate
+        if (candidate != null) {
+            quickSaveView.text = resources.getString(R.string.learning_quick_save_label, candidate.saveAs)
+            quickSaveView.contentDescription = resources.getString(R.string.learning_quick_save_description, candidate.saveAs)
+            quickSaveView.isEnabled = true
+        }
+    }
+
+    private fun setupQuickSaveView(colors: Colors) {
+        val radius = 16.dpToPx(resources).toFloat()
+        quickSaveView.background = GradientDrawable().apply {
+            cornerRadius = radius
+            setColor(SAVED_WORD_HIGHLIGHT_COLOR and 0x00FFFFFF or (0x40 shl 24))
+            setStroke(2.dpToPx(resources), SAVED_WORD_HIGHLIGHT_COLOR)
+        }
+        quickSaveView.setTextColor(colors.get(ColorType.SUGGESTED_WORD))
+        quickSaveView.setOnClickListener { onQuickSaveTapped(keepTypedSpelling = false) }
+        quickSaveView.setOnLongClickListener {
+            onQuickSaveTapped(keepTypedSpelling = true)
+            true
+        }
+    }
+
+    private fun onQuickSaveTapped(keepTypedSpelling: Boolean) {
+        val candidate = quickSaveCandidate ?: return
+        AudioAndHapticFeedbackManager.getInstance().performHapticAndAudioFeedback(KeyCode.NOT_SPECIFIED, this, HapticEvent.KEY_PRESS)
+        QuickSave.save(context, candidate, keepTypedSpelling)
+        showingSavedFeedback = true
+        quickSaveView.isEnabled = false
+        quickSaveView.text = if (keepTypedSpelling && candidate.isSpellingFix)
+            resources.getString(R.string.learning_quick_save_kept_spelling, candidate.typed.lowercase())
+        else resources.getString(R.string.learning_quick_save_done)
+        applySavedWordHighlights()
+        applyReplacementOffer()
+        postDelayed({
+            showingSavedFeedback = false
+            quickSaveCandidate = null
+            updateQuickSaveVisibility()
+        }, SAVED_FEEDBACK_MILLIS)
+    }
+
+    private fun updateQuickSaveVisibility() {
+        val show = (quickSaveCandidate != null || showingSavedFeedback) && !isExternalSuggestionVisible
+                && !toolbarContainer.isVisible && suggestionsStrip.isVisible
+        if (quickSaveView.isVisible == show) return
+        quickSaveView.isVisible = show
+        if (show) quickSaveCandidate?.shown = true
+        // the suggestions get narrower or wider: lay them out again once the new width is known
+        suggestionsStrip.doOnNextLayout { post { relayoutSuggestions() } }
+    }
+
+    private fun relayoutSuggestions() {
+        if (isExternalSuggestionVisible || suggestedWords.isEmpty()) return
+        suggestionsStrip.removeAllViews()
+        if (DEBUG_SUGGESTIONS) removeAllDebugInfoViews()
+        startIndexOfMoreSuggestions = layoutHelper.layoutAndReturnStartIndexOfMoreSuggestions(
+            context, suggestedWords, suggestionsStrip, this
+        )
+        applySavedWordHighlights()
+        applyReplacementOffer()
+    }
+
+    /** A saved word to offer in place of a typed word, or null. Call before [setSuggestions]. */
+    fun setReplacementOffer(offer: ReplacementOffer?) {
+        replacementOffer = offer
+    }
+
+    /**
+     * Shows the replacement offer in the first suggestion slot (the side away from the save button),
+     * with the saved-word color. The middle slot, which space bar autocorrect uses, is left alone.
+     */
+    private fun applyReplacementOffer() {
+        val offer = replacementOffer ?: return
+        if (isExternalSuggestionVisible || suggestedWords is PunctuationSuggestions) return
+        // never the middle slot, and never the slot showing the typed word: tapping that is how
+        // the user stops an autocorrect
+        val center = wordViews.getOrNull(layoutHelper.centerPositionInStrip())
+        val slot = wordViews.firstOrNull { view ->
+            view.parent === suggestionsStrip && view !== center
+                && (view.tag as? Int)?.let { it < suggestedWords.size && suggestedWords.getInfo(it).isKindOf(SuggestedWordInfo.KIND_TYPED) } != true
+        } ?: return
+        slot.text = offer.replacement
+        slot.contentDescription = offer.replacement
+        slot.tag = offer
+        slot.isEnabled = true
+        slot.setTextColor(Settings.getValues().mColors.get(ColorType.SUGGESTED_WORD))
+        slot.background = savedWordBackground(slot)
+    }
+
+    /** Shows the learner's saved words in their own color among the normal suggestions. */
+    private fun applySavedWordHighlights() {
+        val store = QuickSave.store(context)
+        for (wordView in wordViews) {
+            val original = originalWordBackgrounds[wordView]
+            val index = wordView.tag as? Int
+            val isSaved = index != null && index < suggestedWords.size && wordView.parent != null
+                    && suggestedWords !is PunctuationSuggestions && store.contains(suggestedWords.getWord(index))
+            val background = if (isSaved) savedWordBackground(wordView) else original
+            if (wordView.background !== background) wordView.background = background
+        }
+    }
+
+    private fun savedWordBackground(wordView: TextView): Drawable = savedWordBackgrounds.getOrPut(wordView) {
+        val original = originalWordBackgrounds[wordView]
+        val pill = GradientDrawable().apply {
+            cornerRadius = 14.dpToPx(resources).toFloat()
+            setColor(SAVED_WORD_HIGHLIGHT_COLOR and 0x00FFFFFF or (0x66 shl 24))
+        }
+        val layers = if (original != null) arrayOf(original, pill) else arrayOf<Drawable>(pill)
+        LayerDrawable(layers).apply {
+            val pillIndex = layers.size - 1
+            val h = 4.dpToPx(resources)
+            val v = 6.dpToPx(resources)
+            setLayerInset(pillIndex, h, v, h, v)
+        }
+    }
+
+    // learning-keyboard: end of the learning features in the suggestion bar
 
     // overrides: necessarily public, but not used from outside
 
@@ -337,6 +482,10 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             setToolbarVisibility(toolbarContainer.visibility != VISIBLE)
         }
 
+        if (tag is ReplacementOffer) { // learning-keyboard
+            listener.replaceWithSavedWord(tag)
+            return
+        }
         // tag for word views is set in SuggestionStripLayoutHelper (setupWordViewsTextAndColor, layoutPunctuationSuggestions)
         if (tag is Int) {
             if (tag >= suggestedWords.size) {
@@ -383,6 +532,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
 
     @SuppressLint("ClickableViewAccessibility") // no need for View#performClick, we only return false mostly anyway
     private fun onLongClickSuggestion(wordView: TextView): Boolean {
+        if (wordView.tag is ReplacementOffer) return true // learning-keyboard: no delete icon on the user's saved word
         var showIcon = true
         if (wordView.tag is Int) {
             val index = wordView.tag as Int
@@ -416,6 +566,14 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
                     }
                 }
                 false
+            }
+        }
+        // learning-keyboard: long-press offers to save this suggestion with the "+ word" button
+        (wordView.tag as? Int)?.takeIf { it < suggestedWords.size && suggestedWords !is PunctuationSuggestions }?.let { index ->
+            val language = Settings.getValues().mLocale.language
+            QuickSave.candidateForSuggestion(context, suggestedWords.getWord(index), language)?.let {
+                setQuickSaveCandidate(it)
+                updateQuickSaveVisibility()
             }
         }
         if (DebugFlags.DEBUG_ENABLED && (isShowingMoreSuggestionPanel || !showMoreSuggestions())) {
@@ -550,6 +708,9 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         @JvmField
         var DEBUG_SUGGESTIONS = false
         private const val DEBUG_INFO_TEXT_SIZE_IN_DIP = 6.5f
+        // learning-keyboard: the app's highlight color for saved words (soft yellow)
+        private const val SAVED_WORD_HIGHLIGHT_COLOR = 0xFFFFD166.toInt()
+        private const val SAVED_FEEDBACK_MILLIS = 1000L
         private val TAG = SuggestionStripView::class.java.simpleName
     }
 }
