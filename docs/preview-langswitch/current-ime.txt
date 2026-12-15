@@ -1,3 +1,0 @@
-  mCurMethodId=helium314.keyboard.debug/helium314.keyboard.latin.LatinIME
-  mCurMethodId=helium314.keyboard.debug/helium314.keyboard.latin.LatinIME
-  mCurMethodId=helium314.keyboard.debug/helium314.keyboard.latin.LatinIME
