@@ -23,7 +23,8 @@ sleep 10
   echo "--- query-services"; adb shell pm query-services -a android.view.InputMethod
   echo "--- package services"; adb shell dumpsys package "$PKG" | grep -iE -A3 "android.view.InputMethod|LatinIME" | head -30
   echo "--- ime list -a"; adb shell ime list -a -s
-  echo "--- logcat"; adb logcat -d | grep -iE "InputMethodInfo|load input method|InputMethodManagerService|InputMethodUtils|helium314.keyboard.latin.LatinIME" | tail -40
+  echo "--- dumpsys input_method (ours)"; adb shell dumpsys input_method | grep -i -B2 -A2 helium | head -30
+  echo "--- logcat"; adb logcat -d | grep -iE "InputMethodInfo|load input method|InputMethodManagerService|InputMethodUtils|helium314" | grep -v SystemServerTiming | tail -40
 } > "$OUT/0-diagnostics.txt" 2>&1
 cat "$OUT/0-diagnostics.txt"
 # Only our keyboard, so Android's button can only be there because of our languages.

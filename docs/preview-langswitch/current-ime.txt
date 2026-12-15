@@ -1,3 +1,0 @@
-  mCurMethodId=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
-  mCurMethodId=helium314.keyboard.debug/helium314.keyboard.latin.LatinIME
-  mCurMethodId=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
