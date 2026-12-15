@@ -4,6 +4,7 @@ name: Emulator preview
 # screen recording, so the keyboard can be seen without a phone or a strong laptop.
 on:
   workflow_dispatch:
+
 jobs:
   preview:
     runs-on: ubuntu-latest
