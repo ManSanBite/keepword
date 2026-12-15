@@ -29,7 +29,7 @@ class App : Application() {
         DebugFlags.init(this) // needed by several other inits, so do it first
         // learning-keyboard: Settings must be ready before SubtypeSettings.init, which reads
         // Settings.isTablet through SettingsSubtype's defaults. In parallel it raced and crashed
-        // the app on a fresh start ("keeps stopping"). Settings.init only stores the context.
+        // the app on a fresh start ("keeps stopping"). Settings.init is cheap (context, cached prefs, a listener).
         Settings.init(ctx)
 
         val scope = CoroutineScope(Dispatchers.Default)

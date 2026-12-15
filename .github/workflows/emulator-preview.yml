@@ -19,8 +19,8 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
-      - name: Build debug APKs
-        run: ./gradlew --stacktrace :keyboard:assembleDebug :app:assembleDebug
+      - name: Build keyboard debug APK
+        run: ./gradlew --stacktrace :keyboard:assembleDebug
 
       - name: Free disk space for the emulator
         run: |

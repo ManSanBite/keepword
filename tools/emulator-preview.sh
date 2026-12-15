@@ -38,6 +38,9 @@ PY
 
 tap_text() { local xy; xy=$(find_xy "$1"); [ -z "$xy" ] && { echo "not found: $1"; return 1; }; adb shell input tap $xy; sleep 2; }
 
+# Restarts the keyboard's settings app and waits for it.
+launch() { adb shell am force-stop "$IME_PKG"; adb shell monkey -p "$IME_PKG" -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 6; }
+
 scroll_down() { adb shell input swipe 540 1900 540 700 400; sleep 1.5; }
 
 # Screenshots a screen and up to 4 more pages while scrolling changes something.
@@ -53,13 +56,11 @@ shoot_scrolled() {
 }
 
 adb wait-for-device
-for s in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $s 0; done
 
 adb install -r -g keyboard/app/build/outputs/apk/debug/*.apk
 
 # 1) First run, as a new user sees it: open the app before the keyboard is enabled.
-adb shell monkey -p "$IME_PKG" -c android.intent.category.LAUNCHER 1
-sleep 6
+launch
 shot first-run-wizard
 dump; cp "$OUT/.ui.xml" "$OUT/first-run.xml"
 tap_text "Enable HeliBoard" || tap_text "Enable in settings" || true
@@ -71,8 +72,7 @@ adb shell input keyevent KEYCODE_HOME
 # 2) Enable and select the keyboard, then walk every settings screen.
 adb shell ime enable "$IME_ID"
 adb shell ime set "$IME_ID"
-adb shell monkey -p "$IME_PKG" -c android.intent.category.LAUNCHER 1
-sleep 6
+launch
 dump; cp "$OUT/.ui.xml" "$OUT/after-enable.xml"
 shot wizard-after-enable
 # Get past whatever the wizard still shows.
@@ -82,8 +82,7 @@ shoot_scrolled main-settings
 
 for screen in "Languages & Layouts" "Preferences" "Appearance" "Toolbar" "Gesture Typing" \
               "Text correction" "Secondary layouts" "Dictionaries" "Advanced" "About"; do
-  adb shell am force-stop "$IME_PKG"
-  adb shell monkey -p "$IME_PKG" -c android.intent.category.LAUNCHER 1; sleep 5
+  launch
   found=0
   for i in 1 2 3; do
     if tap_text "$screen"; then found=1; break; fi
