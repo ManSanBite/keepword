@@ -1,7 +1,0 @@
-          resourceDirs=[/product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk, /product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk]
-          overlayPaths=[/product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk, /product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk]
-          resourceDirs=[/product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk, /product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk]
-          overlayPaths=[/product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk, /product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk]
-          resourceDirs=[/product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk, /product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk]
-          overlayPaths=[/product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk, /product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk]
- mNavigationBarController={mImeDrawsImeNavBar=false mNavigationBarFrame=null mShouldShowImeSwitcherWhenImeIsShown=true mAppearance=0x0 mDarkIntensity=0.0 mDrawLegacyNavigationBarBackground=false}

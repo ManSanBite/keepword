@@ -1,5 +1,0 @@
-          resourceDirs=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
-          overlayPaths=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk, /data/resource-cache/com.android.systemui-neutral-mtkY.frro, /data/resource-cache/com.android.systemui-accent-8YNL.frro, /data/resource-cache/com.android.systemui-dynamic-nHRj.frro]
-          resourceDirs=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
-          overlayPaths=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk, /data/resource-cache/com.android.systemui-neutral-mtkY.frro, /data/resource-cache/com.android.systemui-accent-8YNL.frro, /data/resource-cache/com.android.systemui-dynamic-nHRj.frro]
- mNavigationBarController={mImeDrawsImeNavBar=true mNavigationBarFrame=android.inputmethodservice.navigationbar.NavigationBarFrame{70f126e V.E...... ........ 0,650-1080,776} mShouldShowImeSwitcherWhenImeIsShown=true mAppearance=0x0 mDarkIntensity=0.0 mDrawLegacyNavigationBarBackground=false}
