@@ -1,0 +1,141 @@
+--------- beginning of crash
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: FATAL EXCEPTION: DefaultDispatcher-worker-1
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: Process: helium314.keyboard.debug, PID: 2835
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: java.lang.ExceptionInInitializerError
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeUtilsAdditional.createAdditionalSubtypes(SubtypeUtilsAdditional.kt:116)
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeSettings.loadAdditionalSubtypes(SubtypeSettings.kt:245)
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeSettings.init(SubtypeSettings.kt:214)
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: 	at helium314.keyboard.latin.App$onCreate$jobs$1.invokeSuspend(App.kt:35)
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:104)
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:811)
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:715)
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:702)
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@30ba15a, Dispatchers.Default]
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Resources android.content.Context.getResources()' on a null object reference
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: 	at helium314.keyboard.latin.settings.Settings.isTablet(Settings.java:540)
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: 	at helium314.keyboard.latin.settings.Defaults.getDefault(Defaults.kt:34)
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: 	at helium314.keyboard.latin.settings.SettingsSubtype.<clinit>(SettingsSubtype.kt:124)
+12-15 06:18:47.371  2835  2934 E AndroidRuntime: 	... 10 more
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: FATAL EXCEPTION: Blocking Thread #1
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: Process: com.google.android.gm, PID: 2581
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: android.os.RemoteException: The com.google.android.gms.auth.accounts provider is not available.
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at qwz.k(PG:7)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at aaaa.a(PG:4)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at zxe.g(PG:9)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at zxa.invokeSuspend(PG:4)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at zxa.invoke(PG:2)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at zxc.invokeSuspend(PG:3)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at bbcd.resumeWith(PG:5)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at bbjb.run(PG:8)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at bbjo.k(PG:15)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at bbej.t(PG:10)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at bbej.w(PG:2)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at kle.apply(PG:29)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at aemz.a(PG:17)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at avfd.a(PG:3)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at avep.c(PG:2)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at aver.run(PG:9)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at yqa.run(PG:1)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at wvy.run(PG:9)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1012)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	at yqd.run(PG:6)
+12-15 06:18:59.513  2581  3162 E AndroidRuntime: 	Suppressed: bbiz: [bbku{Cancelling}@74d4c69, ErrorLogging[avgy@b67b6ee[ypr@ef9978f[Running, pool size = 9, active threads = 4, queued tasks = 0, completed tasks = 39]]]]
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: FATAL EXCEPTION: DefaultDispatcher-worker-2
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: Process: helium314.keyboard.debug, PID: 4050
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: java.lang.ExceptionInInitializerError
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeUtilsAdditional.createAdditionalSubtypes(SubtypeUtilsAdditional.kt:116)
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeSettings.loadAdditionalSubtypes(SubtypeSettings.kt:245)
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeSettings.init(SubtypeSettings.kt:214)
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: 	at helium314.keyboard.latin.App$onCreate$jobs$1.invokeSuspend(App.kt:35)
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:104)
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:811)
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:715)
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:702)
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@1a56868, Dispatchers.Default]
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Resources android.content.Context.getResources()' on a null object reference
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: 	at helium314.keyboard.latin.settings.Settings.isTablet(Settings.java:540)
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: 	at helium314.keyboard.latin.settings.Defaults.getDefault(Defaults.kt:34)
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: 	at helium314.keyboard.latin.settings.SettingsSubtype.<clinit>(SettingsSubtype.kt:124)
+12-15 06:19:19.721  4050  4204 E AndroidRuntime: 	... 10 more
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: FATAL EXCEPTION: DefaultDispatcher-worker-2
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: Process: helium314.keyboard.debug, PID: 4793
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: java.lang.ExceptionInInitializerError
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeUtilsAdditional.createAdditionalSubtypes(SubtypeUtilsAdditional.kt:116)
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeSettings.loadAdditionalSubtypes(SubtypeSettings.kt:245)
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeSettings.init(SubtypeSettings.kt:214)
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: 	at helium314.keyboard.latin.App$onCreate$jobs$1.invokeSuspend(App.kt:35)
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:104)
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:811)
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:715)
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:702)
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@1a56868, Dispatchers.Default]
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Resources android.content.Context.getResources()' on a null object reference
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: 	at helium314.keyboard.latin.settings.Settings.isTablet(Settings.java:540)
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: 	at helium314.keyboard.latin.settings.Defaults.getDefault(Defaults.kt:34)
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: 	at helium314.keyboard.latin.settings.SettingsSubtype.<clinit>(SettingsSubtype.kt:124)
+12-15 06:19:29.863  4793  4929 E AndroidRuntime: 	... 10 more
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: FATAL EXCEPTION: DefaultDispatcher-worker-2
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: Process: helium314.keyboard.debug, PID: 5639
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: java.lang.ExceptionInInitializerError
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeUtilsAdditional.createAdditionalSubtypes(SubtypeUtilsAdditional.kt:116)
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeSettings.loadAdditionalSubtypes(SubtypeSettings.kt:245)
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeSettings.init(SubtypeSettings.kt:214)
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: 	at helium314.keyboard.latin.App$onCreate$jobs$1.invokeSuspend(App.kt:35)
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:104)
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:811)
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:715)
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:702)
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@1a56868, Dispatchers.Default]
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Resources android.content.Context.getResources()' on a null object reference
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: 	at helium314.keyboard.latin.settings.Settings.isTablet(Settings.java:540)
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: 	at helium314.keyboard.latin.settings.Defaults.getDefault(Defaults.kt:34)
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: 	at helium314.keyboard.latin.settings.SettingsSubtype.<clinit>(SettingsSubtype.kt:124)
+12-15 06:19:58.559  5639  5677 E AndroidRuntime: 	... 10 more
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: FATAL EXCEPTION: DefaultDispatcher-worker-2
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: Process: helium314.keyboard.debug, PID: 7157
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: java.lang.ExceptionInInitializerError
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeUtilsAdditional.createAdditionalSubtypes(SubtypeUtilsAdditional.kt:116)
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeSettings.loadAdditionalSubtypes(SubtypeSettings.kt:245)
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeSettings.init(SubtypeSettings.kt:214)
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: 	at helium314.keyboard.latin.App$onCreate$jobs$1.invokeSuspend(App.kt:35)
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:104)
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:811)
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:715)
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:702)
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@1ad5481, Dispatchers.Default]
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Resources android.content.Context.getResources()' on a null object reference
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: 	at helium314.keyboard.latin.settings.Settings.isTablet(Settings.java:540)
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: 	at helium314.keyboard.latin.settings.Defaults.getDefault(Defaults.kt:34)
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: 	at helium314.keyboard.latin.settings.SettingsSubtype.<clinit>(SettingsSubtype.kt:124)
+12-15 06:21:16.892  7157  7206 E AndroidRuntime: 	... 10 more
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: FATAL EXCEPTION: DefaultDispatcher-worker-1
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: Process: helium314.keyboard.debug, PID: 7509
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: java.lang.ExceptionInInitializerError
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeUtilsAdditional.createAdditionalSubtypes(SubtypeUtilsAdditional.kt:116)
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeSettings.loadAdditionalSubtypes(SubtypeSettings.kt:245)
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: 	at helium314.keyboard.latin.utils.SubtypeSettings.init(SubtypeSettings.kt:214)
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: 	at helium314.keyboard.latin.App$onCreate$jobs$1.invokeSuspend(App.kt:35)
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:104)
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:811)
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:715)
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:702)
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@1ad5481, Dispatchers.Default]
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Resources android.content.Context.getResources()' on a null object reference
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: 	at helium314.keyboard.latin.settings.Settings.isTablet(Settings.java:540)
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: 	at helium314.keyboard.latin.settings.Defaults.getDefault(Defaults.kt:34)
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: 	at helium314.keyboard.latin.settings.SettingsSubtype.<clinit>(SettingsSubtype.kt:124)
+12-15 06:21:39.034  7509  7528 E AndroidRuntime: 	... 10 more
