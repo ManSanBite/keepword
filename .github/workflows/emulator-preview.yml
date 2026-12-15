@@ -4,14 +4,6 @@ name: Emulator preview
 # screen recording, so the keyboard can be seen without a phone or a strong laptop.
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/**"]
-    paths-ignore:
-      - "docs/**"
-
-permissions:
-  contents: write
-
 jobs:
   preview:
     runs-on: ubuntu-latest
@@ -61,13 +53,3 @@ jobs:
           path: preview/
           retention-days: 14
 
-      - name: Commit screenshots to the branch (so they can be viewed without downloading)
-        if: always() && github.ref_type == 'branch' && startsWith(github.ref_name, 'claude/')
-        run: |
-          rm -rf docs/preview && mkdir -p docs/preview
-          cp preview/*.png preview/*.xml preview/*.txt docs/preview/ 2>/dev/null || true
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/preview
-          git commit -m "Emulator preview screenshots" || exit 0
-          git push origin HEAD:${{ github.ref_name }}
