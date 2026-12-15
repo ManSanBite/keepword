@@ -139,6 +139,12 @@ public interface DictionaryFacilitator {
         return helium314.keyboard.latin.dictionary.Dictionary.NOT_A_PROBABILITY;
     }
 
+    // learning-keyboard: true if the word is in the user's personal dictionary (words they added on
+    // purpose; not the typing history, which also holds typos). Used by the quick-save button.
+    default boolean isInUserDictionary(final String word) {
+        return false;
+    }
+
     boolean isValidSuggestionWord(final String word);
 
     void clearUserHistoryDictionary(final Context context);

@@ -12,17 +12,13 @@ object QuickSaveRules {
     const val NOT_IN_DICTIONARY = -1
 
     /**
-     * Words at or above this frequency are everyday words, so they are not offered.
-     * In HeliBoard's English (US) dictionary, 126 is the frequency of the 3,000th most common
-     * word ("apartment"); "weather" (132) is not offered, "brilliant" (115) is.
+     * A word the dictionary knows but rates below this is obscure ("hallo", "hullo"), so it is
+     * more likely a slip for a nearby word than a word the user meant.
      */
-    const val COMMON_WORD_MIN_FREQUENCY = 126
+    const val OBSCURE_WORD_MAX_FREQUENCY = 50
 
-    /**
-     * A misspelled word shows the user is still learning it, so its fix is offered unless it is one
-     * of the few hundred most common words. 150 is about the 400th word ("because" is 160).
-     */
-    const val VERY_COMMON_WORD_MIN_FREQUENCY = 150
+    /** A known but obscure word is treated as a typo only if a fix costs at most this ([spellingCost]). */
+    const val OBSCURE_WORD_MAX_FIX_COST = 1.0
 
     /** Shortest word worth offering. */
     const val MIN_LENGTH = 3
@@ -67,9 +63,34 @@ object QuickSaveRules {
         "يعني والله ابي أبي ابغى أبغى عايز عاوز بدي اريد أريد"
     ).split(' ').filter { it.isNotBlank() }.map { TextNormalizer.normalize(it) }.toSet()
 
-    fun isCommon(frequency: Int): Boolean = frequency >= COMMON_WORD_MIN_FREQUENCY
+    fun isObscure(frequency: Int): Boolean = frequency in 0 until OBSCURE_WORD_MAX_FREQUENCY
 
-    fun isVeryCommon(frequency: Int): Boolean = frequency >= VERY_COMMON_WORD_MIN_FREQUENCY
+    /**
+     * True if [typed] is [word] with one slip of the finger: a letter doubled or added next to its
+     * own key, a neighbouring key hit instead, or two letters swapped. Such a slip says nothing about
+     * whether the user knows the word ("hhello"), unlike a spelling mistake ("purches").
+     */
+    fun isTypingSlip(typed: String, word: String): Boolean {
+        val a = typed.lowercase()
+        val b = word.lowercase()
+        if (editDistance(a, b) != 1) return false
+        if (a.length == b.length) {
+            val diff = a.indices.filter { a[it] != b[it] }
+            return when (diff.size) {
+                1 -> areNeighbourKeys(a[diff[0]], b[diff[0]])
+                2 -> diff[1] == diff[0] + 1 && a[diff[0]] == b[diff[1]] && a[diff[1]] == b[diff[0]]
+                else -> false
+            }
+        }
+        if (a.length != b.length + 1) return false // a missing letter is a spelling mistake
+        // one extra letter in what was typed: a double ("hhello") or a neighbour of the letter beside it
+        val i = a.indices.first { it >= b.length || a[it] != b[it] }
+        val extra = a[i]
+        val before = a.getOrNull(i - 1)
+        val after = a.getOrNull(i + 1)
+        return extra == before || extra == after
+            || (before != null && areNeighbourKeys(extra, before)) || (after != null && areNeighbourKeys(extra, after))
+    }
 
     /**
      * Picks the spelling fix for [typed] from the dictionary's suggestions.
@@ -92,35 +113,50 @@ object QuickSaveRules {
 
     /**
      * How unlikely it is that [typed] was meant to be [word]: [spellingCost] less a little for
-     * more common words (up to 0.5 for the most common).
+     * more common words (up to 0.8 for the most common).
      */
     fun fixCost(typed: String, word: String, frequency: Int): Double =
-        spellingCost(typed, word) - 0.5 * frequency.coerceIn(0, 255) / 255.0
+        spellingCost(typed, word) - 0.8 * frequency.coerceIn(0, 255) / 255.0
 
     /**
-     * Edit distance with learner-friendly costs. A changed vowel, a neighbouring key, or a missing or
-     * extra vowel or "h" costs less than other changes. A change in the first third of the word costs more
-     * and one in the last third less, since the start of a word is rarely wrong.
+     * Edit distance with learner-friendly costs. A changed vowel, a neighbouring key, a doubled or
+     * undoubled letter, a missing vowel, "h" or apostrophe cost less than other changes, and a missing
+     * letter less than an extra one (learners leave letters out more than they add them). A change in
+     * the first third of the word costs a little more and one in the last third less, since the start
+     * of a word is rarely wrong.
      */
     fun spellingCost(typed: String, word: String): Double {
         val a = typed.lowercase()
         val b = word.lowercase()
         fun weight(i: Int) = when {
             a.isEmpty() -> 1.0
-            i * 3 < a.length -> 1.5
+            i * 3 < a.length -> 1.3
             i * 3 >= a.length * 2 -> 0.6
             else -> 1.0
         }
+        // cost of the word's letter b[j] not being typed
+        fun missing(j: Int): Double = when {
+            b[j] == '\'' || b[j] == '’' -> 0.2
+            (j > 0 && b[j - 1] == b[j]) || (j + 1 < b.length && b[j + 1] == b[j]) -> 0.4
+            b[j] in VOWELS || b[j] == 'h' -> 0.6
+            else -> 0.9
+        }
+        // cost of the typed letter a[i] not being in the word
+        fun extra(i: Int): Double = when {
+            (i > 0 && a[i - 1] == a[i]) || (i + 1 < a.length && a[i + 1] == a[i]) -> 0.4
+            a[i] in VOWELS || a[i] == 'h' -> 0.8
+            else -> 1.0
+        }
         val d = Array(a.length + 1) { DoubleArray(b.length + 1) }
-        for (i in 1..a.length) d[i][0] = d[i - 1][0] + insertCost(a[i - 1]) * weight(i - 1)
-        for (j in 1..b.length) d[0][j] = d[0][j - 1] + insertCost(b[j - 1]) * weight(0)
+        for (i in 1..a.length) d[i][0] = d[i - 1][0] + extra(i - 1) * weight(i - 1)
+        for (j in 1..b.length) d[0][j] = d[0][j - 1] + missing(j - 1) * weight(0)
         for (i in 1..a.length) {
             val w = weight(i - 1)
             for (j in 1..b.length) {
                 val sub = if (a[i - 1] == b[j - 1]) 0.0 else substituteCost(a[i - 1], b[j - 1]) * w
                 var v = minOf(
-                    d[i - 1][j] + insertCost(a[i - 1]) * w,
-                    d[i][j - 1] + insertCost(b[j - 1]) * w,
+                    d[i - 1][j] + extra(i - 1) * w,
+                    d[i][j - 1] + missing(j - 1) * w,
                     d[i - 1][j - 1] + sub,
                 )
                 if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) {
@@ -135,9 +171,6 @@ object QuickSaveRules {
     }
 
     private const val VOWELS = "aeiouy"
-
-    // a missing or extra vowel or silent "h" ("exausted") is a cheap mistake
-    private fun insertCost(c: Char) = if (c in VOWELS || c == 'h') 0.6 else 1.0
 
     private fun substituteCost(x: Char, y: Char) = when {
         x in VOWELS && y in VOWELS -> 0.6

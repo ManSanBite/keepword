@@ -32,12 +32,6 @@ class QuickSaveRulesTest {
         assertFalse(QuickSaveRules.looksLikeName("Briliant", NOT_IN_DICTIONARY, NOT_IN_DICTIONARY))
     }
 
-    @Test fun commonWords() {
-        assertTrue(QuickSaveRules.isCommon(222))
-        assertTrue(QuickSaveRules.isCommon(132)) // weather
-        assertFalse(QuickSaveRules.isCommon(115)) // brilliant
-        assertFalse(QuickSaveRules.isCommon(NOT_IN_DICTIONARY))
-    }
 
     @Test fun fixesMisspelling() {
         assertEquals("exhausted", QuickSaveRules.pickSpellingFix("exausted", listOf("exausted", "exhausted"), frequencyOf))
@@ -62,6 +56,21 @@ class QuickSaveRulesTest {
         assertEquals("weird", QuickSaveRules.pickSpellingFix("wierd", listOf("wired", "weird"), freq4))
     }
 
+    @Test fun learnerMisspellings() {
+        // frequencies from the app's English dictionary
+        val dict = mapOf(
+            "address" to 132, "dress" to 123, "finally" to 143, "final" to 155, "finale" to 116,
+            "library" to 135, "libra" to 60, "surprise" to 122, "supreme" to 112, "you're" to 160, "your" to 156,
+        )
+        val freq: (String) -> Int = { dict[it] ?: NOT_IN_DICTIONARY }
+        fun fix(typed: String) = QuickSaveRules.pickSpellingFix(typed, dict.keys.toList(), freq)
+        assertEquals("address", fix("adress")) // a doubled letter written once
+        assertEquals("finally", fix("finaly"))
+        assertEquals("library", fix("libary")) // a missing letter
+        assertEquals("surprise", fix("suprise"))
+        assertEquals("you're", fix("youre")) // a missing apostrophe
+    }
+
     @Test fun neighbourKeys() {
         assertTrue(QuickSaveRules.areNeighbourKeys('a', 'q'))
         assertTrue(QuickSaveRules.areNeighbourKeys('a', 'w'))
@@ -71,10 +80,6 @@ class QuickSaveRulesTest {
         assertFalse(QuickSaveRules.areNeighbourKeys('q', 'z'))
     }
 
-    @Test fun onlyTheMostCommonWordsAreSkippedAsFixes() {
-        assertFalse(QuickSaveRules.isVeryCommon(131)) // purchase
-        assertTrue(QuickSaveRules.isVeryCommon(160)) // because
-    }
 
     @Test fun noFixWhenTooFarOrUnknown() {
         assertNull(QuickSaveRules.pickSpellingFix("xyzzy", listOf("exhausted"), frequencyOf))
@@ -101,5 +106,21 @@ class QuickSaveRulesTest {
         assertFalse(t.isMuted("exhausted"))
         t.onIgnored("exhausted")
         assertTrue(t.isMuted("exhausted"))
+    }
+
+    @Test fun typingSlipsAreToldFromSpellingMistakes() {
+        assertTrue(QuickSaveRules.isTypingSlip("hhello", "hello")) // doubled letter
+        assertTrue(QuickSaveRules.isTypingSlip("hrllo", "hello")) // neighbouring key
+        assertTrue(QuickSaveRules.isTypingSlip("hlelo", "hello")) // swapped letters
+        assertTrue(QuickSaveRules.isTypingSlip("hellpo", "hello")) // extra key next to the right one
+        assertFalse(QuickSaveRules.isTypingSlip("purches", "purchase")) // spelling mistake
+        assertFalse(QuickSaveRules.isTypingSlip("hallo", "hello")) // a vowel, not a neighbouring key
+        assertFalse(QuickSaveRules.isTypingSlip("helo", "hello")) // missing letter
+    }
+
+    @Test fun obscureWords() {
+        assertTrue(QuickSaveRules.isObscure(28)) // hallo
+        assertFalse(QuickSaveRules.isObscure(56)) // serendipity
+        assertFalse(QuickSaveRules.isObscure(NOT_IN_DICTIONARY))
     }
 }
