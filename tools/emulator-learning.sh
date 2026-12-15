@@ -11,8 +11,23 @@ N=0
 
 shot() { N=$((N+1)); f=$(printf "%02d-%s.png" "$N" "$1"); adb exec-out screencap -p > "$OUT/$f"; echo "saved $f"; }
 
-# Types text; spaces as %s, as `adb shell input text` needs.
-type_text() { adb shell input text "$(printf '%s' "$1" | sed 's/ /%s/g')"; sleep 2.5; }
+# Types lowercase text by tapping the keyboard's keys, like a person (`adb shell input text`
+# skips the keyboard's word handling). Key centres are for HeliBoard's QWERTY on a Pixel 6.
+type_text() {
+  local cmds
+  cmds=$(python3 - "$1" <<'PY'
+import sys
+rows = [("qwertyuiop", 1716, 58, 107), ("asdfghjkl", 1868, 112, 107), ("zxcvbnm", 2026, 218, 107)]
+pos = {" ": (592, 2180)}
+for keys, y, x0, step in rows:
+    for i, k in enumerate(keys):
+        pos[k] = (x0 + i * step, y)
+print(";".join(f"input tap {pos[c][0]} {pos[c][1]}" for c in sys.argv[1].lower() if c in pos))
+PY
+)
+  adb shell "$cmds"
+  sleep 2.5
+}
 
 # Taps the "+ word" button: the yellow pill at the end of the suggestion bar, found by its color.
 tap_save_pill() {
@@ -71,7 +86,7 @@ tap_save_pill && shot saved-exhausted
 clear_field
 
 # 2) A misspelled word: which fix does the button offer, and what do the suggestions show?
-type_text "Purches"
+type_text "purches"
 shot typing-purches
 type_text " "
 shot typed-purches
