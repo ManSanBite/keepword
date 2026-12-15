@@ -115,8 +115,8 @@ object Replacement {
         val assets = context.applicationContext.assets
         ExecutorUtils.getBackgroundExecutor(ExecutorUtils.KEYBOARD).execute {
             try {
-                thesaurus = assets.open("learning/thesaurus_en.tsv.gz").use { entries ->
-                    assets.open("learning/exceptions_en.tsv.gz").use { exceptions -> Thesaurus.load(entries, exceptions) }
+                thesaurus = assets.open("learning/thesaurus_en.tsv").use { entries ->
+                    assets.open("learning/exceptions_en.tsv").use { exceptions -> Thesaurus.load(entries, exceptions) }
                 }
                 Log.i(TAG, "thesaurus loaded")
             } catch (e: Exception) {

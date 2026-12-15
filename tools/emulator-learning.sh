@@ -42,7 +42,7 @@ PY
 clear_field() { adb shell input keyevent KEYCODE_MOVE_END; for i in $(seq 1 60); do adb shell input keyevent KEYCODE_DEL; done; sleep 1; }
 
 adb wait-for-device
-unzip -l keyboard/app/build/outputs/apk/debug/*.apk | grep -E "learning/|emoji_" || echo "no learning assets in the APK"
+unzip -l keyboard/app/build/outputs/apk/debug/*.apk | grep -E "learning/" || echo "no learning assets in the APK"
 # keep the screen on and unlocked for the whole test
 adb shell svc power stayon true
 adb shell input keyevent KEYCODE_WAKEUP
@@ -56,19 +56,10 @@ adb shell setprop log.tag.Replacement DEBUG
 adb shell setprop log.tag.QuickSave DEBUG
 adb logcat -c
 
-# A plain text box: a new contact's name field.
-adb shell am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/contact
+# The companion app's "Try the keyboard here" box, which takes focus and opens the keyboard.
+adb install -r -g app/build/outputs/apk/debug/*.apk || { echo "app APK did not install"; exit 1; }
+adb shell monkey -p org.learningkeyboard.app -c android.intent.category.LAUNCHER 1 >/dev/null
 sleep 8
-adb shell rm -f /sdcard/ui.xml; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-XY=$(adb shell cat /sdcard/ui.xml 2>/dev/null | python3 -c '
-import re,sys
-x=sys.stdin.read()
-for n in re.findall(r"<node [^>]*>", x):
-    if "android.widget.EditText" in n:
-        a,b,c,d=map(int,re.search(r"bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"",n).groups()); print((a+c)//2,(b+d)//2); break')
-echo "text box at: ${XY:-not found, tapping the first name box}"
-adb shell input tap ${XY:-540 880}  # the "First name" box on a Pixel 6
-sleep 3
 shot keyboard-open
 
 # 1) Save "exhausted" with the button.

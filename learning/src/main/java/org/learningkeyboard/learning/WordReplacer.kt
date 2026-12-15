@@ -3,7 +3,6 @@ package org.learningkeyboard.learning
 import java.io.BufferedReader
 import java.io.InputStream
 import java.io.InputStreamReader
-import java.util.zip.GZIPInputStream
 
 /**
  * Finds a saved word that can replace a word the user typed, in the grammar form that fits.
@@ -168,10 +167,13 @@ class Thesaurus private constructor(
     companion object {
         private fun key(lemma: String, pos: Char) = "$lemma|$pos"
 
-        /** Reads the gzipped files built by tools/build_thesaurus.py. Takes a moment: call it off the UI thread. */
-        fun load(thesaurusGz: InputStream, exceptionsGz: InputStream): Thesaurus {
+        /**
+         * Reads the files built by tools/build_thesaurus.py. They are plain text because the Android
+         * build unpacks .gz assets, so a .gz name is not found on the phone. Takes a moment: call it off the UI thread.
+         */
+        fun load(thesaurus: InputStream, exceptions: InputStream): Thesaurus {
             val entries = HashMap<String, Entry>(32_000)
-            lines(thesaurusGz) { line ->
+            lines(thesaurus) { line ->
                 val parts = line.split('\t')
                 if (parts.size == 3) {
                     val related = if (parts[2].isEmpty()) emptyList() else parts[2].split(',')
@@ -180,7 +182,7 @@ class Thesaurus private constructor(
             }
             val irregular = HashMap<String, MutableList<Pair<String, Char>>>()
             val lemmas = HashSet<String>()
-            lines(exceptionsGz) { line ->
+            lines(exceptions) { line ->
                 val parts = line.split('\t')
                 val lemmaAndPos = parts.getOrNull(1)?.split('|')
                 if (parts.size == 2 && lemmaAndPos?.size == 2 && lemmaAndPos[1].isNotEmpty()) {
@@ -199,8 +201,8 @@ class Thesaurus private constructor(
                 irregular.values.toSet(),
             )
 
-        private inline fun lines(gz: InputStream, block: (String) -> Unit) {
-            BufferedReader(InputStreamReader(GZIPInputStream(gz), Charsets.UTF_8)).use { r ->
+        private inline fun lines(input: InputStream, block: (String) -> Unit) {
+            BufferedReader(InputStreamReader(input, Charsets.UTF_8)).use { r ->
                 while (true) {
                     val line = r.readLine() ?: break
                     if (line.isEmpty() || line.startsWith("#")) continue

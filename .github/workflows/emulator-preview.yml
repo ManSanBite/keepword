@@ -35,7 +35,7 @@ jobs:
           if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then echo "$DEBUG_KEYSTORE_BASE64" | base64 -d > debug.keystore; else echo "No DEBUG_KEYSTORE_BASE64 secret; using this runner's own debug key"; fi
 
       - name: Build keyboard debug APK
-        run: ./gradlew --stacktrace :keyboard:assembleDebug
+        run: ./gradlew --stacktrace :keyboard:assembleDebug :app:assembleDebug
 
       - name: Free disk space for the emulator
         run: |
