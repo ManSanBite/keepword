@@ -343,6 +343,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             resources.getString(R.string.learning_quick_save_kept_spelling, candidate.typed.lowercase())
         else resources.getString(R.string.learning_quick_save_done)
         applySavedWordHighlights()
+        applyReplacementOffer()
         postDelayed({
             showingSavedFeedback = false
             quickSaveCandidate = null
@@ -355,6 +356,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
                 && !toolbarContainer.isVisible && suggestionsStrip.isVisible
         if (quickSaveView.isVisible == show) return
         quickSaveView.isVisible = show
+        if (show) quickSaveCandidate?.shown = true
         // the suggestions get narrower or wider: lay them out again once the new width is known
         suggestionsStrip.doOnNextLayout { post { relayoutSuggestions() } }
     }
@@ -382,8 +384,13 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     private fun applyReplacementOffer() {
         val offer = replacementOffer ?: return
         if (isExternalSuggestionVisible || suggestedWords is PunctuationSuggestions) return
-        val slot = wordViews.firstOrNull { it.parent === suggestionsStrip } ?: return
-        if (slot === wordViews.getOrNull(layoutHelper.centerPositionInStrip())) return // only one word shown
+        // never the middle slot, and never the slot showing the typed word: tapping that is how
+        // the user stops an autocorrect
+        val center = wordViews.getOrNull(layoutHelper.centerPositionInStrip())
+        val slot = wordViews.firstOrNull { view ->
+            view.parent === suggestionsStrip && view !== center
+                && (view.tag as? Int)?.let { it < suggestedWords.size && suggestedWords.getInfo(it).isKindOf(SuggestedWordInfo.KIND_TYPED) } != true
+        } ?: return
         slot.text = offer.replacement
         slot.contentDescription = offer.replacement
         slot.tag = offer
@@ -525,6 +532,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
 
     @SuppressLint("ClickableViewAccessibility") // no need for View#performClick, we only return false mostly anyway
     private fun onLongClickSuggestion(wordView: TextView): Boolean {
+        if (wordView.tag is ReplacementOffer) return true // learning-keyboard: no delete icon on the user's saved word
         var showIcon = true
         if (wordView.tag is Int) {
             val index = wordView.tag as Int

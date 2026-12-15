@@ -30,6 +30,9 @@ data class QuickSaveCandidate(
 ) {
     /** Set when the user tapped the button, so it does not count as ignored. */
     var handled = false
+
+    /** Set when the button was on screen; only then can it be ignored. */
+    var shown = false
 }
 
 /**
@@ -55,7 +58,8 @@ object QuickSave {
         context: Context, last: LastComposedWord, facilitator: DictionaryFacilitator, noLearning: Boolean
     ): QuickSaveCandidate? {
         if (last === lastSeen) return current?.takeUnless { it.handled }
-        current?.let { if (!it.handled) ignores.onIgnored(it.saveAs) }
+        // muted by what was typed, so an ignored fix for a typo does not mute the correct word
+        current?.let { if (it.shown && !it.handled) ignores.onIgnored(it.typed) }
         lastSeen = last
         val committed = last.mCommittedWord?.toString()?.trim().orEmpty()
         if (noLearning || committed.isEmpty()) {

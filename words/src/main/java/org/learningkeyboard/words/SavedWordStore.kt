@@ -32,8 +32,13 @@ class SavedWordStore private constructor(context: Context) {
     /** The saved words (lowercase). Fast, safe on the UI thread. */
     fun snapshot(): Set<String> = keys
 
+    private val lock = Any()
+
     init {
-        io.execute { keys = loadKeys() }
+        io.execute {
+            val loaded = loadKeys()
+            synchronized(lock) { keys = keys + loaded } // keep words added while loading
+        }
     }
 
     /** True if this word (in any letter case) is saved. Fast, safe on the UI thread. */
@@ -45,8 +50,10 @@ class SavedWordStore private constructor(context: Context) {
      */
     fun add(word: String, language: String, needsSpellingCheck: Boolean = false): Boolean {
         val k = key(word)
-        if (k.isEmpty() || k in keys) return false
-        keys = keys + k
+        synchronized(lock) {
+            if (k.isEmpty() || k in keys) return false
+            keys = keys + k
+        }
         val now = System.currentTimeMillis()
         io.execute {
             val values = ContentValues().apply {
@@ -82,8 +89,7 @@ class SavedWordStore private constructor(context: Context) {
         helper.readableDatabase.query(TABLE, arrayOf(COL_TEXT), null, null, null, null, null).use { c ->
             while (c.moveToNext()) set += c.getString(0)
         }
-        // keep words added while loading
-        return set + keys
+        return set
     }
 
     private class Helper(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, DB_VERSION) {

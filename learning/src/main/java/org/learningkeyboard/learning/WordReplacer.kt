@@ -182,9 +182,9 @@ class Thesaurus private constructor(
             val lemmas = HashSet<String>()
             lines(exceptionsGz) { line ->
                 val parts = line.split('\t')
-                if (parts.size == 2) {
-                    val (lemma, pos) = parts[1].split('|')
-                    irregular.getOrPut(parts[0]) { ArrayList(1) } += lemma to pos[0]
+                val lemmaAndPos = parts.getOrNull(1)?.split('|')
+                if (parts.size == 2 && lemmaAndPos?.size == 2 && lemmaAndPos[1].isNotEmpty()) {
+                    irregular.getOrPut(parts[0]) { ArrayList(1) } += lemmaAndPos[0] to lemmaAndPos[1][0]
                     lemmas += parts[1]
                 }
             }

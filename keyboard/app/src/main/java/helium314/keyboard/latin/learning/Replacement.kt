@@ -33,7 +33,7 @@ object Replacement {
     private const val TAG = "Replacement"
 
     @Volatile private var thesaurus: Thesaurus? = null
-    private var loading = false
+    @Volatile private var loading = false
     private var facilitator: DictionaryFacilitator? = null
     private val replacer by lazy {
         WordReplacer(thesaurus!!) { word -> (facilitator?.getMainDictionaryFrequency(word) ?: -1) >= 0 }
@@ -112,11 +112,12 @@ object Replacement {
         val assets = context.applicationContext.assets
         ExecutorUtils.getBackgroundExecutor(ExecutorUtils.KEYBOARD).execute {
             try {
-                thesaurus = Thesaurus.load(
-                    assets.open("learning/thesaurus_en.tsv.gz"), assets.open("learning/exceptions_en.tsv.gz")
-                )
+                thesaurus = assets.open("learning/thesaurus_en.tsv.gz").use { entries ->
+                    assets.open("learning/exceptions_en.tsv.gz").use { exceptions -> Thesaurus.load(entries, exceptions) }
+                }
             } catch (e: Exception) {
                 Log.e(TAG, "could not load the thesaurus", e)
+                loading = false // try again on a later word
             }
         }
     }
