@@ -1,0 +1,11 @@
+--- crashes
+--- SystemSubtypes
+12-15 17:44:29.863  1425  1850 I SystemSubtypesReportModule: SystemSubtypesReportModule.onCreate():51 
+12-15 17:44:30.459  1425  1425 I SystemSubtypesReportModule: SystemSubtypesReportModule$4.onSetCurrentInputMethodSubtype():160 implicit
+12-15 17:44:30.501  1425  1425 I SystemSubtypesReportModule: SystemSubtypesReportModule$2.onEnabledInputMethodEntriesChanged():122 1 entries
+12-15 17:44:30.544  1425  1425 I SystemSubtypesReportModule: SystemSubtypesReportModule$3.onCurrentInputMethodEntryChanged():136 entry: en-US, source: UNSPECIFIED
+12-15 17:44:30.544  1425  1425 I SystemSubtypesReportModule: SystemSubtypesReportModule.switchToSubtypeByEntry():205 en-US
+12-15 17:44:30.589  1425  1425 I SystemSubtypesReportModule: SystemSubtypesReportModule$4.onSetCurrentInputMethodSubtype():160 en_US
+12-15 17:44:42.255  1425  1425 I SystemSubtypesReportModule: SystemSubtypesReportModule$3.onCurrentInputMethodEntryChanged():136 entry: en-US, source: UNSPECIFIED
+12-15 17:45:50.114  3362  3583 I SystemSubtypesReportModule: SystemSubtypesReportModule.onCreate():51 
+12-15 17:45:50.163  3362  3362 I SystemSubtypesReportModule: SystemSubtypesReportModule$2.onEnabledInputMethodEntriesChanged():122 1 entries
