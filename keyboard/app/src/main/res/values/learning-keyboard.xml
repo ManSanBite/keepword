@@ -19,4 +19,10 @@
     <string name="learning_setup_arabic_added">Arabic keyboard added. Tap the globe key to switch between English and Arabic.</string>
     <string name="learning_setup_swipe_typing">Turn on swipe typing (optional)</string>
     <string name="learning_setup_swipe_typing_on">Swipe typing is on</string>
+    <!-- Settings: where the language switch is (Basic page) -->
+    <string name="learning_language_switch">Switch language</string>
+    <string name="learning_language_switch_summary">Long-pressing the space bar always opens the language list.</string>
+    <string name="learning_language_switch_globe">Globe key next to the space bar</string>
+    <string name="learning_language_switch_space_swipe">Swipe the space bar left or right</string>
+    <string name="learning_language_switch_long_press">Long-press the space bar only</string>
 </resources>

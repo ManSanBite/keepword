@@ -26,6 +26,11 @@ Changes made so far inside `keyboard/`:
 - Setup wizard: `WelcomeWizard.kt` calls `LearningSetupExtraSteps` (`settings/LearningSetup.kt`) on its
   last step, to add the Arabic keyboard (and show the globe key) and turn on swipe typing. `LoadGestureLibPreference.kt` was split
   so its dialogs (`LoadGestureLibDialogs`) can be reused there.
+- `settings/LanguageSwitchPreference.kt` (new, ours): the Basic page's "Switch language" choice (globe key,
+  space bar swipe, or long-press space only). It writes HeliBoard's own globe key and space swipe settings.
+- `latin/learning/SystemSubtypes.kt` (new, ours): on Android 14+, tells Android which languages are enabled,
+  so Android's keyboard button under the keyboard lists them. Called from `RichInputMethodManager.refreshSubtypeCaches()`;
+  `LatinIME.switchToSubtype(...)` reports our own switches back to Android.
 - `DictionaryInfoUtils.kt` / `DictionaryFactory.kt`: emoji dictionaries bundled in assets count as
   available (no "emoji dictionary required" popup) and load only when emoji suggestions are on.
   Sources: `docs/dictionaries.md`.

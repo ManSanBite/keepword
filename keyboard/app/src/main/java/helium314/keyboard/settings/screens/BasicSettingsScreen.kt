@@ -25,6 +25,7 @@ import helium314.keyboard.latin.utils.NextScreenIcon
 import helium314.keyboard.latin.utils.SubtypeLocaleUtils.displayName
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.getActivity
+import helium314.keyboard.settings.LanguageSwitchPreference
 import helium314.keyboard.settings.SearchSettingsScreen
 import helium314.keyboard.settings.SettingsActivity
 import helium314.keyboard.settings.SettingsWithoutKey
@@ -35,11 +36,15 @@ private val basicSettings = listOf(
     Settings.PREF_KEYBOARD_HEIGHT_SCALE_PREFIX,
     Settings.PREF_SHOW_NUMBER_ROW,
     Settings.PREF_SHOW_EMOJI_KEY,
+    LANGUAGE_SWITCH,
     Settings.PREF_VIBRATE_ON,
     Settings.PREF_SOUND_ON,
     Settings.PREF_AUTO_CORRECTION,
     Settings.PREF_ENABLE_CLIPBOARD_HISTORY,
 )
+
+/** Not a stored setting: [LanguageSwitchPreference] sets the globe key and space bar settings. */
+private const val LANGUAGE_SWITCH = "learning_language_switch"
 
 @Composable
 fun BasicSettingsScreen(
@@ -69,7 +74,8 @@ fun BasicSettingsScreen(
                     icon = R.drawable.ic_settings_languages
                 ) { NextScreenIcon() }
                 (basicSettings + swipeSetting).forEach { key ->
-                    if (key != null) SettingsActivity.settingsContainer[key]?.Preference()
+                    if (key == LANGUAGE_SWITCH) LanguageSwitchPreference()
+                    else if (key != null) SettingsActivity.settingsContainer[key]?.Preference()
                 }
                 Preference(
                     name = stringResource(R.string.learning_more_settings),

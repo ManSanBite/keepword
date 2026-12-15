@@ -54,6 +54,7 @@ import helium314.keyboard.latin.dictionary.history.UserHistoryDictUtils;
 import helium314.keyboard.latin.inputlogic.InputLogic;
 import helium314.keyboard.latin.learning.QuickSave; // learning-keyboard
 import helium314.keyboard.latin.learning.Replacement; // learning-keyboard
+import helium314.keyboard.latin.learning.SystemSubtypes; // learning-keyboard
 import helium314.keyboard.latin.learning.ReplacementOffer; // learning-keyboard
 import helium314.keyboard.latin.settings.Settings;
 import helium314.keyboard.latin.settings.SettingsSubtype;
@@ -756,6 +757,8 @@ public class LatinIME extends InputMethodService implements
     /** alias to onCurrentInputMethodSubtypeChanged with a better name, as it's also used for internal switching */
     public void switchToSubtype(InputMethodSubtype subtype) {
         onCurrentInputMethodSubtypeChanged(subtype);
+        // learning-keyboard: tell Android, so its keyboard button shows the same language
+        SystemSubtypes.INSTANCE.reportCurrent(this, mRichImm::getInputMethodInfoOfThisIme, subtype);
     }
 
     private void onStartInputInternal(EditorInfo editorInfo, boolean restarting) {
