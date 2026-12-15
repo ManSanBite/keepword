@@ -1,0 +1,36 @@
+name: Fetch dictionaries (one-off)
+
+# Downloads the English and Arabic emoji dictionaries and the Arabic main dictionary from
+# HeliBoard's dictionary repository and commits them to this branch. Remove after use.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/fetch-dicts.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Download
+        run: |
+          base=https://codeberg.org/Helium314/aosp-dictionaries/raw/branch/main
+          d=keyboard/app/src/main/assets/dicts
+          curl -fsSL -o $d/emoji_en.dict $base/emoji_cldr_signal_dictionaries/emoji_en.dict
+          curl -fsSL -o $d/emoji_ar.dict $base/emoji_cldr_signal_dictionaries/emoji_ar.dict
+          curl -fsSL -o $d/main_ar.dict $base/dictionaries/main_ar.dict
+          mkdir -p docs/dict-sources
+          curl -fsSL -o docs/dict-sources/README.md $base/README.md || true
+          curl -fsSL -o docs/dict-sources/emoji-README.md $base/emoji_cldr_signal_dictionaries/README.md || true
+          curl -fsSL -o docs/dict-sources/LICENSE $base/LICENSE || true
+          ls -la $d docs/dict-sources
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add keyboard/app/src/main/assets/dicts docs/dict-sources
+          git commit -m "Add English/Arabic emoji dictionaries and the Arabic main dictionary"
+          git push origin HEAD:${{ github.ref_name }}

@@ -9,6 +9,7 @@ import android.content.Context
 import android.text.TextUtils
 import com.android.inputmethod.latin.utils.BinaryDictionaryUtils
 import helium314.keyboard.latin.common.FileUtils
+import helium314.keyboard.latin.common.LocaleUtils
 import helium314.keyboard.latin.common.LocaleUtils.constructLocale
 import helium314.keyboard.latin.common.loopOverCodePoints
 import helium314.keyboard.latin.define.DecoderSpecificConstants
@@ -106,9 +107,16 @@ object DictionaryInfoUtils {
     }
 
     @JvmStatic
-    fun getLocalesWithEmojiDicts(context: Context): List<Locale> =
-        SubtypeSettings.getEnabledSubtypes(true)
-            .map { it.locale() }.filter { getCachedDictForLocaleAndType(it, Dictionary.TYPE_EMOJI, context) != null }
+    fun getLocalesWithEmojiDicts(context: Context): List<Locale> {
+        // learning-keyboard: also count emoji dicts bundled in the app's assets
+        val bundled = getAssetsDictionaryList(context).orEmpty()
+            .filter { it.substringBefore("_") == Dictionary.TYPE_EMOJI }
+            .map { extractLocaleFromAssetsDictionaryFile(it) }
+        return SubtypeSettings.getEnabledSubtypes(true).map { it.locale() }.filter { locale ->
+            getCachedDictForLocaleAndType(locale, Dictionary.TYPE_EMOJI, context) != null
+                || LocaleUtils.getBestMatch(locale, bundled) { it } != null
+        }
+    }
 
     @JvmStatic
     fun getCachedDictForLocaleAndType(locale: Locale, type: String, context: Context): File? =
