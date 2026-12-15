@@ -4,6 +4,15 @@ name: Emulator preview
 # screen recording, so the keyboard can be seen without a phone or a strong laptop.
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: "preview (settings and typing screenshots) or learning (saved-word features)"
+        type: choice
+        options: [preview, learning]
+        default: preview
+
+permissions:
+  contents: write
 
 jobs:
   preview:
@@ -50,13 +59,31 @@ jobs:
           disk-size: 4096M
           ram-size: 3072M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: bash tools/emulator-preview.sh
+          script: bash tools/emulator-${{ inputs.script || 'preview' }}.sh
 
       - name: Upload screenshots and recording
         if: always()
         uses: actions/upload-artifact@v5
         with:
           name: emulator-preview
-          path: preview/
+          path: |
+            preview/
+            learning-test/
           retention-days: 14
+
+      # Artifacts can't be opened from every place we work, so the screenshots also go to a branch.
+      - name: Push screenshots to the emulator-results branch
+        if: always()
+        run: |
+          dir=$([ -d learning-test ] && echo learning-test || echo preview)
+          [ -d "$dir" ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/results && cp -r "$dir" /tmp/results/
+          git checkout --orphan emulator-results
+          git rm -rf -q . && git clean -fdxq -e /tmp
+          cp -r /tmp/results/"$dir" .
+          git add "$dir"
+          git commit -q -m "Emulator results for ${GITHUB_SHA::7} (run $GITHUB_RUN_ID)"
+          git push -f origin emulator-results
 

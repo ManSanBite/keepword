@@ -141,6 +141,8 @@ object QuickSave {
             ComposedData.createForWord(word), NgramContext.getEmptyPrevWordsContext(0), keyboard,
             SettingsValuesForSuggestion(false, false), Suggest.SESSION_ID_TYPING, InputStyle.TYPING
         )
-        return QuickSaveRules.pickSpellingFix(word, results.map { it.word }) { facilitator.getMainDictionaryFrequency(it) }
+        val words = results.map { it.word }
+        Log.d(TAG, "spelling candidates for '$word': ${words.take(8)}")
+        return QuickSaveRules.pickSpellingFix(word, words) { facilitator.getMainDictionaryFrequency(it) }
     }
 }
