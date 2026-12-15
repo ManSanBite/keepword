@@ -1341,7 +1341,7 @@ public class LatinIME extends InputMethodService implements
             final boolean noLearning = currentSettingsValues.mInputAttributes.mIsPasswordField
                     || KtxKt.prefs(this).getBoolean(Settings.PREF_ALWAYS_INCOGNITO_MODE, Defaults.PREF_ALWAYS_INCOGNITO_MODE);
             mSuggestionStripView.setQuickSaveCandidate(QuickSave.candidateFor(this,
-                    mInputLogic.mLastComposedWord, mDictionaryFacilitator, noLearning,
+                    mInputLogic.mLastComposedWord, mInputLogic.mConnection, mDictionaryFacilitator, noLearning,
                     !currentSettingsValues.mIncognitoModeEnabled));
             mSuggestionStripView.setReplacementOffer(Replacement.offerFor(this, suggestedWords,
                     mInputLogic.mLastComposedWord, mInputLogic.mConnection, mDictionaryFacilitator, noLearning));

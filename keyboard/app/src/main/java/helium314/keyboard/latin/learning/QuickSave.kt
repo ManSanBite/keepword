@@ -3,15 +3,18 @@
 package helium314.keyboard.latin.learning
 
 import android.content.Context
+import java.io.IOException
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.keyboard.KeyboardSwitcher
 import helium314.keyboard.latin.DictionaryFacilitator
 import helium314.keyboard.latin.InputStyle
 import helium314.keyboard.latin.LastComposedWord
 import helium314.keyboard.latin.NgramContext
+import helium314.keyboard.latin.RichInputConnection
 import helium314.keyboard.latin.common.ComposedData
 import helium314.keyboard.latin.settings.SettingsValuesForSuggestion
 import helium314.keyboard.latin.suggestions.Suggest
+import org.learningkeyboard.learning.CommonWords
 import org.learningkeyboard.learning.IgnoreTracker
 import org.learningkeyboard.learning.QuickSaveRules
 import org.learningkeyboard.words.SavedWordStore
@@ -55,28 +58,35 @@ object QuickSave {
      */
     @JvmStatic
     fun candidateFor(
-        context: Context, last: LastComposedWord, facilitator: DictionaryFacilitator, noLearning: Boolean,
-        countUses: Boolean,
+        context: Context, last: LastComposedWord, connection: RichInputConnection, facilitator: DictionaryFacilitator,
+        noLearning: Boolean, countUses: Boolean,
     ): QuickSaveCandidate? {
-        if (last === lastSeen) return current?.takeUnless { it.handled }
-        // muted by what was typed, so an ignored fix for a typo does not mute the correct word
-        current?.let { if (it.shown && !it.handled) ignores.onIgnored(it.typed) }
-        lastSeen = last
-        val committed = last.mCommittedWord?.toString()?.trim().orEmpty()
-        if (noLearning || committed.isEmpty()) {
-            current = null
-            return null
+        if (last !== lastSeen) {
+            // muted by what was typed, so an ignored fix for a typo does not mute the correct word
+            current?.let { if (it.shown && !it.handled) ignores.onIgnored(it.typed) }
+            lastSeen = last
+            current = newCandidate(context, last, facilitator, noLearning, countUses)
         }
+        val candidate = current?.takeUnless { it.handled } ?: return null
+        // only while the word is still right before the cursor: not after sending, deleting or moving away
+        val expected = (last.mCommittedWord?.toString() ?: "") + (last.mSeparatorString ?: "")
+        return if (connection.getTextBeforeCursor(expected.length, 0)?.toString() == expected) candidate else null
+    }
+
+    private fun newCandidate(
+        context: Context, last: LastComposedWord, facilitator: DictionaryFacilitator, noLearning: Boolean, countUses: Boolean,
+    ): QuickSaveCandidate? {
+        val committed = last.mCommittedWord?.toString()?.trim().orEmpty()
+        if (noLearning || committed.isEmpty()) return null
         val store = store(context)
         // a finished saved word is a real use of it (not counted where the text box asks not to learn)
         if (countUses) store.recordUse(committed)
-        current = try {
-            decide(committed, facilitator, store)
+        return try {
+            decide(context, committed, facilitator, store)
         } catch (e: Exception) {
             Log.w(TAG, "could not check word", e)
             null
         }
-        return current
     }
 
     /** The user tapped the button: save the word. Returns true if it was newly saved. */
@@ -88,41 +98,57 @@ object QuickSave {
         return store(context).add(word, candidate.language, needsSpellingCheck = keepTypedSpelling && candidate.isSpellingFix)
     }
 
-    private fun decide(word: String, facilitator: DictionaryFacilitator, store: SavedWordStore): QuickSaveCandidate? {
+    private fun decide(context: Context, word: String, facilitator: DictionaryFacilitator, store: SavedWordStore): QuickSaveCandidate? {
         if (!QuickSaveRules.isWordShaped(word)) return null
         val locale = facilitator.currentLocale
         val lower = word.lowercase(locale)
         if (store.contains(lower) || ignores.isMuted(lower)) return null
 
-        val language = locale.language.ifEmpty { "en" }
         if (QuickSaveRules.isArabic(word)) {
-            // no Arabic dictionary in the app yet: skip everyday words, no spelling fix
-            if (QuickSaveRules.isCommonArabic(word)) return null
+            // skip everyday words; no spelling fix for Arabic yet
+            if (QuickSaveRules.isCommonArabic(word) || commonWords(context, "ar").isCommon(word)) return null
             return QuickSaveCandidate(word, lower, isSpellingFix = false, "ar")
         }
+        val language = locale.language.ifEmpty { "en" }
+        val common = commonWords(context, language)
+        if (common.isCommon(lower)) return null
 
         val frequency = facilitator.getMainDictionaryFrequency(word)
         val lowerFrequency = if (lower == word) frequency else facilitator.getMainDictionaryFrequency(lower)
         if (QuickSaveRules.looksLikeName(word, frequency, lowerFrequency)) return null
         val best = maxOf(frequency, lowerFrequency)
 
-        if (best != QuickSaveRules.NOT_IN_DICTIONARY) {
-            // a known word: offer it unless it is an everyday word
-            if (QuickSaveRules.isCommon(best)) return null
+        if (best != QuickSaveRules.NOT_IN_DICTIONARY && !QuickSaveRules.isObscure(best)) {
+            // a known word that is not an everyday word
             return QuickSaveCandidate(word, lower, isSpellingFix = false, language)
         }
-        // unknown to the main dictionary: known elsewhere (the user's own words) means slang, not a typo
-        if (facilitator.isValidSpellingWord(word) || facilitator.isValidSpellingWord(lower)) {
+        // a word the user added to their personal dictionary is slang they meant, not a typo
+        if (facilitator.isInUserDictionary(word) || facilitator.isInUserDictionary(lower)) {
             return QuickSaveCandidate(word, lower, isSpellingFix = false, language)
         }
         val fix = findSpellingFix(lower, facilitator)
-        if (fix != null) {
-            // a misspelling shows the word is still being learned, so only the most common words are skipped
-            if (store.contains(fix) || QuickSaveRules.isVeryCommon(facilitator.getMainDictionaryFrequency(fix))) return null
-            return QuickSaveCandidate(word, fix, isSpellingFix = true, language)
+            ?.takeIf { best == QuickSaveRules.NOT_IN_DICTIONARY || QuickSaveRules.spellingCost(lower, it) <= QuickSaveRules.OBSCURE_WORD_MAX_FIX_COST }
+        if (fix == null) {
+            // an obscure but real word with no close everyday word: offer it as typed
+            return if (best != QuickSaveRules.NOT_IN_DICTIONARY) QuickSaveCandidate(word, lower, isSpellingFix = false, language) else null
         }
-        // unknown and no fix found: most likely a typo, so never offer to save it
-        return null
+        if (store.contains(fix)) return null
+        // a slip on an everyday word ("hhello", or the rare real word "hallo") is not a word being learned;
+        // a real spelling mistake is, so then only the most common words are skipped ("purches" offers "purchase")
+        val slip = best != QuickSaveRules.NOT_IN_DICTIONARY || QuickSaveRules.isTypingSlip(lower, fix)
+        if (if (slip) common.isCommon(fix) else common.isVeryCommon(fix)) return null
+        return QuickSaveCandidate(word, fix, isSpellingFix = true, language)
+    }
+
+    private val commonWordsByLanguage = HashMap<String, CommonWords>()
+
+    /** The language's everyday words; empty if the app has no list for it. Small: read on first use. */
+    private fun commonWords(context: Context, language: String): CommonWords = commonWordsByLanguage.getOrPut(language) {
+        try {
+            context.assets.open("learning/common_$language.txt").use { CommonWords.load(it) }
+        } catch (e: IOException) {
+            CommonWords.EMPTY
+        }
     }
 
     /**

@@ -49,7 +49,7 @@ Changes made so far inside `keyboard/`:
   saved words drawn with a soft yellow background among the normal suggestions.
 - `res/layout/suggestions_strip.xml`: the quick-save button view, between the suggestions and the pinned keys.
 - `res/values/learning-keyboard.xml` (new, ours): strings and sizes for the learning features.
-- `DictionaryFacilitator.java` / `DictionaryFacilitatorImpl.kt`: `getMainDictionaryFrequency(word)`.
+- `DictionaryFacilitator.java` / `DictionaryFacilitatorImpl.kt`: `getMainDictionaryFrequency(word)` and `isInUserDictionary(word)`.
 - `latin/learning/Replacement.kt` (new, ours): offers a saved word in place of the word just typed,
   in the right grammar form, using `learning/WordReplacer.kt` and the WordNet thesaurus in
   `learning/src/main/assets/learning/` (built by `tools/build_thesaurus.py`).
