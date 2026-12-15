@@ -11,15 +11,7 @@ def rdchar(p):
     if b<0x20:
         return (b<<16)|(d[p+1]<<8)|d[p+2], p+3
     return b,p+1
-def addr(p,size,signed):
-    v=int.from_bytes(d[p:p+size],'big')
-    if signed:
-        sb=1<<(8*size-1)
-        if v & sb: v=-(v & (sb-1))
-    return v
-SIGNED=False
 stack=[(hs,'')]
-count=0
 while stack:
     p,prefix=stack.pop()
     n=d[p]; p+=1
@@ -39,7 +31,7 @@ while stack:
             out[w]=d[p]; p+=1
         asz=(flags&0xC0)>>6
         if asz:
-            a=addr(p,asz,SIGNED)
+            a=int.from_bytes(d[p:p+asz],'big')
             stack.append((p+a,w)); p+=asz
         if flags&0x08:  # shortcuts: 2-byte size incl itself
             sz=struct.unpack('>H',d[p:p+2])[0]; p+=sz

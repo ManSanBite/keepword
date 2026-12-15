@@ -16,8 +16,7 @@ data class SavedWord(
     val embedding: FloatArray? = null,      // made once, on the phone (Phase 2)
     val useCount: Int = 0,
     val status: Status = Status.NEW,
-    val needsSpellingCheck: Boolean = false, // saved as typed: no spelling fix was found
-    val createdAt: Long = 0,                 // epoch millis
+    val needsSpellingCheck: Boolean = false, // saved as typed although the dictionary does not know it
 ) {
     override fun equals(other: Any?): Boolean = other is SavedWord && other.id == id
     override fun hashCode(): Int = id.hashCode()

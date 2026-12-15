@@ -3,12 +3,13 @@
 package helium314.keyboard.latin.learning
 
 import android.content.Context
-import android.util.Log
 import helium314.keyboard.latin.DictionaryFacilitator
 import helium314.keyboard.latin.LastComposedWord
 import helium314.keyboard.latin.RichInputConnection
 import helium314.keyboard.latin.suggestions.PunctuationSuggestions
 import helium314.keyboard.latin.suggestions.SuggestedWords
+import helium314.keyboard.latin.utils.ExecutorUtils
+import helium314.keyboard.latin.utils.Log
 import org.learningkeyboard.learning.Thesaurus
 import org.learningkeyboard.learning.WordReplacer
 
@@ -27,7 +28,7 @@ data class ReplacementOffer(
     val separator: String,
 )
 
-/** Finds [ReplacementOffer]s. English only for now (the thesaurus is English). Called on the UI thread. */
+/** Finds [ReplacementOffer]s and applies them. English only for now (the thesaurus is English). UI thread. */
 object Replacement {
     private const val TAG = "Replacement"
 
@@ -39,6 +40,10 @@ object Replacement {
     }
     private var savedForms: WordReplacer.SavedForms? = null
     private var savedFormsVersion = -1
+
+    // the last lookup, so a refresh of the same word costs nothing
+    private var lastWord: String? = null
+    private var lastResult: String? = null
 
     @JvmStatic
     fun offerFor(
@@ -59,33 +64,53 @@ object Replacement {
             if (savedForms == null || savedFormsVersion != store.version) {
                 savedFormsVersion = store.version
                 savedForms = replacer.savedForms(store.snapshot())
+                lastWord = null
             }
             val forms = savedForms ?: return null
 
+            // the word being typed, or else the word just finished (still right before the cursor)
             val composing = if (!suggestedWords.isPrediction) suggestedWords.typedWordInfo?.word else null
+            val word: String
+            val separator: String
             if (!composing.isNullOrEmpty()) {
-                val out = replacer.replacementFor(composing, forms) ?: return null
-                return ReplacementOffer(composing, out, forms.byForm[out.lowercase()] ?: out, true, "")
+                word = composing
+                separator = ""
+            } else {
+                word = last.mCommittedWord?.toString().orEmpty()
+                separator = last.mSeparatorString ?: ""
+                if (word.isEmpty() || word.contains(' ')) return null
+                if (connection.getTextBeforeCursor(word.length + separator.length, 0)?.toString() != word + separator) return null
             }
-            val committed = last.mCommittedWord?.toString().orEmpty()
-            if (committed.isEmpty() || committed.contains(' ')) return null
-            val separator = last.mSeparatorString ?: ""
-            val expected = committed + separator
-            val before = connection.getTextBeforeCursor(expected.length, 0)?.toString()
-            if (before != expected) return null
-            val out = replacer.replacementFor(committed, forms) ?: return null
-            ReplacementOffer(committed, out, forms.byForm[out.lowercase()] ?: out, false, separator)
+            if (word != lastWord) {
+                lastWord = word
+                lastResult = replacer.replacementFor(word, forms)
+            }
+            val out = lastResult ?: return null
+            ReplacementOffer(word, out, forms.byForm[out.lowercase()] ?: out, !composing.isNullOrEmpty(), separator)
         } catch (e: Exception) {
             Log.w(TAG, "could not look for a replacement", e)
             null
         }
     }
 
+    /**
+     * Swaps a finished word for the saved word in the text, keeping the space after it.
+     * Returns false if the text before the cursor changed since the offer was made.
+     */
+    @JvmStatic
+    fun applyToFinishedWord(context: Context, offer: ReplacementOffer, connection: RichInputConnection): Boolean {
+        val expected = offer.typed + offer.separator
+        if (connection.getTextBeforeCursor(expected.length, 0)?.toString() != expected) return false
+        connection.replaceTextAtCursor(expected, offer.replacement + offer.separator, 1)
+        QuickSave.store(context).recordUse(offer.savedWord)
+        return true
+    }
+
     private fun startLoading(context: Context) {
         if (loading) return
         loading = true
         val assets = context.applicationContext.assets
-        Thread {
+        ExecutorUtils.getBackgroundExecutor(ExecutorUtils.KEYBOARD).execute {
             try {
                 thesaurus = Thesaurus.load(
                     assets.open("learning/thesaurus_en.tsv.gz"), assets.open("learning/exceptions_en.tsv.gz")
@@ -93,6 +118,6 @@ object Replacement {
             } catch (e: Exception) {
                 Log.e(TAG, "could not load the thesaurus", e)
             }
-        }.start()
+        }
     }
 }

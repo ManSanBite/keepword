@@ -1330,14 +1330,14 @@ public class LatinIME extends InputMethodService implements
                 || currentSettingsValues.mInputAttributes.mApplicationSpecifiedCompletionOn
                 // We should clear the contextual strip if there is no suggestion from dictionaries.
                 || noSuggestionsFromDictionaries) {
-            // learning-keyboard: offer the "+ word" button for the word just finished
+            // learning-keyboard: the "+ word" button for the word just finished, and a saved word
+            // offered in place of the word just typed (mIncognitoModeEnabled includes "no learning" fields)
+            final boolean noLearning = currentSettingsValues.mIncognitoModeEnabled
+                    || currentSettingsValues.mInputAttributes.mIsPasswordField;
             mSuggestionStripView.setQuickSaveCandidate(QuickSave.candidateFor(this,
-                    mInputLogic.mLastComposedWord, mDictionaryFacilitator,
-                    currentSettingsValues.mIncognitoModeEnabled || currentSettingsValues.mInputAttributes.mIsPasswordField));
-            // learning-keyboard: offer a saved word in place of the word just typed
+                    mInputLogic.mLastComposedWord, mDictionaryFacilitator, noLearning));
             mSuggestionStripView.setReplacementOffer(Replacement.offerFor(this, suggestedWords,
-                    mInputLogic.mLastComposedWord, mInputLogic.mConnection, mDictionaryFacilitator,
-                    currentSettingsValues.mIncognitoModeEnabled || currentSettingsValues.mInputAttributes.mIsPasswordField));
+                    mInputLogic.mLastComposedWord, mInputLogic.mConnection, mDictionaryFacilitator, noLearning));
             mSuggestionStripView.setSuggestions(suggestedWords,
                     mRichImm.getCurrentSubtype().isRtlSubtype());
             // Auto hide the toolbar if dictionary suggestions are available
@@ -1392,17 +1392,8 @@ public class LatinIME extends InputMethodService implements
             return;
         }
         // the word was finished: swap it in the text, keeping the space after it
-        final RichInputConnection connection = mInputLogic.mConnection;
-        final String expected = offer.getTyped() + offer.getSeparator();
-        final CharSequence before = connection.getTextBeforeCursor(expected.length(), 0);
-        if (before != null && expected.contentEquals(before)) {
-            connection.beginBatchEdit();
-            connection.deleteTextBeforeCursor(expected.length());
-            connection.commitText(offer.getReplacement() + offer.getSeparator(), 1);
-            connection.endBatchEdit();
+        if (Replacement.applyToFinishedWord(this, offer, mInputLogic.mConnection))
             mInputLogic.mLastComposedWord = LastComposedWord.NOT_A_COMPOSED_WORD;
-            QuickSave.store(this).recordUse(offer.getSavedWord());
-        }
         setNeutralSuggestionStrip();
     }
 

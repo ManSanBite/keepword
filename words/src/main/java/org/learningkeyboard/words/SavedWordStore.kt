@@ -77,28 +77,6 @@ class SavedWordStore private constructor(context: Context) {
         }
     }
 
-    /** All saved words, newest first. Reads the disk: call it off the UI thread. */
-    fun all(): List<SavedWord> {
-        val result = ArrayList<SavedWord>()
-        helper.readableDatabase.query(
-            TABLE, null, null, null, null, null, "$COL_CREATED_AT DESC"
-        ).use { c ->
-            while (c.moveToNext()) {
-                result += SavedWord(
-                    id = c.getLong(c.getColumnIndexOrThrow(COL_ID)),
-                    text = c.getString(c.getColumnIndexOrThrow(COL_TEXT)),
-                    language = c.getString(c.getColumnIndexOrThrow(COL_LANGUAGE)),
-                    useCount = c.getInt(c.getColumnIndexOrThrow(COL_USE_COUNT)),
-                    status = runCatching { Status.valueOf(c.getString(c.getColumnIndexOrThrow(COL_STATUS))) }
-                        .getOrDefault(Status.NEW),
-                    needsSpellingCheck = c.getInt(c.getColumnIndexOrThrow(COL_NEEDS_SPELLING_CHECK)) != 0,
-                    createdAt = c.getLong(c.getColumnIndexOrThrow(COL_CREATED_AT)),
-                )
-            }
-        }
-        return result
-    }
-
     private fun loadKeys(): Set<String> {
         val set = HashSet<String>()
         helper.readableDatabase.query(TABLE, arrayOf(COL_TEXT), null, null, null, null, null).use { c ->

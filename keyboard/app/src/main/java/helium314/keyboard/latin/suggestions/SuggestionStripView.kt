@@ -92,6 +92,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     private val debugInfoViews = ArrayList<TextView>()
     // learning-keyboard: saved-word highlight and the "+ word" quick-save button
     private val originalWordBackgrounds = HashMap<TextView, Drawable?>()
+    private val savedWordBackgrounds = HashMap<TextView, Drawable>() // made once per word view
     private var quickSaveCandidate: QuickSaveCandidate? = null
     private var showingSavedFeedback = false
     private var replacementOffer: ReplacementOffer? = null
@@ -388,7 +389,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         slot.tag = offer
         slot.isEnabled = true
         slot.setTextColor(Settings.getValues().mColors.get(ColorType.SUGGESTED_WORD))
-        slot.background = savedWordBackground(originalWordBackgrounds[slot])
+        slot.background = savedWordBackground(slot)
     }
 
     /** Shows the learner's saved words in their own color among the normal suggestions. */
@@ -399,17 +400,19 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             val index = wordView.tag as? Int
             val isSaved = index != null && index < suggestedWords.size && wordView.parent != null
                     && suggestedWords !is PunctuationSuggestions && store.contains(suggestedWords.getWord(index))
-            wordView.background = if (isSaved) savedWordBackground(original) else original
+            val background = if (isSaved) savedWordBackground(wordView) else original
+            if (wordView.background !== background) wordView.background = background
         }
     }
 
-    private fun savedWordBackground(original: Drawable?): Drawable {
+    private fun savedWordBackground(wordView: TextView): Drawable = savedWordBackgrounds.getOrPut(wordView) {
+        val original = originalWordBackgrounds[wordView]
         val pill = GradientDrawable().apply {
             cornerRadius = 14.dpToPx(resources).toFloat()
             setColor(SAVED_WORD_HIGHLIGHT_COLOR and 0x00FFFFFF or (0x66 shl 24))
         }
         val layers = if (original != null) arrayOf(original, pill) else arrayOf<Drawable>(pill)
-        return LayerDrawable(layers).apply {
+        LayerDrawable(layers).apply {
             val pillIndex = layers.size - 1
             val h = 4.dpToPx(resources)
             val v = 6.dpToPx(resources)

@@ -27,11 +27,14 @@ object QuickSaveRules {
     /** After the button is ignored this many times for a word, that word is not offered again. */
     const val IGNORES_BEFORE_MUTE = 2
 
+    /** A letter (any script), an apostrophe or a hyphen. */
+    fun isWordChar(c: Char): Boolean = c.isLetter() || c == '\'' || c == '’' || c == '-'
+
     /** Letters only (any script), plus an inner apostrophe or hyphen. No digits, links or emoji. */
-    fun isWordShaped(word: String): Boolean {
-        if (word.length < MIN_LENGTH) return false
+    fun isWordShaped(word: String, minLength: Int = MIN_LENGTH): Boolean {
+        if (word.length < minLength) return false
         if (!word.first().isLetter() || !word.last().isLetter()) return false
-        return word.all { it.isLetter() || it == '\'' || it == '’' || it == '-' }
+        return word.all(::isWordChar)
     }
 
     /**

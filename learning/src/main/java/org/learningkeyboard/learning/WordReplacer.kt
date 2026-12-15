@@ -101,8 +101,8 @@ class WordReplacer(private val thesaurus: Thesaurus, private val isKnownWord: (S
     /** Regular inflection, checked against the keyboard dictionary. Irregular lemmas are skipped. */
     fun inflect(lemma: String, pos: Char, form: Form): String? {
         if (form == Form.BASE) return lemma
-        if (pos == 'v' && form !in setOf(Form.S, Form.ED, Form.ING)) return null
-        if (pos == 'a' && form !in setOf(Form.ER, Form.EST)) return null
+        if (pos == 'v' && form !in VERB_FORMS) return null
+        if (pos == 'a' && form !in ADJECTIVE_FORMS) return null
         if (pos == 'r') return null
         if (thesaurus.hasIrregularForms(lemma, pos) && form != Form.S && form != Form.ING) return null
         val consonantY = lemma.length > 1 && lemma.last() == 'y' && lemma[lemma.length - 2] !in VOWELS
@@ -139,6 +139,8 @@ class WordReplacer(private val thesaurus: Thesaurus, private val isKnownWord: (S
     companion object {
         private val POS = charArrayOf('a', 'v', 'r')
         private val VOWELS = setOf('a', 'e', 'i', 'o', 'u')
+        private val VERB_FORMS = setOf(Form.S, Form.ED, Form.ING)
+        private val ADJECTIVE_FORMS = setOf(Form.ER, Form.EST)
         private val DETACH_RULES = listOf(
             Rule("ies", "y", 'v', Form.S), Rule("es", "e", 'v', Form.S), Rule("es", "", 'v', Form.S), Rule("s", "", 'v', Form.S),
             Rule("ied", "y", 'v', Form.ED), Rule("ed", "e", 'v', Form.ED), Rule("ed", "", 'v', Form.ED),
