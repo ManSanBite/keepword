@@ -10,10 +10,15 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.graphics.Color
+import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
+import android.text.SpannableStringBuilder
+import android.text.Spanned
 import android.text.TextUtils
+import android.text.style.BackgroundColorSpan
+import android.text.style.StyleSpan
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.GestureDetector
@@ -70,6 +75,7 @@ import kotlinx.coroutines.withContext
 import helium314.keyboard.latin.learning.QuickSave
 import helium314.keyboard.latin.learning.ToolsPanel
 import helium314.keyboard.latin.learning.QuickSaveCandidate
+import helium314.keyboard.latin.learning.Replacement
 import helium314.keyboard.latin.learning.ReplacementOffer
 
 @SuppressLint("InflateParams")
@@ -316,7 +322,9 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         updateQuickSaveVisibility() // learning-keyboard
     }
 
-    fun setExternalSuggestionView(view: View?, addCloseButton: Boolean) {
+    // learning-keyboard: onClose runs when the close button is tapped
+    @JvmOverloads
+    fun setExternalSuggestionView(view: View?, addCloseButton: Boolean, onClose: (() -> Unit)? = null) {
         clear()
         isExternalSuggestionVisible = true
         updateQuickSaveVisibility() // learning-keyboard: no quick-save button over clipboard or inline suggestions
@@ -333,6 +341,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             closeButton.layoutParams = toolbarKeyLayoutParams
             setupKey(closeButton, Settings.getValues().mColors)
             closeButton.setOnClickListener {
+                onClose?.invoke()
                 listener.removeExternalSuggestions()
             }
             suggestionsStrip.addView(closeButton)
@@ -446,6 +455,46 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         slot.background = savedWordBackground(slot)
     }
 
+    /**
+     * Shows where the saved word would go, "and i was [tired] from work", with a button to swap it in
+     * and an X to close. Typing on also closes it.
+     */
+    private fun showReplacementReview(offer: ReplacementOffer) {
+        val text = SpannableStringBuilder()
+        if (offer.contextBefore.isNotEmpty()) text.append("…").append(offer.contextBefore).append(' ')
+        val start = text.length
+        text.append(offer.typed)
+        text.setSpan(BackgroundColorSpan(SAVED_WORD_PILL_COLOR), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        text.setSpan(StyleSpan(Typeface.BOLD), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        if (offer.contextAfter.isNotEmpty()) text.append(' ').append(offer.contextAfter).append("…")
+
+        val color = Settings.getValues().mColors.get(ColorType.SUGGESTED_WORD)
+        fun part(label: CharSequence) = TextView(context, null, R.attr.suggestionWordStyle).apply {
+            this.text = label
+            setTextColor(color)
+            maxLines = 1
+        }
+        val preview = part(text).apply {
+            ellipsize = TextUtils.TruncateAt.START // keep the word and what follows it in view
+            layoutParams = LinearLayout.LayoutParams(0, LayoutParams.MATCH_PARENT, 1f)
+        }
+        val confirm = part("✓ ${offer.replacement}").apply {
+            background = savedWordPill()
+            setOnClickListener { listener.replaceWithSavedWord(offer) }
+        }
+        val row = LinearLayout(context).apply {
+            addView(preview)
+            addView(confirm)
+            layoutParams = LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
+        }
+        setExternalSuggestionView(row, true) { Replacement.dismiss(offer) }
+    }
+
+    private fun savedWordPill() = GradientDrawable().apply {
+        cornerRadius = 14.dpToPx(resources).toFloat()
+        setColor(SAVED_WORD_PILL_COLOR)
+    }
+
     /** Shows the learner's saved words in their own color among the normal suggestions. */
     private fun applySavedWordHighlights() {
         val store = QuickSave.store(context)
@@ -461,10 +510,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
 
     private fun savedWordBackground(wordView: TextView): Drawable = savedWordBackgrounds.getOrPut(wordView) {
         val original = originalWordBackgrounds[wordView]
-        val pill = GradientDrawable().apply {
-            cornerRadius = 14.dpToPx(resources).toFloat()
-            setColor(SAVED_WORD_HIGHLIGHT_COLOR and 0x00FFFFFF or (0x66 shl 24))
-        }
+        val pill = savedWordPill()
         val layers = if (original != null) arrayOf(original, pill) else arrayOf<Drawable>(pill)
         LayerDrawable(layers).apply {
             val pillIndex = layers.size - 1
@@ -536,7 +582,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         }
 
         if (tag is ReplacementOffer) { // learning-keyboard
-            listener.replaceWithSavedWord(tag)
+            showReplacementReview(tag)
             return
         }
         // tag for word views is set in SuggestionStripLayoutHelper (setupWordViewsTextAndColor, layoutPunctuationSuggestions)
@@ -764,6 +810,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         private const val DEBUG_INFO_TEXT_SIZE_IN_DIP = 6.5f
         // learning-keyboard: the app's highlight color for saved words (soft yellow)
         private const val SAVED_WORD_HIGHLIGHT_COLOR = 0xFFFFD166.toInt()
+        private const val SAVED_WORD_PILL_COLOR = 0x66FFD166
         private const val SAVED_FEEDBACK_MILLIS = 1000L
         private val TAG = SuggestionStripView::class.java.simpleName
     }

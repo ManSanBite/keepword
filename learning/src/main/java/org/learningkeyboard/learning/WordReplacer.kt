@@ -47,11 +47,11 @@ class WordReplacer(private val thesaurus: Thesaurus, private val isKnownWord: (S
      * The saved word, in the right form, that can replace [typed], or null.
      * Keeps the typed word's capital first letter.
      */
-    fun replacementFor(typed: String, saved: SavedForms): String? {
+    fun replacementFor(typed: String, saved: SavedForms, hint: Hint? = null): String? {
         if (saved.byForm.isEmpty() || typed.length < 2) return null
         val word = typed.lowercase()
         if (saved.byForm.containsKey(word)) return null // already one of the saved words
-        val analyses = likelyAnalyses(word)
+        val analyses = likelyAnalyses(word).filter { hint == null || hint.allows(it) }
         for (a in analyses) {
             for (related in thesaurus.related(a.lemma, a.pos)) {
                 val out = when (a.form) {
@@ -65,6 +65,71 @@ class WordReplacer(private val thesaurus: Thesaurus, private val isKnownWord: (S
             }
         }
         return null
+    }
+
+    /** The kind of word that the word before it calls for: "was tired" is an adjective, "to buy" a verb. */
+    enum class Hint {
+        ADJECTIVE, VERB;
+
+        fun allows(a: Analysis) = when (this) {
+            // "was exhausted", "is tiring": verb forms used as adjectives count too
+            ADJECTIVE -> a.pos == 'a' || (a.pos == 'v' && (a.form == Form.ED || a.form == Form.ING))
+            VERB -> a.pos == 'v' && a.form == Form.BASE
+        }
+    }
+
+    /** Where in a text a saved word can replace what was typed. */
+    data class TextMatch(val start: Int, val end: Int, val replacement: String)
+
+    /**
+     * Finds the word in [text] nearest its end that a saved word can replace, using the words around
+     * it to stay on the right meaning and grammar. When unsure, it offers nothing:
+     * - a word followed by a particle such as "of" or "up" is skipped ("tired of you" is not "exhausted");
+     * - the word before decides adjective or verb ("was tired", "to buy");
+     * - a capitalized word inside a sentence is taken as a name.
+     * [skip] drops matches the user turned down. If [isWholeText] is false, [text] is the end of a longer
+     * text and its first word may be cut off, so that word is only used as context.
+     */
+    fun findInText(
+        text: String, saved: SavedForms, isWholeText: Boolean = true,
+        skip: (typed: String, replacement: String) -> Boolean = { _, _ -> false },
+    ): TextMatch? {
+        if (saved.byForm.isEmpty()) return null
+        val words = WORD.findAll(text).toList()
+        for (i in words.indices.reversed()) {
+            if (i == 0 && !isWholeText) break
+            val w = words[i]
+            val startsSentence = if (i == 0) true else endsSentence(text, words[i - 1].range.last + 1, w.range.first)
+            if (!startsSentence && w.value.first().isUpperCase()) continue
+            val next = words.getOrNull(i + 1)?.takeIf { !endsSentence(text, w.range.last + 1, it.range.first) }
+            if (next != null && next.value.lowercase() in PARTICLES) continue
+            val prev = if (startsSentence) null else words[i - 1].value.lowercase().replace('’', '\'')
+            val hint = when (prev) {
+                in BEFORE_ADJECTIVE -> Hint.ADJECTIVE
+                in BEFORE_VERB -> Hint.VERB
+                else -> null
+            }
+            val out = cachedReplacement(w.value, saved, hint) ?: continue
+            if (!skip(w.value, out)) return TextMatch(w.range.first, w.range.last + 1, out)
+        }
+        return null
+    }
+
+    private fun endsSentence(text: String, from: Int, to: Int) = (from until to).any { text[it] in ".!?\n" }
+
+    // the same words are looked up again on every key press, so answers are kept until the saved words change
+    private var cacheFor: SavedForms? = null
+    private val cache = HashMap<String, String>()
+
+    private fun cachedReplacement(word: String, saved: SavedForms, hint: Hint?): String? {
+        if (cacheFor !== saved) {
+            cache.clear()
+            cacheFor = saved
+        }
+        val key = "$word|$hint"
+        val out = cache.getOrPut(key) { replacementFor(word, saved, hint) ?: "" }
+        if (cache.size > 2000) cache.clear()
+        return out.ifEmpty { null }
     }
 
     /**
@@ -140,6 +205,21 @@ class WordReplacer(private val thesaurus: Thesaurus, private val isKnownWord: (S
         private val VOWELS = setOf('a', 'e', 'i', 'o', 'u')
         private val VERB_FORMS = setOf(Form.S, Form.ED, Form.ING)
         private val ADJECTIVE_FORMS = setOf(Form.ER, Form.EST)
+        private val WORD = Regex("[\\p{L}][\\p{L}'’-]*")
+        /** Words after which the meaning changes: "tired of", "give up", "worn out". */
+        private val PARTICLES = setOf(
+            "of", "up", "out", "off", "down", "away", "over", "on", "about", "into", "onto", "back", "through", "around", "apart",
+        )
+        private val BEFORE_ADJECTIVE = setOf(
+            "am", "is", "are", "was", "were", "be", "been", "being", "i'm", "im", "you're", "we're", "they're", "he's", "she's",
+            "it's", "feel", "feels", "felt", "feeling", "look", "looks", "looked", "seem", "seems", "seemed", "sound", "sounds",
+            "become", "became", "get", "gets", "got", "getting", "very", "so", "really", "too", "extremely", "quite", "pretty", "super",
+        )
+        private val BEFORE_VERB = setOf(
+            "to", "will", "would", "can", "could", "should", "must", "might", "may", "shall", "do", "does", "did", "don't",
+            "doesn't", "didn't", "won't", "can't", "couldn't", "wouldn't", "shouldn't", "i'll", "you'll", "we'll", "they'll",
+            "he'll", "she'll", "let's",
+        )
         private val DETACH_RULES = listOf(
             Rule("ies", "y", 'v', Form.S), Rule("es", "e", 'v', Form.S), Rule("es", "", 'v', Form.S), Rule("s", "", 'v', Form.S),
             Rule("ied", "y", 'v', Form.ED), Rule("ed", "e", 'v', Form.ED), Rule("ed", "", 'v', Form.ED),

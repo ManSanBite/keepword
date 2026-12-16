@@ -1345,7 +1345,7 @@ public class LatinIME extends InputMethodService implements
                     mInputLogic.mLastComposedWord, mInputLogic.mConnection, mDictionaryFacilitator, noLearning,
                     !currentSettingsValues.mIncognitoModeEnabled));
             mSuggestionStripView.setReplacementOffer(Replacement.offerFor(this, suggestedWords,
-                    mInputLogic.mLastComposedWord, mInputLogic.mConnection, mDictionaryFacilitator, noLearning));
+                    mInputLogic.mConnection, mDictionaryFacilitator, noLearning));
             mSuggestionStripView.setSuggestions(suggestedWords,
                     mRichImm.getCurrentSubtype().isRtlSubtype());
             // learning-keyboard: like Gboard, an empty text box shows the toolbar, not a guess such as "I'm"
@@ -1405,10 +1405,13 @@ public class LatinIME extends InputMethodService implements
                 QuickSave.store(this).recordUse(offer.getSavedWord());
             return;
         }
-        // the word was finished: swap it in the text, keeping the space after it
-        if (Replacement.applyToFinishedWord(this, offer, mInputLogic.mConnection))
-            mInputLogic.mLastComposedWord = LastComposedWord.NOT_A_COMPOSED_WORD;
-        setNeutralSuggestionStrip();
+        // a finished word, maybe earlier in the sentence: if the text changed meanwhile, just show fresh suggestions
+        if (Replacement.stillMatches(offer, mInputLogic.mConnection)) {
+            // commit a word still being typed; resuming suggestions picks it up again
+            mInputLogic.commitTyped(mSettings.getCurrent(), "");
+            Replacement.applyToFinishedWord(this, offer, mInputLogic.mConnection);
+        }
+        removeExternalSuggestions();
     }
 
     /**
