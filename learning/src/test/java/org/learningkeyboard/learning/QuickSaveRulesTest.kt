@@ -108,6 +108,23 @@ class QuickSaveRulesTest {
         assertTrue(t.isMuted("exhausted"))
     }
 
+    @Test fun wordsInLinksAreFound() {
+        fun inLink(text: String, word: String) = text.indexOf(word).let { QuickSaveRules.isInsideLink(text, it, it + word.length) }
+        assertTrue(inLink("see https://x.com ", "com"))
+        assertTrue(inLink("hi @friend", "friend"))
+        assertTrue(inLink("mail me at a.b@c.org", "org"))
+        assertTrue(inLink("#throwback", "throwback"))
+        assertFalse(inLink("i was tired. then", "tired"))
+        assertFalse(inLink("it's mine", "mine"))
+    }
+
+    @Test fun lastWordOfText() {
+        assertEquals("purchase", QuickSaveRules.lastWord("i want to purchase"))
+        assertEquals("purchase", QuickSaveRules.lastWord("i want to purchase. "))
+        assertNull(QuickSaveRules.lastWord("see https://x.com"))
+        assertNull(QuickSaveRules.lastWord(""))
+    }
+
     @Test fun ignoreTrackerForgetsNextDay() {
         var day = 1L
         val t = IgnoreTracker(today = { day })

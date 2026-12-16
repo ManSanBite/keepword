@@ -44,6 +44,7 @@ data class QuickSaveCandidate(
  */
 object QuickSave {
     private const val TAG = "QuickSave"
+    private const val LINK_LOOKBACK = 100
 
     private val ignores = IgnoreTracker()
     private var lastSeen: LastComposedWord? = null
@@ -65,7 +66,7 @@ object QuickSave {
             // muted by what was typed, so an ignored fix for a typo does not mute the correct word
             current?.let { if (it.shown && !it.handled) ignores.onIgnored(it.typed) }
             lastSeen = last
-            current = newCandidate(context, last, facilitator, noLearning, countUses)
+            current = newCandidate(context, last, connection, facilitator, noLearning, countUses)
         }
         val candidate = current?.takeUnless { it.handled } ?: return null
         // only while the word is still right before the cursor: not after sending, deleting or moving away
@@ -74,10 +75,18 @@ object QuickSave {
     }
 
     private fun newCandidate(
-        context: Context, last: LastComposedWord, facilitator: DictionaryFacilitator, noLearning: Boolean, countUses: Boolean,
+        context: Context, last: LastComposedWord, connection: RichInputConnection, facilitator: DictionaryFacilitator,
+        noLearning: Boolean, countUses: Boolean,
     ): QuickSaveCandidate? {
         val committed = last.mCommittedWord?.toString()?.trim().orEmpty()
         if (noLearning || committed.isEmpty()) return null
+        // "com" in "https://x.com" or "friend" in "@friend" is not a word being learned
+        val separator = last.mSeparatorString ?: ""
+        val before = connection.getTextBeforeCursor(LINK_LOOKBACK + separator.length, 0)
+        if (before != null) {
+            val end = before.length - separator.length
+            if (end >= committed.length && QuickSaveRules.isInsideLink(before, end - committed.length, end)) return null
+        }
         val store = store(context)
         // a finished saved word is a real use of it (not counted where the text box asks not to learn)
         if (countUses) store.recordUse(committed)

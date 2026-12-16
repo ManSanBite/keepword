@@ -28,7 +28,11 @@ import helium314.keyboard.latin.utils.getCodeForToolbarKey
 /** One tile: [icon] is a [KeyboardIconsSet] name, [code] the key code it sends. */
 private class Tile(val label: Int, val icon: String, val code: () -> Int, val show: () -> Boolean = { true })
 
+/** Code of the tile that opens the saved words page instead of sending a key. */
+private const val SAVED_WORDS = Int.MIN_VALUE
+
 private val tiles = listOf(
+    Tile(R.string.learning_tool_saved_words, ToolbarKey.SELECT_WORD.name, { SAVED_WORDS }),
     Tile(R.string.learning_tool_emoji, ToolbarKey.EMOJI.name, { getCodeForToolbarKey(ToolbarKey.EMOJI) }),
     Tile(R.string.learning_tool_clipboard, ToolbarKey.CLIPBOARD.name, { getCodeForToolbarKey(ToolbarKey.CLIPBOARD) }),
     Tile(R.string.learning_tool_text_editing, ToolbarKey.DPAD.name, { getCodeForToolbarKey(ToolbarKey.DPAD) }),
@@ -46,11 +50,16 @@ private val tiles = listOf(
 )
 
 @SuppressLint("ViewConstructor")
-class ToolsPanel(context: Context, private val onTile: (Int) -> Unit) : FrameLayout(context) {
+class ToolsPanel(context: Context, private val lastTypedWord: () -> String?, private val onTile: (Int) -> Unit) : FrameLayout(context) {
     init {
         isClickable = true // keep touches away from the keys underneath
-        val colors = Settings.getValues().mColors
-        colors.setBackground(this, ColorType.MAIN_BACKGROUND)
+        Settings.getValues().mColors.setBackground(this, ColorType.MAIN_BACKGROUND)
+        showTiles()
+    }
+
+    /** Shows the tiles (the panel's first page). */
+    fun showTiles() {
+        removeAllViews()
         val gap = 6.dpToPx(resources)
         val column = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
@@ -89,7 +98,12 @@ class ToolsPanel(context: Context, private val onTile: (Int) -> Unit) : FrameLay
                 setPadding(12.dpToPx(resources), 0, 0, 0)
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             contentDescription = context.getString(tile.label)
-            setOnClickListener { onTile(tile.code()) }
+            setOnClickListener {
+                val code = tile.code()
+                if (code != SAVED_WORDS) return@setOnClickListener onTile(code)
+                removeAllViews()
+                addView(SavedWordsView(context, lastTypedWord) { showTiles() })
+            }
         }
     }
 }

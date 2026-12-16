@@ -93,6 +93,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         fun onSwipeDownOnToolbar()
         // learning-keyboard: the user tapped a saved word offered in place of a typed word
         fun replaceWithSavedWord(offer: ReplacementOffer)
+        // learning-keyboard: the word right before the cursor, for the saved words page
+        fun lastTypedWord(): String?
     }
 
     private val moreSuggestionsContainer: View
@@ -288,7 +290,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
 
     private fun showToolsPanel() {
         val wrapper = rootView.findViewById<ViewGroup>(R.id.keyboard_view_wrapper) ?: return
-        val panel = toolsPanel?.takeIf { it.parent === wrapper } ?: ToolsPanel(context) { code ->
+        val panel = toolsPanel?.takeIf { it.parent === wrapper } ?: ToolsPanel(context, listener::lastTypedWord) { code ->
             hideToolsPanel()
             listener.onCodeInput(code, Constants.SUGGESTION_STRIP_COORDINATE, Constants.SUGGESTION_STRIP_COORDINATE, false)
         }.also {
@@ -296,6 +298,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             wrapper.addView(it, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
             toolsPanel = it
         }
+        panel.showTiles()
         panel.isVisible = true
         panel.bringToFront()
         updateExpandKeyIcon()
@@ -410,9 +413,10 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     private fun updateQuickSaveVisibility() {
         val show = (quickSaveCandidate != null || showingSavedFeedback) && !isExternalSuggestionVisible
                 && !toolbarContainer.isVisible && suggestionsStrip.isVisible
+        // mark the word shown even when the button was already showing for an earlier word
+        if (show) quickSaveCandidate?.shown = true
         if (quickSaveView.isVisible == show) return
         quickSaveView.isVisible = show
-        if (show) quickSaveCandidate?.shown = true
         // the suggestions get narrower or wider: lay them out again once the new width is known
         suggestionsStrip.doOnNextLayout { post { relayoutSuggestions() } }
     }

@@ -61,6 +61,8 @@ object Replacement {
         context: Context, suggestedWords: SuggestedWords, connection: RichInputConnection,
         facilitator: DictionaryFacilitator, noLearning: Boolean
     ): ReplacementOffer? {
+        // a new message: offers closed with X may come back (checked first, since an empty box shows no suggestions)
+        if (connection.getTextBeforeCursor(1, 0).isNullOrEmpty()) dismissed.clear()
         if (noLearning || suggestedWords is PunctuationSuggestions) return null
         if (facilitator.currentLocale.language != "en") return null.also { Log.d(TAG, "not English: ${facilitator.currentLocale}") }
         val store = QuickSave.store(context)
@@ -79,7 +81,6 @@ object Replacement {
             }
             val forms = savedForms ?: return null
             val text = connection.getTextBeforeCursor(SCAN_CHARS, 0)?.toString().orEmpty()
-            if (text.isBlank()) dismissed.clear()
             val match = replacer.findInText(text, forms, isWholeText = text.length < SCAN_CHARS) { typed, out ->
                 dismissKey(typed, out) in dismissed
             }
