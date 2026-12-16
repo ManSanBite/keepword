@@ -102,7 +102,6 @@ class WordReplacer(private val thesaurus: Thesaurus, private val isKnownWord: (S
             val w = words[i]
             val startsSentence = if (i == 0) true else endsSentence(text, words[i - 1].range.last + 1, w.range.first)
             if (!startsSentence && w.value.first().isUpperCase()) continue
-            if (QuickSaveRules.isInsideLink(text, w.range.first, w.range.last + 1)) continue
             val next = words.getOrNull(i + 1)?.takeIf { !endsSentence(text, w.range.last + 1, it.range.first) }
             if (next != null && next.value.lowercase() in PARTICLES) continue
             val prev = if (startsSentence) null else words[i - 1].value.lowercase().replace('’', '\'')
@@ -112,7 +111,8 @@ class WordReplacer(private val thesaurus: Thesaurus, private val isKnownWord: (S
                 else -> null
             }
             val out = cachedReplacement(w.value, saved, hint) ?: continue
-            if (!skip(w.value, out)) return TextMatch(w.range.first, w.range.last + 1, out)
+            if (skip(w.value, out) || QuickSaveRules.isInsideLink(text, w.range.first, w.range.last + 1)) continue
+            return TextMatch(w.range.first, w.range.last + 1, out)
         }
         return null
     }

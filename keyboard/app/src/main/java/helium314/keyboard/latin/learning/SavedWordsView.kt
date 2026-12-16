@@ -63,14 +63,15 @@ class SavedWordsView(context: Context, private val lastTypedWord: () -> String?,
 
     /** A button that saves [word], if it is a word that is not saved yet. */
     private fun addOffer(word: String?, label: Int) {
-        if (word == null || store.contains(word)) return
-        actions.addView(text(context.getString(label, word.lowercase())).apply {
+        val w = word?.lowercase() ?: return
+        if (store.contains(w)) return
+        actions.addView(text(context.getString(label, w)).apply {
             background = GradientDrawable().apply {
                 cornerRadius = 18.dpToPx(resources).toFloat()
                 setColor(keyColor)
             }
             setOnClickListener {
-                store.add(word.lowercase(), if (QuickSaveRules.isArabic(word)) "ar" else "en")
+                store.add(w, if (QuickSaveRules.isArabic(w)) "ar" else "en")
                 refresh()
             }
         }, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { marginEnd = 8.dpToPx(resources) })

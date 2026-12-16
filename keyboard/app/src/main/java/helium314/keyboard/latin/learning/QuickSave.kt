@@ -80,22 +80,23 @@ object QuickSave {
     ): QuickSaveCandidate? {
         val committed = last.mCommittedWord?.toString()?.trim().orEmpty()
         if (noLearning || committed.isEmpty()) return null
-        // "com" in "https://x.com" or "friend" in "@friend" is not a word being learned
-        val separator = last.mSeparatorString ?: ""
-        val before = connection.getTextBeforeCursor(LINK_LOOKBACK + separator.length, 0)
-        if (before != null) {
-            val end = before.length - separator.length
-            if (end >= committed.length && QuickSaveRules.isInsideLink(before, end - committed.length, end)) return null
-        }
         val store = store(context)
         // a finished saved word is a real use of it (not counted where the text box asks not to learn)
         if (countUses) store.recordUse(committed)
         return try {
-            decide(context, committed, facilitator, store)
+            decide(context, committed, facilitator, store)?.takeUnless { isInLink(committed, last, connection) }
         } catch (e: Exception) {
             Log.w(TAG, "could not check word", e)
             null
         }
+    }
+
+    /** True for "com" in "https://x.com" or "friend" in "@friend": not a word being learned. */
+    private fun isInLink(committed: String, last: LastComposedWord, connection: RichInputConnection): Boolean {
+        val separator = last.mSeparatorString ?: ""
+        val before = connection.getTextBeforeCursor(LINK_LOOKBACK + separator.length, 0) ?: return false
+        val end = before.length - separator.length
+        return end >= committed.length && QuickSaveRules.isInsideLink(before, end - committed.length, end)
     }
 
     /** The user tapped the button: save the word. Returns true if it was newly saved. */

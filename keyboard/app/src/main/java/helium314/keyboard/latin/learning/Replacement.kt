@@ -62,7 +62,7 @@ object Replacement {
         facilitator: DictionaryFacilitator, noLearning: Boolean
     ): ReplacementOffer? {
         // a new message: offers closed with X may come back (checked first, since an empty box shows no suggestions)
-        if (connection.getTextBeforeCursor(1, 0).isNullOrEmpty()) dismissed.clear()
+        if (connection.expectedSelectionStart == 0) dismissed.clear()
         if (noLearning || suggestedWords is PunctuationSuggestions) return null
         if (facilitator.currentLocale.language != "en") return null.also { Log.d(TAG, "not English: ${facilitator.currentLocale}") }
         val store = QuickSave.store(context)
