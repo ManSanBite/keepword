@@ -953,6 +953,7 @@ public class LatinIME extends InputMethodService implements
     void onFinishInputViewInternal(final boolean finishingInput) {
         super.onFinishInputView(finishingInput);
         Log.i(TAG, "onFinishInputView");
+        if (hasSuggestionStripView()) mSuggestionStripView.hideToolsPanel(); // learning-keyboard
         cleanupInternalStateForFinishInput();
     }
 
@@ -1347,6 +1348,12 @@ public class LatinIME extends InputMethodService implements
                     mInputLogic.mLastComposedWord, mInputLogic.mConnection, mDictionaryFacilitator, noLearning));
             mSuggestionStripView.setSuggestions(suggestedWords,
                     mRichImm.getCurrentSubtype().isRtlSubtype());
+            // learning-keyboard: like Gboard, an empty text box shows the toolbar, not a guess such as "I'm"
+            // (anything typed, even a word being composed, is text before the cursor)
+            final boolean emptyBox = mInputLogic.mConnection.getCodePointBeforeCursor() == Constants.NOT_A_CODE;
+            if (currentSettingsValues.mAutoShowToolbar && emptyBox) {
+                mSuggestionStripView.setToolbarVisibility(true);
+            } else
             // Auto hide the toolbar if dictionary suggestions are available
             if (currentSettingsValues.mAutoHideToolbar && !noSuggestionsFromDictionaries) {
                 mSuggestionStripView.setToolbarVisibility(false);

@@ -100,7 +100,7 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
         val cv = runBlocking { cvDeferred.await() }
         runBlocking { jobs.joinAll() }
         cv.setContent {
-            Theme {
+            LearningTheme { // learning-keyboard: optionally the keyboard's colours
                 Surface {
                     val dictUri by dictUriFlow.collectAsState()
                     val crashReports by crashReportFiles.collectAsState()
