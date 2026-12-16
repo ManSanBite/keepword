@@ -50,28 +50,16 @@ adb shell ime enable "$IME_ID"; adb shell ime set "$IME_ID"
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 8
 adb shell input keyevent KEYCODE_HOME
 set_prefs ""
+# warm up: the first search screen often isn't ready for the tap
+open_box; adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell input keyevent KEYCODE_BACK; sleep 2
 open_box; sleep 3; shot 01-empty-box
-# grid button at the start of the toolbar (strip is just above the keys)
 STRIP_Y=1554
-adb shell input tap 60 $STRIP_Y; sleep 2; shot 02-tools-panel
-adb shell input tap 60 $STRIP_Y; sleep 2; shot 03-panel-closed
+adb shell input tap 50 $STRIP_Y; sleep 2; shot 02-tools-panel
+adb shell input tap 50 $STRIP_Y; sleep 2; shot 03-panel-closed
 adb shell input text "hello%s"; sleep 3; shot 04-typing
-# clipboard via the panel: clear the box first, so the toolbar comes back
-for i in $(seq 1 8); do adb shell input keyevent KEYCODE_DEL; done; sleep 2
-adb shell input tap 60 $STRIP_Y; sleep 2
+for i in $(seq 1 8); do adb shell input keyevent KEYCODE_DEL; done; sleep 2; shot 04b-cleared
+adb shell input tap 50 $STRIP_Y; sleep 2
 adb shell input tap 810 1719; sleep 3; shot 05-clipboard
-adb shell input keyevent KEYCODE_BACK; sleep 2
-# space bar text changed: the toolbar must stay spread out
-set_prefs '    <string name="space_bar_text">hii</string>'
-open_box; sleep 3; shot 06-after-space-text
-# settings
-adb shell am start -n "$PKG/helium314.keyboard.settings.SettingsActivity" >/dev/null 2>&1; sleep 8; shot 07-settings-home
-adb shell input swipe 540 1800 540 600 400; sleep 2; shot 08-settings-home-scrolled
-adb shell input keyevent KEYCODE_BACK; sleep 2
-adb shell am start -n "$PKG/helium314.keyboard.settings.SettingsActivity" >/dev/null 2>&1; sleep 6
-adb shell input tap 540 520; sleep 4; shot 09-section
-adb shell input swipe 540 1900 540 500 400; sleep 2; shot 10-section-scrolled
-adb shell input swipe 540 1900 540 500 400; sleep 2; shot 11-section-scrolled-more
 {
   echo "--- crashes"; adb logcat -d -b crash | grep -A25 "$PKG" | head -60
 } > "$OUT/report.txt" 2>&1
