@@ -108,6 +108,16 @@ class QuickSaveRulesTest {
         assertTrue(t.isMuted("exhausted"))
     }
 
+    @Test fun ignoreTrackerForgetsNextDay() {
+        var day = 1L
+        val t = IgnoreTracker(today = { day })
+        t.onIgnored("exhausted")
+        t.onIgnored("exhausted")
+        assertTrue(t.isMuted("exhausted"))
+        day = 2L
+        assertFalse(t.isMuted("exhausted"))
+    }
+
     @Test fun typingSlipsAreToldFromSpellingMistakes() {
         assertTrue(QuickSaveRules.isTypingSlip("hhello", "hello")) // doubled letter
         assertTrue(QuickSaveRules.isTypingSlip("hrllo", "hello")) // neighbouring key

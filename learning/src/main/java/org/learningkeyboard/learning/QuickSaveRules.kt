@@ -26,7 +26,7 @@ object QuickSaveRules {
     /** A spelling fix may differ from what was typed by at most this many letters (more for long words). */
     fun maxFixDistance(length: Int): Int = maxOf(2, (length + 1) / 3)
 
-    /** After the button is ignored this many times for a word, that word is not offered again. */
+    /** After the button is ignored this many times for a word, that word is not offered again that day. */
     const val IGNORES_BEFORE_MUTE = 2
 
     /** A letter (any script), an apostrophe or a hyphen. */
@@ -217,14 +217,36 @@ object QuickSaveRules {
     }
 }
 
-/** Counts how often the quick-save button was ignored per word, so it stops offering it. In memory only. */
-class IgnoreTracker(private val ignoresBeforeMute: Int = QuickSaveRules.IGNORES_BEFORE_MUTE) {
+/**
+ * Counts how often the quick-save button was ignored per word, so it stops offering it for the rest
+ * of the day. In memory only. [today] gives the local day number.
+ */
+class IgnoreTracker(
+    private val ignoresBeforeMute: Int = QuickSaveRules.IGNORES_BEFORE_MUTE,
+    private val today: () -> Long = {
+        val now = System.currentTimeMillis()
+        (now + java.util.TimeZone.getDefault().getOffset(now)) / 86_400_000L
+    },
+) {
     private val counts = HashMap<String, Int>()
+    private var day = today()
+
+    private fun startNewDay() {
+        val d = today()
+        if (d != day) {
+            day = d
+            counts.clear()
+        }
+    }
 
     fun onIgnored(word: String) {
+        startNewDay()
         val k = word.lowercase()
         counts[k] = (counts[k] ?: 0) + 1
     }
 
-    fun isMuted(word: String): Boolean = (counts[word.lowercase()] ?: 0) >= ignoresBeforeMute
+    fun isMuted(word: String): Boolean {
+        startNewDay()
+        return (counts[word.lowercase()] ?: 0) >= ignoresBeforeMute
+    }
 }
