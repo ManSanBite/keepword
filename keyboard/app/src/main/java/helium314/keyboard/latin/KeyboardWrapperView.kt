@@ -148,6 +148,11 @@ class KeyboardWrapperView @JvmOverloads constructor(
                 keyboardLeft + keyboardView.measuredWidth,
                 keyboardView.measuredHeight
         )
+        // learning-keyboard: the tools panel covers the whole keyboard area
+        for (i in 0 until childCount) {
+            val child = getChildAt(i)
+            if (child is helium314.keyboard.latin.learning.ToolsPanel) child.layout(0, 0, width, bottom - top)
+        }
 
         val scale = Settings.getValues().mKeyboardHeightScale
         // scale one-handed mode button height if keyboard height scale is < 80%

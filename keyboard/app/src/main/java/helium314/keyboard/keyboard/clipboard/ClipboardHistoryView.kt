@@ -121,8 +121,15 @@ class ClipboardHistoryView @JvmOverloads constructor(
 
     private fun setupToolbarKeys() {
         // set layout params
-        val toolbarKeyLayoutParams = LayoutParams(resources.getDimensionPixelSize(R.dimen.config_suggestions_strip_edge_key_width), LayoutParams.MATCH_PARENT)
-        toolbarKeys.forEach { it.layoutParams = toolbarKeyLayoutParams }
+        // learning-keyboard: keys share the full width evenly, like the main toolbar (weight 1, strip fills the view)
+        toolbarKeys.forEach {
+            it.layoutParams = LayoutParams(resources.getDimensionPixelSize(R.dimen.config_suggestions_strip_edge_key_width), LayoutParams.MATCH_PARENT, 1f)
+        }
+        val strip = KeyboardSwitcher.getInstance().clipboardStrip ?: return
+        (strip.parent as? android.widget.HorizontalScrollView)?.isFillViewport = true
+        strip.getChildAt(0)?.takeIf { it.tag == null }?.let { spacer ->
+            (spacer.layoutParams as? LayoutParams)?.weight = 0f // the empty view that pushed the keys to the end
+        }
     }
 
     private fun setupBottomRowKeyboard(editorInfo: EditorInfo, listener: KeyboardActionListener) {

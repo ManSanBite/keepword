@@ -21,21 +21,33 @@ Changes made so far inside `keyboard/`:
 - `Defaults.kt`: key borders, vibration and emoji key on; clipboard history kept 60 minutes; night colours "darker" (in "dark" the keys look merged); "always show suggestions" on, because many apps mark their text box "no suggestions" (passwords stay excluded).
 - `MainSettingsScreen.kt`: HeliBoard's gesture data collection screen is hidden (`SHOW_HELIBOARD_GESTURE_DATA`, also checked in `SettingsActivity.kt` for its reminder dialog).
 - `ColorsScreen.kt`: reads the key-borders default from `Defaults` instead of a hard-coded `false`.
-- Settings start on our short `screens/BasicSettingsScreen.kt`; HeliBoard's full list moved to the
-  `MoreSettings` route (`SettingsNavHost.kt`).
+- Settings are organized like Gboard's (`screens/SectionScreens.kt`, ours): a first page of sections, and in each
+  section the common settings first, then an "Advanced" part with the rest of that topic. `SettingsNavHost.kt`
+  routes HeliBoard's Preferences, Appearance, Text correction, Gesture typing, Toolbar and Advanced destinations
+  to these sections (plus new Emoji and Clipboard ones). HeliBoard's own list is still at the `MoreSettings` route.
+  Our own settings (language switch, floating keyboard, settings colours, secondary layouts link) are in
+  `settings/LearningSettings.kt`, registered in `SettingsContainer.kt`.
+- `settings/LearningTheme.kt` (ours, used by `SettingsActivity.kt`): optional settings colours taken from the keyboard theme.
+- `AdvancedScreen.kt`: the four "Switch to main keyboard after…" settings have their own titles.
+- `TextKeyData.kt`: no floating keyboard button in the comma popup (it is a setting now).
 - Setup wizard: `WelcomeWizard.kt` calls `LearningSetupExtraSteps` (`settings/LearningSetup.kt`) on its
   last step, to add the Arabic keyboard (and show the globe key) and turn on swipe typing. `LoadGestureLibPreference.kt` was split
   so its dialogs (`LoadGestureLibDialogs`) can be reused there.
-- `settings/LanguageSwitchPreference.kt` (new, ours): the Basic page's "Switch language" choice (globe key,
+- `settings/LanguageSwitchPreference.kt` (new, ours): the "Switch language" choice (globe key,
   space bar swipe, or long-press space only). It writes HeliBoard's own globe key and space swipe settings.
   Also `SystemLanguagesPreference` ("Languages on Android's keyboard button", Android 14+, off by default).
 - `latin/learning/SystemSubtypes.kt` (new, ours): when that switch is on, tells Android which languages are
   enabled, so Android's keyboard button under the keyboard lists them; when off, removes them again.
   Called from `RichInputMethodManager.refreshSubtypeCaches()`; `LatinIME.switchToSubtype(...)` reports our
   own switches back to Android. Off by default because HeliBoard avoids system subtypes on purpose (method_dummy.xml).
-- `BasicSettingsScreen.kt`: with auto day/night on, shows "Colors (night)" under "Colors".
-- `ToolbarUtils.kt` / `Defaults.kt`: Gboard-like toolbar: five keys (emoji, clipboard, settings, one-handed,
-  voice), shown in an empty box and hidden while suggestions show (auto show / auto hide on).
+- `ToolbarUtils.kt` / `Defaults.kt`: Gboard-like toolbar: five keys (clipboard, emoji, text editing, settings,
+  voice), shown in an empty box and hidden while suggestions show (auto show / auto hide on). Clipboard view
+  toolbar: clear, select all, copy, paste, close.
+- `SuggestionStripView.kt`: the toolbar fills its width (keys spread evenly); with the toolbar open, the button at
+  its start is a grid that opens `latin/learning/ToolsPanel.kt` (ours, Gboard-like tiles over the keys), X closes it.
+  `KeyboardWrapperView.kt` lays the panel out in one-handed mode; `LatinIME.onFinishInputViewInternal` closes it.
+- `ClipboardHistoryView.kt`: clipboard toolbar keys share the full width.
+- `LatinIME.setSuggestedWords`: in an empty text box the toolbar shows instead of a guess such as "I'm".
 - `DictionaryInfoUtils.kt` / `DictionaryFactory.kt`: emoji dictionaries bundled in assets count as
   available (no "emoji dictionary required" popup) and load only when emoji suggestions are on.
   Sources: `docs/dictionaries.md`.

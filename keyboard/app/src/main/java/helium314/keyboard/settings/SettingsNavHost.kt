@@ -17,22 +17,24 @@ import helium314.keyboard.latin.common.LocaleUtils.constructLocale
 import helium314.keyboard.latin.settings.SettingsSubtype.Companion.toSettingsSubtype
 import helium314.keyboard.latin.settings.getTransitionAnimationScale
 import helium314.keyboard.settings.screens.AboutScreen
-import helium314.keyboard.settings.screens.AdvancedSettingsScreen
-import helium314.keyboard.settings.screens.AppearanceScreen
 import helium314.keyboard.settings.screens.ColorsScreen
 import helium314.keyboard.settings.screens.DebugScreen
 import helium314.keyboard.settings.screens.DictionaryScreen
-import helium314.keyboard.settings.screens.GestureTypingScreen
 import helium314.keyboard.settings.screens.LanguageScreen
-import helium314.keyboard.settings.screens.BasicSettingsScreen // learning-keyboard
+import helium314.keyboard.settings.screens.SectionsHomeScreen // learning-keyboard
+import helium314.keyboard.settings.screens.PreferencesSection // learning-keyboard
+import helium314.keyboard.settings.screens.ThemeSection // learning-keyboard
+import helium314.keyboard.settings.screens.CorrectionsSection // learning-keyboard
+import helium314.keyboard.settings.screens.GlideSection // learning-keyboard
+import helium314.keyboard.settings.screens.EmojiSection // learning-keyboard
+import helium314.keyboard.settings.screens.ToolbarSection // learning-keyboard
+import helium314.keyboard.settings.screens.ClipboardSection // learning-keyboard
+import helium314.keyboard.settings.screens.AdvancedSection // learning-keyboard
 import helium314.keyboard.settings.screens.MainSettingsScreen
 import helium314.keyboard.settings.screens.PersonalDictionariesScreen
 import helium314.keyboard.settings.screens.PersonalDictionaryScreen
-import helium314.keyboard.settings.screens.PreferencesScreen
 import helium314.keyboard.settings.screens.SecondaryLayoutScreen
 import helium314.keyboard.settings.screens.SubtypeScreen
-import helium314.keyboard.settings.screens.TextCorrectionScreen
-import helium314.keyboard.settings.screens.ToolbarScreen
 import helium314.keyboard.settings.screens.gesturedata.GestureDataScreen
 import helium314.keyboard.settings.screens.gesturedata.ReviewScreen
 import kotlinx.coroutines.CoroutineScope
@@ -66,13 +68,16 @@ fun SettingsNavHost(
         popEnterTransition = { slideInHorizontally(initialOffsetX = { -it * dir }, animationSpec = animation) },
         popExitTransition = { slideOutHorizontally(targetOffsetX = { +it * dir }, animationSpec = animation) }
     ) {
-        // learning-keyboard: a short Basic page first; HeliBoard's full list is under "More settings"
+        // learning-keyboard: sections like Gboard's settings, each with its own advanced part (SectionScreens.kt).
+        // HeliBoard's own screens for these topics are replaced by the sections; its full list stays under MoreSettings.
         composable(SettingsDestination.Settings) {
-            BasicSettingsScreen(
-                onClickLanguage = { navController.navigate(SettingsDestination.Languages) },
-                onClickMore = { navController.navigate(SettingsDestination.MoreSettings) },
-                onClickBack = ::goBack,
-            )
+            SectionsHomeScreen(onClickBack = ::goBack, navigate = { navController.navigate(it) })
+        }
+        composable(SettingsDestination.Emoji) {
+            EmojiSection(onClickBack = ::goBack)
+        }
+        composable(SettingsDestination.Clipboard) {
+            ClipboardSection(onClickBack = ::goBack)
         }
         composable(SettingsDestination.MoreSettings) {
             MainSettingsScreen(
@@ -94,16 +99,16 @@ fun SettingsNavHost(
             AboutScreen(onClickBack = ::goBack)
         }
         composable(SettingsDestination.TextCorrection) {
-            TextCorrectionScreen(onClickBack = ::goBack)
+            CorrectionsSection(onClickBack = ::goBack) // learning-keyboard
         }
         composable(SettingsDestination.Preferences) {
-            PreferencesScreen(onClickBack = ::goBack)
+            PreferencesSection(onClickBack = ::goBack) // learning-keyboard
         }
         composable(SettingsDestination.Toolbar) {
-            ToolbarScreen(onClickBack = ::goBack)
+            ToolbarSection(onClickBack = ::goBack) // learning-keyboard
         }
         composable(SettingsDestination.GestureTyping) {
-            GestureTypingScreen(onClickBack = ::goBack)
+            GlideSection(onClickBack = ::goBack) // learning-keyboard
         }
         composable(SettingsDestination.DataGathering) {
             GestureDataScreen(onClickBack = ::goBack)
@@ -112,13 +117,13 @@ fun SettingsNavHost(
             ReviewScreen(onClickBack = ::goBack)
         }
         composable(SettingsDestination.Advanced) {
-            AdvancedSettingsScreen(onClickBack = ::goBack)
+            AdvancedSection(onClickBack = ::goBack) // learning-keyboard
         }
         composable(SettingsDestination.Debug) {
             DebugScreen(onClickBack = ::goBack)
         }
         composable(SettingsDestination.Appearance) {
-            AppearanceScreen(onClickBack = ::goBack)
+            ThemeSection(onClickBack = ::goBack) // learning-keyboard
         }
         composable(SettingsDestination.PersonalDictionary + "{locale}") {
             val locale = it.arguments?.getString("locale")?.takeIf { loc -> loc.isNotBlank() }?.constructLocale()
@@ -156,6 +161,8 @@ fun SettingsNavHost(
 object SettingsDestination {
     const val Settings = "settings"
     const val MoreSettings = "more_settings" // learning-keyboard
+    const val Emoji = "learning_emoji" // learning-keyboard
+    const val Clipboard = "learning_clipboard" // learning-keyboard
     const val About = "about"
     const val TextCorrection = "text_correction"
     const val Preferences = "preferences"

@@ -23,6 +23,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.View.OnLongClickListener
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.view.accessibility.AccessibilityEvent
 import android.widget.ImageButton
 import android.widget.LinearLayout
@@ -67,6 +68,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import helium314.keyboard.latin.learning.QuickSave
+import helium314.keyboard.latin.learning.ToolsPanel
 import helium314.keyboard.latin.learning.QuickSaveCandidate
 import helium314.keyboard.latin.learning.ReplacementOffer
 
@@ -182,11 +184,10 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             if (pinnedKeyInToolbar != null && Settings.getValues().mQuickPinToolbarKeys)
                 pinnedKeyInToolbar.background = enabledToolKeyBackground
         }
-        toolbarContainer.doOnNextLayout {
-            // set min with of the toolbar so the weight of the toolbar keys actually does something
-            // todo: results in requestLayout() improperly called by android.widget.LinearLayout during layout: running second layout pass
-            toolbar.minimumWidth = toolbarContainer.width
-        }
+        // learning-keyboard: stretch the toolbar to the full width, so its keys spread out evenly like Gboard's.
+        // HeliBoard set a minimum width once, at the first layout, which was 0 after a keyboard reload
+        // (e.g. after changing a setting), leaving the keys bunched up on one side.
+        (toolbarContainer as? android.widget.HorizontalScrollView)?.isFillViewport = true
 
         updateKeys()
         setupQuickSaveView(colors) // learning-keyboard
@@ -252,7 +253,53 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         }
 
         toolbarExpandKey.scaleX = (if (toolbarVisible) -1f else 1f) * direction
+        if (!toolbarVisible) hideToolsPanel() // learning-keyboard
+        updateExpandKeyIcon() // learning-keyboard
         updateQuickSaveVisibility() // learning-keyboard
+    }
+
+    // learning-keyboard: Gboard-like toolbar. With the toolbar open, the button at its start is a grid that
+    // opens the tools panel over the keys (and an X while the panel is open). Only when typing brings the
+    // suggestions back by itself (auto hide), otherwise the button keeps closing the toolbar as before.
+    private var toolsPanel: ToolsPanel? = null
+    private val gridMode get() = Settings.getValues().mAutoHideToolbar
+
+    private fun updateExpandKeyIcon() {
+        if (Settings.getValues().mIncognitoModeEnabled) return // updateKeys shows the incognito icon
+        val name = when {
+            toolsPanel?.isVisible == true -> ToolbarKey.CLOSE_HISTORY.name
+            toolbarContainer.isVisible && gridMode -> null
+            else -> KeyboardIconsSet.NAME_TOOLBAR_KEY
+        }
+        if (name == null) {
+            toolbarExpandKey.setImageResource(R.drawable.learning_ic_grid)
+            toolbarExpandKey.scaleX = 1f
+        } else {
+            toolbarExpandKey.setImageDrawable(KeyboardIconsSet.instance.getNewDrawable(name, context))
+            if (name != KeyboardIconsSet.NAME_TOOLBAR_KEY) toolbarExpandKey.scaleX = 1f
+        }
+    }
+
+    private fun showToolsPanel() {
+        val wrapper = rootView.findViewById<ViewGroup>(R.id.keyboard_view_wrapper) ?: return
+        val panel = toolsPanel?.takeIf { it.parent === wrapper } ?: ToolsPanel(context) { code ->
+            hideToolsPanel()
+            listener.onCodeInput(code, Constants.SUGGESTION_STRIP_COORDINATE, Constants.SUGGESTION_STRIP_COORDINATE, false)
+        }.also {
+            (toolsPanel?.parent as? ViewGroup)?.removeView(toolsPanel)
+            wrapper.addView(it, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+            toolsPanel = it
+        }
+        panel.isVisible = true
+        panel.bringToFront()
+        updateExpandKeyIcon()
+    }
+
+    fun hideToolsPanel() {
+        val panel = toolsPanel ?: return
+        if (!panel.isVisible) return
+        panel.isVisible = false
+        updateExpandKeyIcon()
     }
 
     fun setSuggestions(suggestions: SuggestedWords, isRtlLanguage: Boolean) {
@@ -448,6 +495,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
         dismissMoreSuggestionsPanel()
+        hideToolsPanel() // learning-keyboard
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
@@ -479,7 +527,12 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         }
         AudioAndHapticFeedbackManager.getInstance().performHapticAndAudioFeedback(KeyCode.NOT_SPECIFIED, this, HapticEvent.KEY_PRESS)
         if (view === toolbarExpandKey) {
-            setToolbarVisibility(toolbarContainer.visibility != VISIBLE)
+            // learning-keyboard: grid button opens the tools panel, X closes it
+            when {
+                toolsPanel?.isVisible == true -> hideToolsPanel()
+                toolbarContainer.isVisible && gridMode -> showToolsPanel()
+                else -> setToolbarVisibility(toolbarContainer.visibility != VISIBLE)
+            }
         }
 
         if (tag is ReplacementOffer) { // learning-keyboard
@@ -678,6 +731,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         toolbarExpandKey.setOnClickListener(if (!toolbarIsExpandable) null else this)
         pinnedKeys.visibility = suggestionsStrip.visibility
         isExternalSuggestionVisible = false
+        updateExpandKeyIcon() // learning-keyboard
     }
 
     private fun addKeyToPinnedKeys(pinnedKey: ToolbarKey) {

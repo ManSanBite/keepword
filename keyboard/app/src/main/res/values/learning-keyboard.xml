@@ -27,4 +27,32 @@
     <string name="learning_language_switch_long_press">Long-press the space bar only</string>
     <string name="learning_system_languages">Languages on Android\'s keyboard button</string>
     <string name="learning_system_languages_summary">Android\'s button under the keyboard switches your languages. Turn off if the keyboard acts up.</string>
+    <!-- Settings: Gboard-like sections, each with its own advanced part -->
+    <string name="learning_section_theme">Theme</string>
+    <string name="learning_section_corrections">Corrections and suggestions</string>
+    <string name="learning_section_glide">Glide typing</string>
+    <string name="learning_section_emoji">Emoji</string>
+    <string name="learning_section_clipboard">Clipboard</string>
+    <string name="learning_section_advanced">Advanced</string>
+    <string name="learning_floating_keyboard">Floating keyboard</string>
+    <string name="learning_floating_keyboard_summary">A smaller keyboard you can move around the screen</string>
+    <string name="learning_settings_match_keyboard">Settings use the keyboard colours</string>
+    <string name="learning_settings_match_keyboard_summary">These settings screens take the colours of your keyboard theme</string>
+    <string name="learning_abc_after_symbols">Back to letters after symbols</string>
+    <string name="learning_abc_after_numpad">Back to letters after the number pad</string>
+    <string name="learning_abc_after_emoji">Back to letters after an emoji</string>
+    <string name="learning_abc_after_clip">Back to letters after pasting</string>
+    <!-- Tools panel (grid button on the toolbar) -->
+    <string name="learning_tool_emoji">Emoji</string>
+    <string name="learning_tool_clipboard">Clipboard</string>
+    <string name="learning_tool_text_editing">Text editing</string>
+    <string name="learning_tool_numbers">Number pad</string>
+    <string name="learning_tool_one_handed">One-handed</string>
+    <string name="learning_tool_split">Split keyboard</string>
+    <string name="learning_tool_next_language">Next language</string>
+    <string name="learning_tool_undo">Undo</string>
+    <string name="learning_tool_voice">Voice typing</string>
+    <string name="learning_tool_incognito">Incognito</string>
+    <string name="learning_tool_autocorrect">Auto-correct</string>
+    <string name="learning_tool_settings">Settings</string>
 </resources>

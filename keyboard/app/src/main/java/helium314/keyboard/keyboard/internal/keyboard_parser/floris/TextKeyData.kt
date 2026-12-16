@@ -105,8 +105,8 @@ sealed interface KeyData : AbstractKeyData {
                 keys.add("!icon/language_switch_key|!code/key_language_switch")
             if (!params.mId.oneHandedModeEnabled && !Settings.getValues().mIsFloatingKeyboard)
                 keys.add("!icon/start_onehanded_mode_key|!code/key_toggle_onehanded")
-            if (!params.mId.deviceLocked)
-                keys.add(ToolbarKey.FLOATING.name.lowercase())
+            // learning-keyboard: no floating keyboard button here; one accidental tap moved the whole keyboard.
+            // It is a setting now ("Floating keyboard", under Preferences > Advanced).
             if (!params.mId.deviceLocked)
                 keys.add("!icon/settings_key|!code/key_settings")
             if (shouldShowTldPopups(params)) {
