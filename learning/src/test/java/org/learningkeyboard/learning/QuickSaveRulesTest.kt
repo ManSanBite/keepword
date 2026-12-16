@@ -116,6 +116,8 @@ class QuickSaveRulesTest {
         assertTrue(inLink("#throwback", "throwback"))
         assertFalse(inLink("i was tired. then", "tired"))
         assertFalse(inLink("it's mine", "mine"))
+        assertFalse(inLink("i was tired/sleepy", "tired"))
+        assertFalse(inLink("Purchase: soon", "Purchase"))
     }
 
     @Test fun lastWordOfText() {

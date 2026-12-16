@@ -50,7 +50,7 @@ object QuickSaveRules {
     /**
      * True if the word at [start] until [end] in [text] is part of a link, email, @name or #tag
      * ("com" in "https://x.com", "friend" in "@friend"): the text between the spaces around it has
-     * '@', '#', '/' or ':' in it, or a '.' between two letters.
+     * '@', '#' or "//" in it, or a '.' between two letters or digits.
      */
     fun isInsideLink(text: CharSequence, start: Int, end: Int): Boolean {
         var from = start
@@ -59,7 +59,8 @@ object QuickSaveRules {
         while (to < text.length && !text[to].isWhitespace()) to++
         for (i in from until to) {
             val c = text[i]
-            if (c == '@' || c == '#' || c == '/' || c == ':') return true
+            if (c == '@' || c == '#') return true
+            if (c == '/' && i + 1 < to && text[i + 1] == '/') return true // "https://", "//cdn"
             if (c == '.' && i > from && i + 1 < to && text[i - 1].isLetterOrDigit() && text[i + 1].isLetterOrDigit()) return true
         }
         return false
