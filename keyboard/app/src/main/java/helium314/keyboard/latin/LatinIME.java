@@ -1349,8 +1349,8 @@ public class LatinIME extends InputMethodService implements
             mSuggestionStripView.setSuggestions(suggestedWords,
                     mRichImm.getCurrentSubtype().isRtlSubtype());
             // learning-keyboard: like Gboard, an empty text box shows the toolbar, not a guess such as "I'm"
-            final boolean emptyBox = suggestedWords.isPrediction()
-                    && mInputLogic.mConnection.getCodePointBeforeCursor() == Constants.NOT_A_CODE;
+            // (anything typed, even a word being composed, is text before the cursor)
+            final boolean emptyBox = mInputLogic.mConnection.getCodePointBeforeCursor() == Constants.NOT_A_CODE;
             if (currentSettingsValues.mAutoShowToolbar && emptyBox) {
                 mSuggestionStripView.setToolbarVisibility(true);
             } else
