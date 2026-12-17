@@ -56,6 +56,7 @@ import helium314.keyboard.latin.learning.QuickSave; // learning-keyboard
 import helium314.keyboard.latin.learning.Replacement; // learning-keyboard
 import helium314.keyboard.latin.learning.SystemSubtypes; // learning-keyboard
 import helium314.keyboard.latin.learning.ReplacementOffer; // learning-keyboard
+import org.learningkeyboard.learning.QuickSaveRules; // learning-keyboard
 import helium314.keyboard.latin.settings.Defaults; // learning-keyboard
 import helium314.keyboard.latin.settings.Settings;
 import helium314.keyboard.latin.settings.SettingsSubtype;
@@ -1412,6 +1413,17 @@ public class LatinIME extends InputMethodService implements
             Replacement.applyToFinishedWord(this, offer, mInputLogic.mConnection);
         }
         removeExternalSuggestions();
+    }
+
+    // learning-keyboard: the word right before the cursor, for the saved words page
+    @Override
+    public String lastTypedWord() {
+        // never show what was typed in a password box or in the user's incognito mode (as for "+ word")
+        if (mSettings.getCurrent().mInputAttributes.mIsPasswordField
+                || KtxKt.prefs(this).getBoolean(Settings.PREF_ALWAYS_INCOGNITO_MODE, Defaults.PREF_ALWAYS_INCOGNITO_MODE))
+            return null;
+        final CharSequence before = mInputLogic.mConnection.getTextBeforeCursor(48, 0);
+        return before == null ? null : QuickSaveRules.INSTANCE.lastWord(before);
     }
 
     /**

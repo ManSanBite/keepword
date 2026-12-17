@@ -55,4 +55,11 @@
     <string name="learning_tool_incognito">Incognito</string>
     <string name="learning_tool_autocorrect">Auto-correct</string>
     <string name="learning_tool_settings">Settings</string>
+    <string name="learning_tool_saved_words">Saved words</string>
+    <!-- Saved words page of the tools panel -->
+    <string name="learning_saved_words_title">‹ Saved words (%1$d)</string>
+    <string name="learning_saved_words_add_typed">+ Save “%1$s”</string>
+    <string name="learning_saved_words_add_copied">+ Save copied “%1$s”</string>
+    <string name="learning_saved_words_empty">No saved words yet</string>
+    <string name="learning_saved_words_delete">Delete %1$s</string>
 </resources>

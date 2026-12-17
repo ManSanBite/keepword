@@ -47,6 +47,38 @@ object QuickSaveRules {
         word.first().isUpperCase() && word.drop(1).any { it.isLowerCase() }
             && frequency != NOT_IN_DICTIONARY && lowerCaseFrequency == NOT_IN_DICTIONARY
 
+    /**
+     * True if the word at [start] until [end] in [text] is part of a link, email, @name or #tag
+     * ("com" in "https://x.com", "friend" in "@friend"): the text between the spaces around it has
+     * '@', '#' or "//" in it, or a '.' between two letters or digits.
+     */
+    fun isInsideLink(text: CharSequence, start: Int, end: Int): Boolean {
+        var from = start
+        while (from > 0 && !text[from - 1].isWhitespace()) from--
+        var to = end
+        while (to < text.length && !text[to].isWhitespace()) to++
+        for (i in from until to) {
+            val c = text[i]
+            if (c == '@' || c == '#') return true
+            if (c == '/' && i + 1 < to && text[i + 1] == '/') return true // "https://", "//cdn"
+            if (c == '.' && i > from && i + 1 < to && text[i - 1].isLetterOrDigit() && text[i + 1].isLetterOrDigit()) return true
+        }
+        return false
+    }
+
+    /** The word at the end of [text] (spaces and punctuation after it are allowed), or null if none or in a link. */
+    fun lastWord(text: CharSequence): String? {
+        var end = text.length
+        while (end > 0 && !text[end - 1].isLetter()) {
+            if (text.length - end > 3) return null
+            end--
+        }
+        var start = end
+        while (start > 0 && isWordChar(text[start - 1])) start--
+        val word = text.substring(start, end).trimStart('\'', '’', '-')
+        return word.takeIf { isWordShaped(it, minLength = 2) && !isInsideLink(text, start, end) }
+    }
+
     fun isArabic(word: String): Boolean = word.any { it in '\u0600'..'\u06FF' }
 
     /** Arabic everyday and function words, never offered (there is no Arabic dictionary in the app yet). */

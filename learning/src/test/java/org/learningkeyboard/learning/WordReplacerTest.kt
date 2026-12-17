@@ -98,6 +98,11 @@ class WordReplacerTest {
         assertNull(replacer.findInText("i was tired", forms) { typed, _ -> typed == "tired" })
     }
 
+    @Test fun leavesLinksAndNamesAlone() {
+        assertNull(find("see @smart and https://smart.com", "clever"))
+        assertEquals("tired->exhausted", find("i was tired from work @friend see you https://x.com", "exhausted"))
+    }
+
     @Test fun firstWordOfCutTextIsOnlyContext() {
         val forms = replacer.savedForms(listOf("clever"))
         assertNull(replacer.findInText("Smart yesterday", forms, isWholeText = false))

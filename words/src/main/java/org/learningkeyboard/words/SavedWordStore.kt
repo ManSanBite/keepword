@@ -69,6 +69,17 @@ class SavedWordStore private constructor(context: Context) {
         return true
     }
 
+    /** Deletes a saved word. Returns false if it was not saved. */
+    fun remove(word: String): Boolean {
+        val k = key(word)
+        synchronized(lock) {
+            if (k !in keys) return false
+            keys = keys - k
+        }
+        io.execute { helper.writableDatabase.delete(TABLE, "$COL_TEXT = ?", arrayOf(k)) }
+        return true
+    }
+
     /** Counts one real use of a saved word. Does nothing for words that are not saved. */
     fun recordUse(word: String) {
         val k = key(word)

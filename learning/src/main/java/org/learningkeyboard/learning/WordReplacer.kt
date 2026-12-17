@@ -86,7 +86,8 @@ class WordReplacer(private val thesaurus: Thesaurus, private val isKnownWord: (S
      * it to stay on the right meaning and grammar. When unsure, it offers nothing:
      * - a word followed by a particle such as "of" or "up" is skipped ("tired of you" is not "exhausted");
      * - the word before decides adjective or verb ("was tired", "to buy");
-     * - a capitalized word inside a sentence is taken as a name.
+     * - a capitalized word inside a sentence is taken as a name;
+     * - a word in a link, email or @name is left alone.
      * [skip] drops matches the user turned down. If [isWholeText] is false, [text] is the end of a longer
      * text and its first word may be cut off, so that word is only used as context.
      */
@@ -110,7 +111,8 @@ class WordReplacer(private val thesaurus: Thesaurus, private val isKnownWord: (S
                 else -> null
             }
             val out = cachedReplacement(w.value, saved, hint) ?: continue
-            if (!skip(w.value, out)) return TextMatch(w.range.first, w.range.last + 1, out)
+            if (skip(w.value, out) || QuickSaveRules.isInsideLink(text, w.range.first, w.range.last + 1)) continue
+            return TextMatch(w.range.first, w.range.last + 1, out)
         }
         return null
     }
