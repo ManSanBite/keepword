@@ -301,6 +301,14 @@ class KeyboardSwitcher private constructor() {
 
     fun updateSoftInputWindowLayoutParameters() = latinIME.updateSoftInputWindowLayoutParameters(inputView?.root)
 
+    // learning-keyboard: the emoji and clipboard pages are built after Android has handed out the navigation
+    // bar's space, so on Android 15+ they never got it: they were shorter, pushed the keyboard down and ran
+    // under the bar. Give them the same bottom space the keys have (0 on older Android).
+    private fun keepAboveNavigationBar(page: View) {
+        val space = inputView?.keyboardView?.paddingBottom ?: return
+        page.setPadding(page.paddingLeft, page.paddingTop, page.paddingRight, space)
+    }
+
     private fun setMainKeyboardFrame(settingsValues: SettingsValues, toggleState: KeyboardSwitchState) {
         val inputView = inputView ?: return
         val isGone = isImeSuppressedByHardwareKeyboard(settingsValues, toggleState)
@@ -568,6 +576,7 @@ class KeyboardSwitcher private constructor() {
             inputView.clipboardStripScrollView.isGone = true
             inputView.emojiTabStrip.isGone = false
             clipboardHistory?.isGone = true
+            keepAboveNavigationBar(inputView.emojiPalettesView)
             inputView.emojiPalettesView.startEmojiPalettes(
                 inputView.keyboardView.keyVisualAttribute,
                 latinIME.currentInputEditorInfo, latinIME.mKeyboardActionListener
@@ -589,6 +598,7 @@ class KeyboardSwitcher private constructor() {
             inputView.clipboardStripScrollView.post { inputView.clipboardStripScrollView.fullScroll(HorizontalScrollView.FOCUS_RIGHT) }
             inputView.clipboardStripScrollView.isGone = false
             emojiPalettes?.isGone = true
+            keepAboveNavigationBar(inputView.clipboardHistoryView)
             inputView.clipboardHistoryView.startClipboardHistory(
                 latinIME.clipboardHistoryManager, inputView.keyboardView.keyVisualAttribute,
                 latinIME.currentInputEditorInfo, latinIME.mKeyboardActionListener

@@ -75,6 +75,8 @@ adb install -r -g keyboard/app/build/outputs/apk/debug/*.apk || { say "keyboard 
 adb install -r -g app/build/outputs/apk/debug/*.apk || { say "app APK did not install"; exit 1; }
 adb logcat -G 16M
 adb logcat -c
+# some emulators report a hardware keyboard, which would hide the on-screen one
+adb shell settings put secure show_ime_with_hard_keyboard 1
 say "android $(adb shell getprop ro.build.version.release | tr -d '\r') | $(adb shell wm size | tr -d '\r') | keyboards: $(adb shell ime list -a -s | tr '\r\n' '  ')"
 
 # ---- first run and setup -----------------------------------------------------------------

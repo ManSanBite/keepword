@@ -312,6 +312,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             toolsPanel = it
         }
         panel.updateLayoutParams<ViewGroup.LayoutParams> { height = keysHeight }
+        // its cards stay above the navigation bar, like the keys (see KeyboardSwitcher.keepAboveNavigationBar)
+        panel.setPadding(0, 0, 0, wrapper.findViewById<View>(R.id.keyboard_view)?.paddingBottom ?: 0)
         panel.showTiles()
         panel.isVisible = true
         panel.bringToFront()
