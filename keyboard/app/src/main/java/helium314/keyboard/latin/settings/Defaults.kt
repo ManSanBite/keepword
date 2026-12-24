@@ -52,7 +52,7 @@ object Defaults {
     const val PREF_THEME_KEY_BORDERS = true // learning-keyboard: Gboard and Samsung show key shapes
     @JvmField
     // learning-keyboard: one chosen look by day and night, so a theme picked in settings always shows
-    const val PREF_THEME_DAY_NIGHT = false
+    val PREF_THEME_DAY_NIGHT = false
     const val PREF_CUSTOM_ICON_NAMES = ""
     const val PREF_TOOLBAR_CUSTOM_KEY_CODES = ""
     const val PREF_AUTO_CAP = true
