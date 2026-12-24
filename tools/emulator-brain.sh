@@ -204,8 +204,10 @@ PY
 }
 page learning_saved_words; shot app-saved-words
 ui_tap EDIT && { adb shell input text grumpy; sleep 1; adb shell input keyevent KEYCODE_ENTER; sleep 2; shot app-added; }
+adb shell input keyevent KEYCODE_BACK; sleep 2   # close the keyboard, which covers the lower rows
 ui_tap "Delete starving" && shot app-removed
-adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+if adb shell cat /sdcard/ui.xml | grep -q 'text="starving"'; then say "REMOVE: FAILED, starving is still listed"; else say "REMOVE: starving was removed"; fi
 ui_tap "Explain after a swap" && { say "explanations switched off"; shot app-explanations-off; }
 adb shell input keyevent KEYCODE_HOME; sleep 2
 adb shell monkey -p org.learningkeyboard.app -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 6
