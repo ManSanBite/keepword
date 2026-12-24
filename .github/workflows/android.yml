@@ -41,6 +41,9 @@ jobs:
           testDebugUnitTest lintDebug assembleDebug
           -x :keyboard:testDebugUnitTest -x :keyboard:lintDebug
 
+      - name: The keyboard APK cannot use the internet
+        run: ./tools/check-apk-permissions.sh
+
       - name: Upload keyboard debug APK
         uses: actions/upload-artifact@v5
         with:

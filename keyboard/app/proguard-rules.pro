@@ -9,6 +9,9 @@
 -keep class helium314.keyboard.latin.NgramContext
 -keep class helium314.keyboard.latin.makedict.ProbabilityInfo
 
+# learning-keyboard: the model runtime is called from its native code
+-keep class ai.onnxruntime.** { *; }
+
 # after upgrading to gradle 8, stack traces contain "unknown source"
 -keepattributes SourceFile,LineNumberTable
 -dontobfuscate

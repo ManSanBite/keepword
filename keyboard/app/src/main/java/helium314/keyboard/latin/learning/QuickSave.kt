@@ -4,6 +4,7 @@ package helium314.keyboard.latin.learning
 
 import android.content.Context
 import java.io.IOException
+import helium314.keyboard.latin.R
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.keyboard.KeyboardSwitcher
 import helium314.keyboard.latin.DictionaryFacilitator
@@ -106,6 +107,13 @@ object QuickSave {
         val word = if (keepTypedSpelling) candidate.typed.lowercase() else candidate.saveAs
         // the user kept a spelling the dictionary does not know: mark it to check later
         return store(context).add(word, candidate.language, needsSpellingCheck = keepTypedSpelling && candidate.isSpellingFix)
+    }
+
+    /** What to tell the learner after saving: a warning for formal words, or that the library lacks it. */
+    fun noteFor(context: Context, word: String, language: String): String? {
+        if (language != "en" || !BrainHost.supported) return null
+        val card = BrainHost.cardFor(context, word) ?: return context.getString(R.string.learning_note_not_in_library, word.lowercase())
+        return if (card.tone == "formal") context.getString(R.string.learning_note_formal, word.lowercase()) else null
     }
 
     private fun decide(context: Context, word: String, facilitator: DictionaryFacilitator, store: SavedWordStore): QuickSaveCandidate? {

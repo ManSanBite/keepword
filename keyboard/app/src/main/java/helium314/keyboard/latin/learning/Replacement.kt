@@ -1,149 +1,178 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// learning-keyboard: this whole file is ours. Offers a saved word in place of a word the user typed.
+// learning-keyboard: this whole file is ours. Offers a saved word in place of a word in the message,
+// anywhere in it, first to last. The brain (learning module) decides; nothing changes without a tap.
 package helium314.keyboard.latin.learning
 
 import android.content.Context
 import helium314.keyboard.latin.DictionaryFacilitator
 import helium314.keyboard.latin.RichInputConnection
-import helium314.keyboard.latin.suggestions.PunctuationSuggestions
-import helium314.keyboard.latin.suggestions.SuggestedWords
-import helium314.keyboard.latin.utils.ExecutorUtils
-import helium314.keyboard.latin.utils.Log
-import org.learningkeyboard.learning.Thesaurus
-import org.learningkeyboard.learning.WordReplacer
+import org.learningkeyboard.learning.QuickSaveRules
+import org.learningkeyboard.learning.brain.Offer
 
-/** Words of context shown on each side of the word when the user reviews an offer. */
-private const val CONTEXT_WORDS = 3
+/** How much text around the cursor is looked at. */
+private const val SCAN_BEFORE = 400
+private const val SCAN_AFTER = 200
+
+/** Words of context shown around the word when the user reviews an offer. */
+private const val WORDS_BEFORE = 1
+private const val WORDS_AFTER = 3
 
 /**
- * A saved word offered in place of a word the user typed, anywhere before the cursor.
- * @property typed the word in the text that would be replaced
- * @property replacement the saved word in the form that fits ("exhausted" for saved "exhaust")
- * @property savedWord the saved word itself, for counting the use
- * @property isComposing true if [typed] is the word still being typed
- * @property after the text between [typed] and the cursor (empty for the last word)
- * @property contextBefore a few words before [typed], shown when the user reviews the offer
+ * The brain looks only once the typing pauses, so that it does not work for nothing after every letter.
+ * The wait is shorter right after a finished word than in the middle of one.
  */
-data class ReplacementOffer(
-    val typed: String,
-    val replacement: String,
-    val savedWord: String,
-    val isComposing: Boolean,
-    val after: String,
-    val contextBefore: String,
-) {
-    /** A few words after [typed], shown when the user reviews the offer. */
-    val contextAfter: String get() = after.trimStart().split(' ').take(CONTEXT_WORDS).joinToString(" ")
+private const val PAUSE_AFTER_WORD_MILLIS = 300L
+private const val PAUSE_IN_WORD_MILLIS = 600L
+
+/**
+ * @property offer what to offer; its positions are places in [window]
+ * @property window the text that was looked at, around the cursor
+ * @property cursor where the cursor was in [window]
+ * @property explanation why the saved word is better, shown after it is used
+ * @property more its meaning and tone, shown if the explanation is tapped
+ */
+data class ReplacementOffer(val offer: Offer, val window: String, val cursor: Int, val explanation: String, val more: String) {
+    /** The corrected spelling, or null if this is not a typo. */
+    val spelling: String? get() = offer.typo
+
+    /** The saved word that could go in, in its fitting form, or null. */
+    val saved: String? get() = offer.swap?.display
+
+    /** What the word to be swapped says now, if the swap is somewhere else than the typo. */
+    val elsewhere: String? get() = offer.swap?.takeIf { it.elsewhere }?.replaced
+
+    /** "tired → exhausted", or "hangry → hungry" for a typo. */
+    val label: String get() = "${offer.typed} → ${spelling ?: saved}"
+    val shortLabel: String get() = "→ ${spelling ?: saved}"
+
+    val contextBefore: String get() = window.substring(0, offer.start).trimEnd().split(' ').takeLast(WORDS_BEFORE).joinToString(" ")
+    val contextAfter: String get() = window.substring(offer.end).trimStart().split(' ').take(WORDS_AFTER).joinToString(" ")
 }
 
-/** Finds [ReplacementOffer]s and applies them. English only for now (the thesaurus is English). UI thread. */
+fun interface OfferListener {
+    fun onOffer(offer: ReplacementOffer?)
+}
+
+/** Finds [ReplacementOffer]s and applies them. English only for now. UI thread. */
 object Replacement {
-    private const val TAG = "Replacement"
+    /** Settings switch on the "Saved words" page. */
+    const val PREF_SHOW_EXPLANATIONS = "learning_show_explanations"
 
-    /** How much of the text before the cursor is searched. */
-    private const val SCAN_CHARS = 300
+    // offers the user closed with X; forgotten when the text box is empty again
+    private val skipped = HashSet<String>()
 
+    // the last question and answer, so that typing on does not make the offer blink
+    private var askedFor: String? = null
+    private var answeredFor: String? = null
+    private var answer: ReplacementOffer? = null
 
-    @Volatile private var thesaurus: Thesaurus? = null
-    @Volatile private var loading = false
-    private var facilitator: DictionaryFacilitator? = null
-    private val replacer by lazy {
-        WordReplacer(thesaurus!!) { word -> (facilitator?.getMainDictionaryFrequency(word) ?: -1) >= 0 }
-    }
-    private var savedForms: WordReplacer.SavedForms? = null
-    private var savedFormsVersion = -1
-
-    // offers the user closed with X ("typed|replacement"); forgotten when the text box is empty again
-    private val dismissed = HashSet<String>()
-
+    /**
+     * Returns the offer known for the text as it is now (maybe null). If the text is new, the brain
+     * looks at it in the background and [listener] gets the answer a moment later.
+     */
     @JvmStatic
     fun offerFor(
-        context: Context, suggestedWords: SuggestedWords, connection: RichInputConnection,
-        facilitator: DictionaryFacilitator, noLearning: Boolean
+        context: Context, connection: RichInputConnection, facilitator: DictionaryFacilitator, noLearning: Boolean,
+        listener: OfferListener,
     ): ReplacementOffer? {
         // a new message: offers closed with X may come back (checked first, since an empty box shows no suggestions)
-        if (connection.expectedSelectionStart == 0) dismissed.clear()
-        if (noLearning || suggestedWords is PunctuationSuggestions) return null
-        if (facilitator.currentLocale.language != "en") return null.also { Log.d(TAG, "not English: ${facilitator.currentLocale}") }
+        if (connection.expectedSelectionStart == 0) skipped.clear()
+        if (noLearning || !BrainHost.supported || facilitator.currentLocale.language != "en") return forget()
         val store = QuickSave.store(context)
-        if (store.snapshot().isEmpty()) return null.also { Log.d(TAG, "no saved words") }
-        if (!facilitator.hasAtLeastOneInitializedMainDictionary()) return null.also { Log.d(TAG, "no main dictionary") }
-        if (thesaurus == null) {
-            Log.d(TAG, "thesaurus not loaded yet")
-            startLoading(context)
-            return null
-        }
-        this.facilitator = facilitator
-        return try {
-            if (savedForms == null || savedFormsVersion != store.version) {
-                savedFormsVersion = store.version
-                savedForms = replacer.savedForms(store.snapshot())
+        val saved = store.snapshot()
+        if (saved.isEmpty()) return forget()
+
+        var before = connection.getTextBeforeCursor(SCAN_BEFORE, 0)?.toString() ?: return forget()
+        if (before.length >= SCAN_BEFORE) before = before.substring(before.indexOfFirst { it.isWhitespace() } + 1) // no half word
+        val after = connection.getTextAfterCursor(SCAN_AFTER, 0)?.toString().orEmpty()
+        val window = before + after
+        if (window.isBlank()) return forget()
+        val cursor = before.length
+
+        val key = "${store.version}|${skipped.size}|$cursor|$window"
+        if (key == answeredFor) return answer
+        if (key != askedFor) {
+            askedFor = key
+            BrainHost.isKnownWord = { facilitator.getMainDictionaryFrequency(it) >= 0 }
+            val skip = skipped.toSet()
+            val inWord = before.lastOrNull()?.let(QuickSaveRules::isWordChar) == true
+            BrainHost.ask(context, if (inWord) PAUSE_IN_WORD_MILLIS else PAUSE_AFTER_WORD_MILLIS, { brain, stale ->
+                brain.offers(window, saved, skip, typing = cursor, stale = stale).firstOrNull()?.let { offer ->
+                    ReplacementOffer(offer, window, cursor, offer.swap?.let(brain::explain).orEmpty(), offer.swap?.let(brain::about).orEmpty())
+                }
+            }) { found ->
+                if (askedFor != key) return@ask // the features were turned off meanwhile
+                answeredFor = key
+                answer = found
+                listener.onOffer(found)
             }
-            val forms = savedForms ?: return null
-            val text = connection.getTextBeforeCursor(SCAN_CHARS, 0)?.toString().orEmpty()
-            val match = replacer.findInText(text, forms, isWholeText = text.length < SCAN_CHARS) { typed, out ->
-                dismissKey(typed, out) in dismissed
-            }
-                ?: return null
-            val composing = !suggestedWords.isPrediction && match.end == text.length
-                    && suggestedWords.typedWordInfo?.word == text.substring(match.start)
-            val before = text.substring(0, match.start).trimEnd().split(' ').takeLast(CONTEXT_WORDS).joinToString(" ")
-            ReplacementOffer(text.substring(match.start, match.end), match.replacement,
-                forms.byForm[match.replacement.lowercase()] ?: match.replacement, composing, text.substring(match.end), before)
-        } catch (e: Exception) {
-            Log.w(TAG, "could not look for a replacement", e)
-            null
         }
+        // while the brain thinks, keep showing the previous offer if its part of the text has not changed
+        return answer?.takeIf { old ->
+            val end = old.offer.end
+            end <= window.length && window.regionMatches(0, old.window, 0, end) && window.getOrNull(end)?.isLetter() != true
+                    && old.offer.key !in skipped
+        }?.copy(window = window, cursor = cursor)
     }
 
-    /** The user closed the review bar: do not offer this again for this text. */
+    private fun forget(): ReplacementOffer? {
+        askedFor = null
+        answeredFor = null
+        answer = null
+        return null
+    }
+
+    /** The user closed the review bar: do not offer this again for this message. */
     @JvmStatic
     fun dismiss(offer: ReplacementOffer) {
-        dismissed += dismissKey(offer.typed, offer.replacement)
+        skipped += offer.offer.key
+        forget()
     }
 
-    private fun dismissKey(typed: String, replacement: String) = "${typed.lowercase()}|${replacement.lowercase()}"
-
-    /** True if the text before the cursor is still as it was when [offer] was made. */
+    /** True if the text around the cursor is still as it was when [offer] was made. */
     @JvmStatic
     fun stillMatches(offer: ReplacementOffer, connection: RichInputConnection): Boolean {
-        val expected = offer.typed + offer.after
-        return connection.getTextBeforeCursor(expected.length, 0)?.toString() == expected
+        val before = offer.window.substring(0, offer.cursor)
+        val after = offer.window.substring(offer.cursor)
+        return connection.getTextBeforeCursor(before.length, 0)?.toString() == before &&
+                (after.isEmpty() || connection.getTextAfterCursor(after.length, 0)?.toString() == after)
     }
 
     /**
-     * Swaps a finished word for the saved word, touching only that word, so the text after it
-     * (and any links or mentions in it) stays as it is. Check [stillMatches] and finish any word
-     * being typed first.
+     * Makes the change: the spelling fix, and the saved word if [useSavedWord]. Only those words are
+     * touched, so links and mentions elsewhere stay as they are. Check [stillMatches] first.
      */
     @JvmStatic
-    fun applyToFinishedWord(context: Context, offer: ReplacementOffer, connection: RichInputConnection) {
-        val cursor = connection.expectedSelectionStart
-        val start = cursor - offer.typed.length - offer.after.length
-        if (start < 0) return
-        connection.beginBatchEdit()
-        connection.setSelection(start, start + offer.typed.length)
-        connection.commitText(offer.replacement, 1)
-        val newCursor = cursor + offer.replacement.length - offer.typed.length
-        connection.setSelection(newCursor, newCursor)
-        connection.endBatchEdit()
-        QuickSave.store(context).recordUse(offer.savedWord)
-    }
+    fun apply(context: Context, offer: ReplacementOffer, useSavedWord: Boolean, connection: RichInputConnection) {
+        val edits = ArrayList<Triple<Int, Int, String>>()
+        offer.spelling?.let { edits += Triple(offer.offer.start, offer.offer.end, it) }
+        val swap = offer.offer.swap?.takeIf { useSavedWord }
+        if (swap != null) edits += Triple(swap.start, swap.end, swap.insert) // positions in the corrected text
 
-    private fun startLoading(context: Context) {
-        if (loading) return
-        loading = true
-        val assets = context.applicationContext.assets
-        ExecutorUtils.getBackgroundExecutor(ExecutorUtils.KEYBOARD).execute {
-            try {
-                thesaurus = assets.open("learning/thesaurus_en.tsv").use { entries ->
-                    assets.open("learning/exceptions_en.tsv").use { exceptions -> Thesaurus.load(entries, exceptions) }
-                }
-                Log.i(TAG, "thesaurus loaded")
-            } catch (e: Exception) {
-                Log.e(TAG, "could not load the thesaurus", e)
-                loading = false // try again on a later word
+        var cursorInWindow = offer.cursor
+        var cursor = connection.expectedSelectionStart
+        connection.beginBatchEdit()
+        for ((start, end, text) in edits) {
+            val from = cursor - cursorInWindow + start
+            if (from < 0) break
+            connection.setSelection(from, from + (end - start))
+            connection.commitText(text, 1)
+            // the cursor stays where the user had it, or moves to the end of a word it was inside
+            val moved = when {
+                end <= cursorInWindow -> cursorInWindow + text.length - (end - start)
+                start < cursorInWindow -> start + text.length
+                else -> cursorInWindow
             }
+            cursor += moved - cursorInWindow
+            cursorInWindow = moved
+            connection.setSelection(cursor, cursor)
         }
+        connection.endBatchEdit()
+        if (swap != null) {
+            val store = QuickSave.store(context)
+            // count the use against the word the learner saved, which may be another form of the card's word
+            store.snapshot().firstOrNull { BrainHost.cardFor(context, it)?.id == swap.cardId }?.let(store::recordUse)
+        }
+        forget()
     }
 }

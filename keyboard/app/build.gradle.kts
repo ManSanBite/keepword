@@ -18,7 +18,8 @@ android {
         versionName = "4.3-beta2"
         ndk {
             abiFilters.clear()
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
+            // learning-keyboard: no 32-bit x86 (old emulators only): the model runtime is large for every processor type
+            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86_64"))
         }
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
@@ -123,6 +124,8 @@ dependencies {
     // learning-keyboard: our own modules (matching engine and saved words)
     implementation(project(":learning"))
     implementation(project(":words"))
+    // learning-keyboard: runs the on-phone language model
+    implementation(libs.onnxruntime.android)
 
     // androidx
     implementation("androidx.core:core-ktx:1.17.0") // 1.18.0 requires minSdk 23

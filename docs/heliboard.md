@@ -62,11 +62,16 @@ Changes made so far inside `keyboard/`:
 - `res/layout/suggestions_strip.xml`: the quick-save button view, between the suggestions and the pinned keys.
 - `res/values/learning-keyboard.xml` (new, ours): strings and sizes for the learning features.
 - `DictionaryFacilitator.java` / `DictionaryFacilitatorImpl.kt`: `getMainDictionaryFrequency(word)` and `isInUserDictionary(word)`.
-- `latin/learning/Replacement.kt` (new, ours): offers a saved word in place of the word just typed,
-  in the right grammar form, using `learning/WordReplacer.kt` and the WordNet thesaurus in
-  `learning/src/main/assets/learning/` (built by `tools/build_thesaurus.py`).
-- `LatinIME.java`: asks `Replacement` for an offer next to `QuickSave`, and `replaceWithSavedWord(...)`
-  swaps the word in the text (new method of `SuggestionStripView.Listener`).
+- `latin/learning/Replacement.kt` and `latin/learning/BrainHost.kt` (new, ours): offer a saved word (or a
+  spelling fix that leads to one) anywhere in the message, first to last. The decision is made on the
+  phone by the brain in `learning/brain/` (built-in word library plus a small language model, both in
+  `learning/src/main/assets/brain/`), away from the UI thread.
+- `LatinIME.java`: asks `Replacement` for an offer next to `QuickSave`; `replaceWithSavedWord(...)` and
+  `refreshSavedWordOffer()` (new methods of `SuggestionStripView.Listener`); a key press hides the
+  explanation line.
+- `SuggestionStripView.kt`: the explanation line after a swap or a save.
+- `AndroidManifest.xml`, `proguard-rules.pro`: the model runtime (ONNX Runtime) needs Android 7; older
+  phones get the keyboard without suggestions from saved words.
 - `suggestions/SuggestionStripView.kt`: shows the offer in the first suggestion slot, in the saved-word color;
   `SuggestionStripLayoutHelper.java`: `centerPositionInStrip()`.
 

@@ -5,6 +5,13 @@
     <!-- The quick-save button in the suggestion bar. %s is the word that will be saved. -->
     <string name="learning_quick_save_label">+ %s</string>
     <!-- Shown for one second after the word was saved -->
+    <!-- after saving, and on the Saved words page -->
+    <string name="learning_note_formal">“%s” is a formal word: for emails and formal messages, not casual chat.</string>
+    <string name="learning_note_not_in_library">Saved. “%s” is not in the built-in library yet, so it won\’t be suggested.</string>
+    <string name="learning_saved_words_formal">%s · formal: emails only</string>
+    <string name="learning_saved_words_no_card">%s · no suggestions yet</string>
+    <string name="learning_explanations_on">Explanations: on</string>
+    <string name="learning_explanations_off">Explanations: off</string>
     <string name="learning_quick_save_done">✓ Saved</string>
     <!-- Spoken by screen readers. %s is the word. -->
     <string name="learning_quick_save_description">Save %s to my words</string>

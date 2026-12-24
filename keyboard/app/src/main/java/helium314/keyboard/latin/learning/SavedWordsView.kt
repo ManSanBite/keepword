@@ -14,6 +14,7 @@ import helium314.keyboard.latin.R
 import helium314.keyboard.latin.common.ColorType
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.dpToPx
+import helium314.keyboard.latin.utils.prefs
 import org.learningkeyboard.learning.QuickSaveRules
 
 /**
@@ -49,7 +50,7 @@ class SavedWordsView(context: Context, private val lastTypedWord: () -> String?,
         if (words.isEmpty()) list.addView(text(context.getString(R.string.learning_saved_words_empty)))
         for (word in words) {
             val row = LinearLayout(context).apply { gravity = Gravity.CENTER_VERTICAL }
-            row.addView(text(word), LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))
+            row.addView(text(label(word)), LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))
             row.addView(text("✕").apply {
                 contentDescription = context.getString(R.string.learning_saved_words_delete, word)
                 setOnClickListener {
@@ -59,6 +60,30 @@ class SavedWordsView(context: Context, private val lastTypedWord: () -> String?,
             })
             list.addView(row)
         }
+        addExplanationSwitch()
+    }
+
+    /** The word, with a mark if it is formal or if the library cannot suggest it. */
+    private fun label(word: String): String {
+        if (!BrainHost.supported || QuickSaveRules.isArabic(word)) return word
+        val card = BrainHost.cardFor(context, word) ?: return context.getString(R.string.learning_saved_words_no_card, word)
+        return if (card.tone == "formal") context.getString(R.string.learning_saved_words_formal, word) else word
+    }
+
+    /** "Why" lines after a swap can be turned off. */
+    private fun addExplanationSwitch() {
+        val prefs = context.prefs()
+        val on = prefs.getBoolean(Replacement.PREF_SHOW_EXPLANATIONS, true)
+        list.addView(text(context.getString(if (on) R.string.learning_explanations_on else R.string.learning_explanations_off)).apply {
+            background = GradientDrawable().apply {
+                cornerRadius = 18.dpToPx(resources).toFloat()
+                setColor(keyColor)
+            }
+            setOnClickListener {
+                prefs.edit().putBoolean(Replacement.PREF_SHOW_EXPLANATIONS, !on).apply()
+                refresh()
+            }
+        }, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
     }
 
     /** A button that saves [word], if it is a word that is not saved yet. */

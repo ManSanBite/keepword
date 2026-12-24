@@ -8,6 +8,7 @@ android {
 
     defaultConfig {
         minSdk = 21
+        consumerProguardFiles("consumer-rules.pro")
     }
 
     compileOptions {
@@ -18,5 +19,9 @@ android {
 
 dependencies {
     implementation(project(":words"))
+    // the app that uses the brain brings the Android runtime (keyboard/)
+    compileOnly(libs.onnxruntime)
     testImplementation(libs.junit)
+    testImplementation(libs.onnxruntime)
+    testImplementation(libs.json) // org.json is part of Android but not of a computer's Java
 }

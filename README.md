@@ -24,7 +24,7 @@ in place. How we change and update HeliBoard: [docs/heliboard.md](docs/heliboard
 | Path | What it is |
 |---|---|
 | `app/` | Companion app in Jetpack Compose: save a word, My words, settings, onboarding |
-| `learning/` | Matching engine (steps 1 to 3). No network code, ever |
+| `learning/` | The brain: finds where a saved word fits (word library + on-phone model). No network code, ever |
 | `words/` | Saved words, details and use counts (Room database in Phase 1) |
 | `wordhelper-client/` | The only module that talks to the cloud |
 | `keyboard/` | HeliBoard, the keyboard itself (Gradle module `:keyboard`). Small hooks only |
@@ -42,7 +42,11 @@ Full setup (Android Studio, SDK and JDK versions): [docs/dev-setup.md](docs/dev-
 ## Privacy rule
 
 Only `wordhelper-client` may use the network, and it only ever sends a saved word.
-`tools/check-network-usage.sh` enforces this on every CI build.
+`tools/check-network-usage.sh` enforces this on every CI build, and `tools/check-apk-permissions.sh`
+checks that the built keyboard does not even ask for internet access.
+
+The model runtime is pinned to ONNX Runtime 1.27.0: versions 1.29 and later add the internet permission
+and telemetry to the app. Check before raising it.
 
 ## License
 

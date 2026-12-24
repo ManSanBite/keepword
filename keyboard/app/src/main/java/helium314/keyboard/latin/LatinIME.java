@@ -49,7 +49,6 @@ import helium314.keyboard.latin.common.ColorType;
 import helium314.keyboard.latin.common.Constants;
 import helium314.keyboard.latin.common.InputPointers;
 import helium314.keyboard.latin.define.DebugFlags;
-import helium314.keyboard.latin.dictionary.Dictionary; // learning-keyboard
 import helium314.keyboard.latin.dictionary.history.UserHistoryDictUtils;
 import helium314.keyboard.latin.inputlogic.InputLogic;
 import helium314.keyboard.latin.learning.QuickSave; // learning-keyboard
@@ -1253,6 +1252,7 @@ public class LatinIME extends InputMethodService implements
     // This method is public for testability of LatinIME, but also in the future it should
     // completely replace #onCodeInput.
     public void onEvent(@NonNull final Event event) {
+        if (hasSuggestionStripView()) mSuggestionStripView.hideLearningNote(); // learning-keyboard
         if (KeyCode.VOICE_INPUT == event.getKeyCode()) {
             mRichImm.switchToShortcutIme(this);
         }
@@ -1340,13 +1340,13 @@ public class LatinIME extends InputMethodService implements
             // offered in place of the word just typed. Off in password fields and in the user's own
             // incognito mode. A text box that only asks not to learn from typing (many chat apps do)
             // still gets them, since nothing is kept unless the user taps, but no use is counted silently.
-            final boolean noLearning = currentSettingsValues.mInputAttributes.mIsPasswordField
-                    || KtxKt.prefs(this).getBoolean(Settings.PREF_ALWAYS_INCOGNITO_MODE, Defaults.PREF_ALWAYS_INCOGNITO_MODE);
+            final boolean noLearning = savedWordsOff();
             mSuggestionStripView.setQuickSaveCandidate(QuickSave.candidateFor(this,
                     mInputLogic.mLastComposedWord, mInputLogic.mConnection, mDictionaryFacilitator, noLearning,
                     !currentSettingsValues.mIncognitoModeEnabled));
-            mSuggestionStripView.setReplacementOffer(Replacement.offerFor(this, suggestedWords,
-                    mInputLogic.mConnection, mDictionaryFacilitator, noLearning));
+            final ReplacementOffer offer = Replacement.offerFor(this, mInputLogic.mConnection,
+                    mDictionaryFacilitator, noLearning, this::onSavedWordOffer);
+            mSuggestionStripView.setReplacementOffer(offer);
             mSuggestionStripView.setSuggestions(suggestedWords,
                     mRichImm.getCurrentSubtype().isRtlSubtype());
             // learning-keyboard: like Gboard, an empty text box shows the toolbar, not a guess such as "I'm"
@@ -1356,7 +1356,7 @@ public class LatinIME extends InputMethodService implements
                 mSuggestionStripView.setToolbarVisibility(true);
             } else
             // Auto hide the toolbar if dictionary suggestions are available
-            if (currentSettingsValues.mAutoHideToolbar && !noSuggestionsFromDictionaries) {
+            if (currentSettingsValues.mAutoHideToolbar && (!noSuggestionsFromDictionaries || offer != null)) {
                 mSuggestionStripView.setToolbarVisibility(false);
             }
         }
@@ -1394,25 +1394,41 @@ public class LatinIME extends InputMethodService implements
         updateStateAfterInputTransaction(completeInputTransaction);
     }
 
-    // learning-keyboard: put the saved word in place of the typed word
+    // learning-keyboard: no saved-word features in password boxes or in the user's own incognito mode
+    private boolean savedWordsOff() {
+        return mSettings.getCurrent().mInputAttributes.mIsPasswordField
+                || KtxKt.prefs(this).getBoolean(Settings.PREF_ALWAYS_INCOGNITO_MODE, Defaults.PREF_ALWAYS_INCOGNITO_MODE);
+    }
+
+    // learning-keyboard: the brain's answer arrives a moment after the text changed
+    private void onSavedWordOffer(final ReplacementOffer offer) {
+        if (!hasSuggestionStripView()) return;
+        if (offer == null || Replacement.stillMatches(offer, mInputLogic.mConnection))
+            mSuggestionStripView.showReplacementOffer(offer);
+    }
+
+    // learning-keyboard: ask again, after the learner saved a word
     @Override
-    public void replaceWithSavedWord(final ReplacementOffer offer) {
-        if (offer.isComposing()) {
-            // the word is still being typed: pick the saved word like a normal suggestion
-            pickSuggestionManually(new SuggestedWordInfo(offer.getReplacement(), "", Integer.MAX_VALUE,
-                    SuggestedWordInfo.KIND_CORRECTION, Dictionary.DICTIONARY_USER_TYPED,
-                    SuggestedWordInfo.NOT_AN_INDEX, SuggestedWordInfo.NOT_A_CONFIDENCE, null));
-            if (!offer.getReplacement().equalsIgnoreCase(offer.getSavedWord()))
-                QuickSave.store(this).recordUse(offer.getSavedWord());
-            return;
-        }
-        // a finished word, maybe earlier in the sentence: if the text changed meanwhile, just show fresh suggestions
+    public void refreshSavedWordOffer() {
+        if (!hasSuggestionStripView()) return;
+        mSuggestionStripView.showReplacementOffer(Replacement.offerFor(this, mInputLogic.mConnection,
+                mDictionaryFacilitator, savedWordsOff(), this::onSavedWordOffer));
+    }
+
+    // learning-keyboard: put the saved word (or just the spelling fix) in place of the word in the message
+    @Override
+    public void replaceWithSavedWord(final ReplacementOffer offer, final boolean useSavedWord) {
+        boolean changed = false;
+        // if the text changed meanwhile, just show fresh suggestions
         if (Replacement.stillMatches(offer, mInputLogic.mConnection)) {
             // commit a word still being typed; resuming suggestions picks it up again
             mInputLogic.commitTyped(mSettings.getCurrent(), "");
-            Replacement.applyToFinishedWord(this, offer, mInputLogic.mConnection);
+            Replacement.apply(this, offer, useSavedWord, mInputLogic.mConnection);
+            changed = true;
         }
         removeExternalSuggestions();
+        if (changed && useSavedWord && KtxKt.prefs(this).getBoolean(Replacement.PREF_SHOW_EXPLANATIONS, true))
+            mSuggestionStripView.showLearningNote(offer.getExplanation(), offer.getMore());
     }
 
     // learning-keyboard: the word right before the cursor, for the saved words page

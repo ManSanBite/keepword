@@ -31,6 +31,7 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.view.accessibility.AccessibilityEvent
 import android.widget.ImageButton
+import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
@@ -91,8 +92,10 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         fun removeSuggestion(word: String?)
         fun removeExternalSuggestions()
         fun onSwipeDownOnToolbar()
-        // learning-keyboard: the user tapped a saved word offered in place of a typed word
-        fun replaceWithSavedWord(offer: ReplacementOffer)
+        // learning-keyboard: the user tapped a saved word (or a spelling fix) offered for a word in the message
+        fun replaceWithSavedWord(offer: ReplacementOffer, useSavedWord: Boolean)
+        // learning-keyboard: ask again what could be offered, after saving a word
+        fun refreshSavedWordOffer()
         // learning-keyboard: the word right before the cursor, for the saved words page
         fun lastTypedWord(): String?
     }
@@ -312,6 +315,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     }
 
     fun setSuggestions(suggestions: SuggestedWords, isRtlLanguage: Boolean) {
+        if (learningNote != null) { suggestedWords = suggestions; return } // learning-keyboard: let the line be read
         clear()
         setRtl(isRtlLanguage)
         suggestedWords = suggestions
@@ -329,6 +333,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     @JvmOverloads
     fun setExternalSuggestionView(view: View?, addCloseButton: Boolean, onClose: (() -> Unit)? = null) {
         clear()
+        learningNote = null // learning-keyboard
         isExternalSuggestionVisible = true
         updateQuickSaveVisibility() // learning-keyboard: no quick-save button over clipboard or inline suggestions
 
@@ -397,6 +402,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         AudioAndHapticFeedbackManager.getInstance().performHapticAndAudioFeedback(KeyCode.NOT_SPECIFIED, this, HapticEvent.KEY_PRESS)
         QuickSave.save(context, candidate, keepTypedSpelling)
         showingSavedFeedback = true
+        val saved = if (keepTypedSpelling) candidate.typed else candidate.saveAs
+        val note = QuickSave.noteFor(context, saved, candidate.language) // formal word, or not in the library
         quickSaveView.isEnabled = false
         quickSaveView.text = if (keepTypedSpelling && candidate.isSpellingFix)
             resources.getString(R.string.learning_quick_save_kept_spelling, candidate.typed.lowercase())
@@ -407,6 +414,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             showingSavedFeedback = false
             quickSaveCandidate = null
             updateQuickSaveVisibility()
+            note?.let { showLearningNote(it) }
+            listener.refreshSavedWordOffer()
         }, SAVED_FEEDBACK_MILLIS)
     }
 
@@ -422,7 +431,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     }
 
     private fun relayoutSuggestions() {
-        if (isExternalSuggestionVisible || suggestedWords.isEmpty()) return
+        // learning-keyboard: an empty bar is laid out too, so that an offer can go in one of its slots
+        if (isExternalSuggestionVisible || (suggestedWords.isEmpty() && replacementOffer == null)) return
         suggestionsStrip.removeAllViews()
         if (DEBUG_SUGGESTIONS) removeAllDebugInfoViews()
         startIndexOfMoreSuggestions = layoutHelper.layoutAndReturnStartIndexOfMoreSuggestions(
@@ -435,6 +445,74 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     /** A saved word to offer in place of a typed word, or null. Call before [setSuggestions]. */
     fun setReplacementOffer(offer: ReplacementOffer?) {
         replacementOffer = offer
+    }
+
+    /** The brain answered after the bar was drawn: draw it again with (or without) the offer. */
+    fun showReplacementOffer(offer: ReplacementOffer?) {
+        if (offer == replacementOffer) return
+        val appeared = offer != null && replacementOffer == null
+        val gone = offer == null
+        replacementOffer = offer
+        if (learningNote != null || isExternalSuggestionVisible) return // leave what is being read
+        if (gone && suggestedWords.isEmpty()) clear() else relayoutSuggestions()
+        // the toolbar would hide it; only step in when there is something new to show
+        if (appeared && Settings.getValues().mAutoHideToolbar) setToolbarVisibility(false)
+    }
+
+    private var learningNote: View? = null
+    private val hideNoteLater = Runnable { hideLearningNote() }
+
+    /**
+     * One short line in the bar, after a saved word is used or saved. It leaves by itself, or at the
+     * next key press. Tapping it shows [more] (meaning and tone).
+     */
+    fun showLearningNote(line: String, more: String = "") {
+        if (line.isBlank()) return
+        clear()
+        isExternalSuggestionVisible = true
+        updateQuickSaveVisibility()
+        val view = TextView(context, null, R.attr.suggestionWordStyle).apply {
+            text = line
+            setTextColor(Settings.getValues().mColors.get(ColorType.SUGGESTED_WORD))
+            textSize = 13f
+            setSingleLine(false)
+            maxLines = 2
+            ellipsize = TextUtils.TruncateAt.END
+            gravity = Gravity.CENTER_VERTICAL
+            layoutParams = LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
+            if (more.isNotBlank()) setOnClickListener {
+                text = if (text.toString() == line) more else line
+                this@SuggestionStripView.removeCallbacks(hideNoteLater)
+                this@SuggestionStripView.postDelayed(hideNoteLater, NOTE_MILLIS)
+            }
+            alpha = 0f
+            animate().alpha(1f).duration = 250
+        }
+        learningNote = view
+        suggestionsStrip.addView(view)
+        if (Settings.getValues().mAutoHideToolbar) setToolbarVisibility(false)
+        removeCallbacks(hideNoteLater)
+        postDelayed(hideNoteLater, NOTE_MILLIS)
+    }
+
+    /** Back to the normal suggestions. */
+    fun hideLearningNote() {
+        if (learningNote == null) return
+        learningNote = null
+        removeCallbacks(hideNoteLater)
+        setSuggestions(suggestedWords, layoutDirection == LAYOUT_DIRECTION_RTL)
+    }
+
+    /** "tired → exhausted", or only the new word if the slot is too narrow for both. */
+    private fun showOfferLabel(slot: TextView, offer: ReplacementOffer) {
+        val room = (suggestionsStrip.width / 3 - 24.dpToPx(resources)).toFloat() // one slot, inside the pill
+        slot.textScaleX = 1f
+        var label = offer.label
+        if (room > 0 && slot.paint.measureText(label) * 0.7f > room) label = offer.shortLabel
+        val width = slot.paint.measureText(label)
+        if (room > 0 && width > room) slot.textScaleX = (room / width).coerceAtLeast(0.7f)
+        slot.text = label
+        slot.contentDescription = offer.label
     }
 
     /**
@@ -451,8 +529,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             view.parent === suggestionsStrip && view !== center
                 && (view.tag as? Int)?.let { it < suggestedWords.size && suggestedWords.getInfo(it).isKindOf(SuggestedWordInfo.KIND_TYPED) } != true
         } ?: return
-        slot.text = offer.replacement
-        slot.contentDescription = offer.replacement
+        showOfferLabel(slot, offer)
         slot.tag = offer
         slot.isEnabled = true
         slot.setTextColor(Settings.getValues().mColors.get(ColorType.SUGGESTED_WORD))
@@ -460,17 +537,18 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     }
 
     /**
-     * Shows where the saved word would go, "and i was [tired] from work", with a button to swap it in
-     * and an X to close. Typing on also closes it.
+     * Shows where the word would go, "…i am so [tired] today", with a button for each change and an X
+     * to skip it. Typing on also closes it.
      */
     private fun showReplacementReview(offer: ReplacementOffer) {
         val text = SpannableStringBuilder()
-        if (offer.contextBefore.isNotEmpty()) text.append("…").append(offer.contextBefore).append(' ')
+        val twoButtons = offer.spelling != null && offer.saved != null // then there is only room for the word itself
+        if (!twoButtons && offer.contextBefore.isNotEmpty()) text.append("…").append(offer.contextBefore).append(' ')
         val start = text.length
-        text.append(offer.typed)
+        text.append(offer.offer.typed)
         text.setSpan(BackgroundColorSpan(SAVED_WORD_PILL_COLOR), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         text.setSpan(StyleSpan(Typeface.BOLD), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        if (offer.contextAfter.isNotEmpty()) text.append(' ').append(offer.contextAfter).append("…")
+        if (!twoButtons && offer.contextAfter.isNotEmpty()) text.append(' ').append(offer.contextAfter).append("…")
 
         val color = Settings.getValues().mColors.get(ColorType.SUGGESTED_WORD)
         fun part(label: CharSequence) = TextView(context, null, R.attr.suggestionWordStyle).apply {
@@ -479,16 +557,19 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             maxLines = 1
         }
         val preview = part(text).apply {
-            ellipsize = TextUtils.TruncateAt.START // keep the word and what follows it in view
+            ellipsize = TextUtils.TruncateAt.END
             layoutParams = LinearLayout.LayoutParams(0, LayoutParams.MATCH_PARENT, 1f)
         }
-        val confirm = part("✓ ${offer.replacement}").apply {
+        fun confirm(label: String, useSavedWord: Boolean) = part(label).apply {
             background = savedWordPill()
-            setOnClickListener { listener.replaceWithSavedWord(offer) }
+            setOnClickListener { listener.replaceWithSavedWord(offer, useSavedWord) }
         }
         val row = LinearLayout(context).apply {
             addView(preview)
-            addView(confirm)
+            offer.spelling?.let { addView(confirm("✓ $it", false)) }
+            offer.saved?.let { saved ->
+                addView(confirm(offer.elsewhere?.let { "✓ $it → $saved" } ?: "✓ $saved", true))
+            }
             layoutParams = LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
         }
         setExternalSuggestionView(row, true) { Replacement.dismiss(offer) }
@@ -815,6 +896,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         // learning-keyboard: the app's highlight color for saved words (soft yellow)
         private const val SAVED_WORD_HIGHLIGHT_COLOR = 0xFFFFD166.toInt()
         private const val SAVED_WORD_PILL_COLOR = 0x66FFD166
+        private const val NOTE_MILLIS = 5000L // learning-keyboard
         private const val SAVED_FEEDBACK_MILLIS = 1000L
         private val TAG = SuggestionStripView::class.java.simpleName
     }
