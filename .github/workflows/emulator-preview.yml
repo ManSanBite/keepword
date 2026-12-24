@@ -60,7 +60,8 @@ jobs:
           profile: pixel_6
           disable-animations: true
           disk-size: 4096M
-          ram-size: 3072M
+          ram-size: 4096M
+          cores: 4
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: bash tools/emulator-${{ inputs.script || 'preview' }}.sh
 

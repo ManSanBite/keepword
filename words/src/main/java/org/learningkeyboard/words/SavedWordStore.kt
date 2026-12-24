@@ -41,6 +41,11 @@ class SavedWordStore private constructor(context: Context) {
         }
     }
 
+    /** Waits until the store has been read and every change so far is written. Not for the UI thread. */
+    fun awaitLoaded() {
+        io.submit {}.get()
+    }
+
     /** True if this word (in any letter case) is saved. Fast, safe on the UI thread. */
     fun contains(word: String): Boolean = key(word) in keys
 

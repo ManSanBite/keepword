@@ -9,11 +9,19 @@ IME_ID="$IME_PKG/helium314.keyboard.latin.LatinIME"
 SETTINGS="$IME_PKG/helium314.keyboard.settings.SettingsActivity"
 N=0
 say() { echo "$*" | tee -a "$OUT/summary.txt"; }
-shot() { N=$((N+1)); f=$(printf "%02d-%s.png" "$N" "$1"); adb exec-out screencap -p > "$OUT/$f"; echo "saved $f"; }
+shot() { clear_dialogs; N=$((N+1)); f=$(printf "%02d-%s.png" "$N" "$1"); adb exec-out screencap -p > "$OUT/$f"; echo "saved $f"; }
 tap() { adb shell input tap "$1" "$2"; sleep "${3:-2}"; }
 current() { adb shell settings get secure default_input_method | tr -d '\r'; }
 
 dump() { adb shell rm -f /sdcard/ui.xml; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/.ui.xml" 2>/dev/null; }
+# a slow emulator says "System UI isn't responding": answer "Wait", or it takes every tap
+clear_dialogs() {
+  local i xy
+  for i in 1 2 3; do
+    xy=$(find_xy Wait); [ -z "$xy" ] && return
+    say "answered an 'isn't responding' box"; adb shell input tap $xy; sleep 8
+  done
+}
 # "x y" of the first node whose text or description is $1 ("EDIT": the first text field)
 find_xy() {
   dump
@@ -70,7 +78,8 @@ adb shell settings put global hide_error_dialogs 1
 adb shell svc power stayon true
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
-sleep 45
+sleep 90
+clear_dialogs
 adb install -r -g keyboard/app/build/outputs/apk/debug/*.apk || { say "keyboard APK did not install"; exit 1; }
 adb install -r -g app/build/outputs/apk/debug/*.apk || { say "app APK did not install"; exit 1; }
 adb logcat -G 16M
@@ -131,6 +140,9 @@ field; shot height-kept; say "reopened: $(ime_top)"
 page preferences; shot page-height-setting
 
 adb logcat -d -b crash > "$OUT/crash-log.txt" || true
+# if Android stopped our process, say why
+adb logcat -d -b all | grep -E -B8 -A3 "Killing [0-9]+:$IME_PKG|Process $IME_PKG .*has died|lowmemorykiller.*$IME_PKG|tombstone|signal [0-9]+ \(SIG" | tail -150 > "$OUT/deaths.txt" || true
+say "app process stopped: $(grep -c 'has died' "$OUT/deaths.txt") times"
 adb logcat -d | grep -E "AndroidRuntime|FATAL|ANR in|SwipeTyping|$IME_PKG.*(died|crash)" | tail -200 > "$OUT/app-log.txt" || true
 say "crash log lines: $(grep -c . "$OUT/crash-log.txt")"
 rm -f "$OUT/.ui.xml" "$OUT/.swipe.txt"

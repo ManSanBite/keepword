@@ -51,7 +51,8 @@ import helium314.keyboard.latin.utils.prefs
 import helium314.keyboard.settings.SearchSettingsScreen
 import helium314.keyboard.settings.preferences.PreferenceCategory
 import helium314.keyboard.settings.preferences.SettingsCard
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.learningkeyboard.learning.QuickSaveRules
 import org.learningkeyboard.words.SavedWordStore
 
@@ -64,8 +65,8 @@ fun SavedWordsScreen(onClickBack: () -> Unit) {
     var words by remember { mutableStateOf(store.snapshot().sorted()) }
     var typed by rememberSaveable { mutableStateOf("") }
     fun refresh() { words = store.snapshot().sorted() }
-    // the store reads its file in the background, so look again a moment later
-    LaunchedEffect(Unit) { delay(300); refresh() }
+    // the store reads its file in the background: show the words once it has
+    LaunchedEffect(Unit) { withContext(Dispatchers.IO) { store.awaitLoaded() }; refresh() }
 
     fun add(word: String) {
         val w = word.trim().lowercase()
