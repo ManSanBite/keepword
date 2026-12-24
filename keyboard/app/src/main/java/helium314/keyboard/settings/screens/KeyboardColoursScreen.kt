@@ -63,11 +63,11 @@ private const val MY_COLOURS = "My colours"
 
 private enum class Part(val title: Int, val setting: String, val choices: List<Int>) {
     BACKGROUND(R.string.learning_colour_background, KeyboardTheme.COLOR_BACKGROUND,
-        listOf(KeepwordColors.NIGHT, 0xFF000000.toInt(), 0xFF1F2937.toInt(), 0xFF12372A.toInt(), 0xFF3B1F2B.toInt(), 0xFFF4EFE6.toInt(), 0xFFE8EAED.toInt())),
+        listOf(KeepwordColors.NIGHT, 0xFF000000.toInt(), 0xFF1F2937.toInt(), 0xFF12372A.toInt(), 0xFF3B1F2B.toInt(), 0xFFF4EFE6.toInt())),
     KEYS(R.string.learning_colour_keys, KeyboardTheme.COLOR_KEYS,
-        listOf(KeepwordColors.KEY, 0xFF222222.toInt(), 0xFF3B4252.toInt(), 0xFF1E6B52.toInt(), 0xFF2F4AA8.toInt(), 0xFF7A3E9D.toInt(), 0xFFFFFFFF.toInt())),
+        listOf(KeepwordColors.KEY, 0xFF222222.toInt(), 0xFF3B4252.toInt(), 0xFF1E6B52.toInt(), 0xFF2F4AA8.toInt(), 0xFFFFFFFF.toInt())),
     LETTERS(R.string.learning_colour_letters, KeyboardTheme.COLOR_TEXT,
-        listOf(KeepwordColors.TEXT, KeepwordColors.GOLD, 0xFF8FE3C8.toInt(), 0xFFFF9FBB.toInt(), 0xFF9CC3FF.toInt(), 0xFF10131F.toInt(), 0xFF000000.toInt())),
+        listOf(KeepwordColors.TEXT, KeepwordColors.GOLD, 0xFF8FE3C8.toInt(), 0xFFFF9FBB.toInt(), 0xFF9CC3FF.toInt(), 0xFF10131F.toInt())),
 }
 
 @Composable
@@ -114,7 +114,7 @@ fun KeyboardColoursScreen(onClickBack: () -> Unit) {
                     PreferenceCategory(stringResource(part.title))
                     SettingsCard {
                         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp, vertical = 8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
                             val title = stringResource(part.title)
                             part.choices.forEachIndexed { i, colour ->
                                 val chosen = colour == colours.getValue(part)

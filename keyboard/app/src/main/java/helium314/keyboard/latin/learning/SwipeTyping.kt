@@ -4,6 +4,8 @@
 package helium314.keyboard.latin.learning
 
 import android.content.Context
+import android.os.Build
+import android.os.UserManager
 import helium314.keyboard.keyboard.Keyboard
 import helium314.keyboard.latin.DictionaryFacilitator
 import helium314.keyboard.latin.NgramContext
@@ -33,11 +35,19 @@ object SwipeTyping {
     @JvmStatic
     fun supports(locale: Locale) = locale.language == "en"
 
-    /** Reads the word list in the background, so the first swipe does not wait for it. */
+    /** Gets ready in the background, so the first swipe does not wait. */
     @JvmStatic
     fun prepare(context: Context) {
         appContext = context.applicationContext
-        Thread { load() }.start()
+        // before the first unlock after a restart the saved words cannot be read: read only the word list then
+        val locked = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && context.getSystemService(UserManager::class.java)?.isUserUnlocked == false
+        Thread {
+            if (locked) load()
+            else {
+                SavedWordStore.get(context.applicationContext).awaitLoaded()
+                decoder()
+            }
+        }.start()
     }
 
     @Synchronized

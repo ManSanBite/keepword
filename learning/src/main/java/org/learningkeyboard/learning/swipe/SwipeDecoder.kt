@@ -147,7 +147,9 @@ class SwipeDecoder(words: Iterable<Pair<String, Float>>, private val tuning: Swi
         /** The keys a word is swiped over: lowercase letters without accents, a doubled letter once. */
         fun letters(word: String): String {
             val out = StringBuilder()
-            for (c in Normalizer.normalize(word.lowercase(), Normalizer.Form.NFD)) {
+            val lower = word.lowercase()
+            // splitting accents off is slow, and plain words have none
+            for (c in if (lower.all { it.code < 128 }) lower else Normalizer.normalize(lower, Normalizer.Form.NFD)) {
                 if (!c.isLetter()) continue // apostrophes, hyphens and accent marks have no key of their own
                 if (out.isEmpty() || out.last() != c) out.append(c)
             }

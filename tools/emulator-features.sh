@@ -134,7 +134,8 @@ adb shell ime set "$IME_ID"; sleep 2
 
 # ---- keyboard height (last: it moves the keys) ---------------------------------------------
 field; tap 65 1565; tap 540 1749; shot height-bar
-tap 829 1565 1; tap 829 1565 1; tap 829 1565; shot height-taller; say "after three taller: $(ime_top)"
+# the bar rises a little with each step, so follow it
+tap 829 1555 1; tap 829 1525 1; tap 829 1495; shot height-taller; say "after three taller: $(ime_top)"
 adb shell input keyevent KEYCODE_BACK; sleep 2
 field; shot height-kept; say "reopened: $(ime_top)"
 page preferences; shot page-height-setting
