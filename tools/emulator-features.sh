@@ -109,6 +109,15 @@ page learning_colours
 adb shell input swipe 540 1900 540 600 300; sleep 1.5
 ui_tap "Use the Keepword colours" && shot colours-reset
 
+# ---- a ready-made theme shows on the keys, also with the phone in dark mode --------------
+adb shell cmd uimode night yes; sleep 3
+page appearance; ui_tap "Colors" && ui_tap "Ocean"; sleep 2
+field; shot theme-picked-dark-mode
+page learning_colours
+adb shell input swipe 540 1900 540 600 300; sleep 1.5
+ui_tap "Use the Keepword colours"
+adb shell cmd uimode night no; sleep 3
+
 # ---- the keyboard ------------------------------------------------------------------------
 # on an empty text box the toolbar is already open, so one tap on the grid opens the tools panel
 ime_top() { adb shell dumpsys window InputMethod | grep -m1 -o 'mGivenContentInsets=\[[0-9,]*\]'; }
