@@ -5,7 +5,6 @@ import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import helium314.keyboard.latin.utils.JniUtils
 import helium314.keyboard.settings.screens.createAboutSettings
 import helium314.keyboard.settings.screens.createAdvancedSettings
 import helium314.keyboard.settings.screens.createAppearanceSettings
@@ -66,7 +65,7 @@ private fun createSettings(context: Context) = createAboutSettings(context) + cr
         createCorrectionSettings(context) + createPreferencesSettings(context) + createToolbarSettings(context) +
         createLayoutSettings(context) + createAdvancedSettings(context) +
         createLearningSettings(context) + // learning-keyboard
-        if (JniUtils.sHaveGestureLib) createGestureTypingSettings(context) else emptyList()
+        createGestureTypingSettings(context) // learning-keyboard: swipe typing works without Google's library
 
 object SettingsWithoutKey {
     const val EDIT_PERSONAL_DICTIONARY = "edit_personal_dictionary"

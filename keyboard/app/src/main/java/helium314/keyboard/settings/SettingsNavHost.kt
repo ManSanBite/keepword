@@ -30,7 +30,9 @@ import helium314.keyboard.settings.screens.EmojiSection // learning-keyboard
 import helium314.keyboard.settings.screens.ToolbarSection // learning-keyboard
 import helium314.keyboard.settings.screens.ClipboardSection // learning-keyboard
 import helium314.keyboard.settings.screens.AdvancedSection // learning-keyboard
+import helium314.keyboard.settings.screens.KeyboardColoursScreen
 import helium314.keyboard.settings.screens.MainSettingsScreen
+import helium314.keyboard.settings.screens.SavedWordsScreen
 import helium314.keyboard.settings.screens.PersonalDictionariesScreen
 import helium314.keyboard.settings.screens.PersonalDictionaryScreen
 import helium314.keyboard.settings.screens.SecondaryLayoutScreen
@@ -72,6 +74,12 @@ fun SettingsNavHost(
         // HeliBoard's own screens for these topics are replaced by the sections; its full list stays under MoreSettings.
         composable(SettingsDestination.Settings) {
             SectionsHomeScreen(onClickBack = ::goBack, navigate = { navController.navigate(it) })
+        }
+        composable(SettingsDestination.SavedWords) {
+            SavedWordsScreen(onClickBack = ::goBack) // learning-keyboard
+        }
+        composable(SettingsDestination.KeyboardColours) {
+            KeyboardColoursScreen(onClickBack = ::goBack) // learning-keyboard
         }
         composable(SettingsDestination.Emoji) {
             EmojiSection(onClickBack = ::goBack)
@@ -161,6 +169,8 @@ fun SettingsNavHost(
 object SettingsDestination {
     const val Settings = "settings"
     const val MoreSettings = "more_settings" // learning-keyboard
+    const val SavedWords = "learning_saved_words" // learning-keyboard
+    const val KeyboardColours = "learning_colours" // learning-keyboard
     const val Emoji = "learning_emoji" // learning-keyboard
     const val Clipboard = "learning_clipboard" // learning-keyboard
     const val About = "about"

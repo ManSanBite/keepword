@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- learning-keyboard: the app's screens are night blue from the first frame, with light status bar icons. -->
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+    <color name="learning_night">#FF10131F</color>
+    <style name="KeepwordActivityTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#FFFFC857</item>
+        <item name="android:windowBackground">@color/learning_night</item>
+        <item name="android:colorBackground">@color/learning_night</item>
+        <item name="android:statusBarColor">@color/learning_night</item>
+        <item name="android:navigationBarColor">@color/learning_night</item>
+    </style>
+</resources>

@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
 package helium314.keyboard.latin
 
+import androidx.core.content.edit
+import org.learningkeyboard.words.SavedWordStore
+import android.os.UserManager
 import android.app.Application
 import android.content.Context
 import android.os.Build
@@ -31,6 +34,7 @@ class App : Application() {
         // Settings.isTablet through SettingsSubtype's defaults. In parallel it raced and crashed
         // the app on a fresh start ("keeps stopping"). Settings.init is cheap (context, cached prefs, a listener).
         Settings.init(ctx)
+        addStarterWords(ctx)
 
         val scope = CoroutineScope(Dispatchers.Default)
         // other inits can be in parallel, except what depends on SubtypeSettings
@@ -72,3 +76,18 @@ class App : Application() {
         }
     }
 }
+
+/**
+ * learning-keyboard: three saved words on the first day, so the first suggestion comes early.
+ * Added once, only when nothing is saved; removing them later keeps them removed.
+ */
+private fun addStarterWords(context: Context) {
+    // before the first unlock after a restart the saved words cannot be read
+    val locked = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && context.getSystemService(UserManager::class.java)?.isUserUnlocked == false
+    val prefs = context.prefs()
+    if (locked || prefs.getBoolean(PREF_STARTER_WORDS, false)) return
+    SavedWordStore.get(context).addIfEmpty(listOf("exhausted", "starving", "grateful").map { it to "en" })
+    prefs.edit { putBoolean(PREF_STARTER_WORDS, true) }
+}
+
+private const val PREF_STARTER_WORDS = "learning_starter_words_added"

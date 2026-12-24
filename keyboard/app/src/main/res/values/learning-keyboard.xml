@@ -21,11 +21,48 @@
     <!-- Settings: the short first page and the extra setup steps -->
     <string name="learning_basic_settings_title">Settings</string>
     <string name="learning_more_settings">More settings</string>
-    <string name="learning_more_settings_summary">Appearance, text correction, toolbar, dictionaries and more</string>
+    <string name="learning_more_settings_summary">Emoji, toolbar, clipboard, dictionaries, advanced</string>
+    <string name="learning_fewer_settings">Fewer settings</string>
+    <string name="learning_show_more_options">Show more options</string>
+    <string name="learning_group_typing">Typing</string>
+    <string name="learning_group_look">Look</string>
+    <string name="learning_colours_title">Keyboard colours</string>
+    <string name="learning_colour_background">Background</string>
+    <string name="learning_colour_keys">Keys</string>
+    <string name="learning_colour_letters">Letters</string>
+    <string name="learning_colour_custom">Custom…</string>
+    <string name="learning_colour_reset">Use the Keepword colours</string>
+    <string name="learning_colour_hard_to_read">These letters are hard to read on these keys.</string>
+    <string name="learning_saved_words_count">Saved: %d</string>
+    <!-- the Saved words page in the app -->
+    <string name="learning_add_word">Add a word</string>
+    <string name="learning_add">Add</string>
+    <string name="learning_saved_words_empty_app">No saved words yet. Add one above, or tap “+ word” while you type.</string>
+    <string name="learning_word_not_in_library">Not in the built-in library yet, so it won\’t be suggested</string>
+    <string name="learning_word_formal">Formal, for emails: %s</string>
+    <string name="learning_explain_title">Explain after a swap</string>
+    <string name="learning_explain_text">One short line about why the saved word fits</string>
+    <!-- The welcome screen and the setup steps. %s is the app's name. -->
+    <string name="learning_welcome_title">Welcome to %s</string>
+    <string name="learning_feature_save">Save a word</string>
+    <string name="learning_feature_save_text">Tap “+ word” while you type</string>
+    <string name="learning_feature_back">It comes back</string>
+    <string name="learning_feature_back_text">Suggested only when it fits</string>
+    <string name="learning_feature_why">You learn why</string>
+    <string name="learning_feature_why_text">One short line after you use it</string>
+    <string name="learning_privacy">Your messages never leave your phone.</string>
+    <string name="learning_setup_step_of">Step %d of 3</string>
+    <string name="learning_setup_on_title">Turn on %s</string>
+    <string name="learning_setup_on_text">In the list that opens, switch on %s. Android warns about every new keyboard. This one has no internet access.</string>
+    <string name="learning_setup_choose_title">Choose %s</string>
+    <string name="learning_setup_choose_text">Pick %s as your keyboard.</string>
+    <string name="learning_setup_choose_action">Choose keyboard</string>
+    <string name="learning_setup_done_title">You’re all set</string>
+    <string name="learning_setup_done_text">Open any chat and start typing with %s.</string>
+    <string name="learning_setup_open_settings">Open settings</string>
     <string name="learning_setup_add_arabic">Add the Arabic keyboard</string>
     <string name="learning_setup_arabic_added">Arabic keyboard added. Tap the globe key to switch between English and Arabic.</string>
-    <string name="learning_setup_swipe_typing">Turn on swipe typing (optional)</string>
-    <string name="learning_setup_swipe_typing_on">Swipe typing is on</string>
+    <string name="learning_setup_swipe_typing_on">Swipe typing is on: slide over the letters of a word</string>
     <!-- Settings: where the language switch is (Basic page) -->
     <string name="learning_language_switch">Switch language</string>
     <string name="learning_language_switch_summary">Long-pressing the space bar always opens the language list.</string>
@@ -51,6 +88,16 @@
     <string name="learning_abc_after_clip">Back to letters after pasting</string>
     <!-- Tools panel (grid button on the toolbar) -->
     <string name="learning_tool_emoji">Emoji</string>
+    <string name="learning_tool_height">Height</string>
+    <string name="learning_tool_colours">Colours</string>
+    <string name="learning_tool_more">More</string>
+    <string name="learning_tool_less">Less</string>
+    <!-- the height bar above the keys -->
+    <string name="learning_height_label">Keyboard height</string>
+    <string name="learning_height_smaller">Shorter</string>
+    <string name="learning_height_bigger">Taller</string>
+    <string name="learning_done">Done</string>
+    <string name="learning_saved_words_add_new">+ Add a word</string>
     <string name="learning_tool_clipboard">Clipboard</string>
     <string name="learning_tool_text_editing">Text editing</string>
     <string name="learning_tool_numbers">Number pad</string>

@@ -53,12 +53,14 @@ import helium314.keyboard.latin.utils.BackButton
 import helium314.keyboard.latin.utils.CloseIcon
 import helium314.keyboard.latin.utils.SearchIcon
 import helium314.keyboard.settings.preferences.PreferenceCategory
+import helium314.keyboard.settings.preferences.SettingsCard
 
 @Composable
 fun SearchSettingsScreen(
     onClickBack: () -> Unit,
     title: String,
     settings: List<Any?>,
+    footer: @Composable (() -> Unit)? = null, // learning-keyboard: shown under the settings
     content: @Composable (ColumnScope.() -> Unit)? = null // overrides settings if not null
 ) {
     SearchScreen(
@@ -72,19 +74,25 @@ fun SearchSettingsScreen(
                 ) { innerPadding ->
                     Column(
                         Modifier.verticalScroll(rememberScrollState()).then(Modifier.padding(innerPadding))
+                            .padding(horizontal = 14.dp, vertical = 6.dp)
                     ) {
-                        settings.forEach {
-                            if (it is Int) {
-                                PreferenceCategory(stringResource(it))
-                            } else {
-                                // this only animates appearing prefs
-                                // a solution would be using a list(visible to key)
-                                AnimatedVisibility(visible = it != null) {
-                                    if (it != null)
-                                        SettingsActivity.settingsContainer[it]?.Preference()
+                        // learning-keyboard: each run of settings between two headings goes in its own card
+                        val groups = mutableListOf<Pair<Int?, MutableList<Any?>>>(null to mutableListOf())
+                        settings.forEach { if (it is Int) groups.add(it to mutableListOf()) else groups.last().second.add(it) }
+                        groups.forEach { (heading, items) ->
+                            if (heading != null) PreferenceCategory(stringResource(heading))
+                            if (items.any { it != null }) SettingsCard {
+                                items.forEach {
+                                    // this only animates appearing prefs
+                                    // a solution would be using a list(visible to key)
+                                    AnimatedVisibility(visible = it != null) {
+                                        if (it != null)
+                                            SettingsActivity.settingsContainer[it]?.Preference()
+                                    }
                                 }
                             }
                         }
+                        footer?.invoke()
                     }
                     // lazyColumn has janky scroll for a while (not sure why compose gets smoother after a while)
                     // maybe related to unnecessary recompositions? but even for just displaying text it's there

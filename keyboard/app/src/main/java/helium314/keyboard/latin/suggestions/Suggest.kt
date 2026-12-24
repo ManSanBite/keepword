@@ -10,6 +10,8 @@ import com.android.inputmethod.latin.utils.BinaryDictionaryUtils
 import helium314.keyboard.compat.CompatBreakIterator
 import helium314.keyboard.keyboard.Keyboard
 import helium314.keyboard.keyboard.internal.keyboard_parser.getEmojiDefaultVersion
+import helium314.keyboard.latin.utils.JniUtils
+import helium314.keyboard.latin.learning.SwipeTyping
 import helium314.keyboard.latin.CapsMode
 import helium314.keyboard.latin.DictionaryFacilitator
 import helium314.keyboard.latin.InputStyle
@@ -296,10 +298,11 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
         settingsValuesForSuggestion: SettingsValuesForSuggestion,
         inputStyle: InputStyle, isCorrectionEnabled: Boolean, sequenceNumber: Int
     ): SuggestedWords {
-        val suggestionResults = mDictionaryFacilitator.getSuggestionResults(
+        // learning-keyboard: without Google's library, our own swipe typing finds the words
+        val suggestionResults = if (JniUtils.sHaveGestureLib) mDictionaryFacilitator.getSuggestionResults(
             wordComposer.composedDataSnapshot, ngramContext, keyboard,
             settingsValuesForSuggestion, SESSION_ID_GESTURE, inputStyle
-        )
+        ) else SwipeTyping.results(keyboard, wordComposer.composedDataSnapshot.mInputPointers, mDictionaryFacilitator, ngramContext)
 
         // For transforming words that don't come from a dictionary, because it's our best bet
         val locale = mDictionaryFacilitator.mainLocale

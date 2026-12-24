@@ -5,6 +5,15 @@
  */
 package helium314.keyboard.latin.suggestions
 
+import kotlin.math.roundToInt
+import helium314.keyboard.latin.utils.FoldableUtils
+import helium314.keyboard.latin.settings.findIndexOfDefaultSetting
+import helium314.keyboard.latin.settings.createPrefKeyForBooleanSettings
+import helium314.keyboard.latin.learning.ToolsPanelActions
+import helium314.keyboard.keyboard.KeepwordColors
+import androidx.core.view.updateLayoutParams
+import androidx.core.content.edit
+import android.content.res.Configuration
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
@@ -98,6 +107,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         fun refreshSavedWordOffer()
         // learning-keyboard: the word right before the cursor, for the saved words page
         fun lastTypedWord(): String?
+        // learning-keyboard: open a page of the app (a SettingsDestination)
+        fun openAppPage(page: String)
     }
 
     private val moreSuggestionsContainer: View
@@ -106,6 +117,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     // learning-keyboard: saved-word highlight and the "+ word" quick-save button
     private val originalWordBackgrounds = HashMap<TextView, Drawable?>()
     private val savedWordBackgrounds = HashMap<TextView, Drawable>() // made once per word view
+    private val offerBackgrounds = HashMap<TextView, Drawable>() // learning-keyboard
     private var quickSaveCandidate: QuickSaveCandidate? = null
     private var showingSavedFeedback = false
     private var replacementOffer: ReplacementOffer? = null
@@ -293,14 +305,13 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
 
     private fun showToolsPanel() {
         val wrapper = rootView.findViewById<ViewGroup>(R.id.keyboard_view_wrapper) ?: return
-        val panel = toolsPanel?.takeIf { it.parent === wrapper } ?: ToolsPanel(context, listener::lastTypedWord) { code ->
-            hideToolsPanel()
-            listener.onCodeInput(code, Constants.SUGGESTION_STRIP_COORDINATE, Constants.SUGGESTION_STRIP_COORDINATE, false)
-        }.also {
+        val keysHeight = wrapper.height
+        val panel = toolsPanel?.takeIf { it.parent === wrapper } ?: ToolsPanel(context, listener::lastTypedWord, toolActions).also {
             (toolsPanel?.parent as? ViewGroup)?.removeView(toolsPanel)
-            wrapper.addView(it, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+            wrapper.addView(it, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, keysHeight))
             toolsPanel = it
         }
+        panel.updateLayoutParams<ViewGroup.LayoutParams> { height = keysHeight }
         panel.showTiles()
         panel.isVisible = true
         panel.bringToFront()
@@ -312,6 +323,79 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         if (!panel.isVisible) return
         panel.isVisible = false
         updateExpandKeyIcon()
+    }
+
+    private val toolActions = object : ToolsPanelActions {
+        override fun onToolKey(code: Int) {
+            hideToolsPanel()
+            listener.onCodeInput(code, Constants.SUGGESTION_STRIP_COORDINATE, Constants.SUGGESTION_STRIP_COORDINATE, false)
+        }
+
+        override fun onResizeKeyboard() {
+            hideToolsPanel()
+            showHeightBar()
+        }
+
+        override fun onOpenPage(page: String) {
+            hideToolsPanel()
+            listener.openAppPage(page)
+        }
+    }
+
+    /** "Shorter" and "Taller" above the keys, which change at once. Done, or typing, closes it. */
+    private fun showHeightBar() {
+        clear()
+        isExternalSuggestionVisible = true
+        updateQuickSaveVisibility()
+        val color = Settings.getValues().mColors.get(ColorType.SUGGESTED_WORD)
+        fun part(label: String) = TextView(context, null, R.attr.suggestionWordStyle).apply {
+            text = label
+            setTextColor(color)
+            textSize = 15f
+            maxLines = 1
+            gravity = Gravity.CENTER
+        }
+        val value = part(heightText(readHeight()))
+        fun button(label: String, description: Int, onTap: () -> Unit) = part(label).apply {
+            background = savedWordPill(SAVED_WORD_PILL_COLOR)
+            contentDescription = context.getString(description)
+            setOnClickListener {
+                AudioAndHapticFeedbackManager.getInstance().performHapticAndAudioFeedback(KeyCode.NOT_SPECIFIED, this, HapticEvent.KEY_PRESS)
+                onTap()
+            }
+            minWidth = 48.dpToPx(resources)
+        }
+        val row = LinearLayout(context).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            layoutParams = LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
+            addView(part(context.getString(R.string.learning_height_label)), LinearLayout.LayoutParams(0, LayoutParams.MATCH_PARENT, 1f))
+            val step = LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, 32.dpToPx(resources)).apply { marginEnd = 4.dpToPx(resources) }
+            addView(button("−", R.string.learning_height_smaller) { value.text = heightText(changeHeight(-1)) }, step)
+            addView(value, LinearLayout.LayoutParams(52.dpToPx(resources), LayoutParams.MATCH_PARENT))
+            addView(button("+", R.string.learning_height_bigger) { value.text = heightText(changeHeight(1)) }, step)
+            addView(button(context.getString(R.string.learning_done), R.string.learning_done) { hideLearningNote() },
+                LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, 32.dpToPx(resources)).apply { marginEnd = 8.dpToPx(resources) })
+        }
+        learningNote = row // stays until Done or the next key
+        removeCallbacks(hideNoteLater)
+        suggestionsStrip.addView(row)
+        setToolbarVisibility(false)
+    }
+
+    private fun heightText(scale: Float) = "${(scale * 100).roundToInt()}%"
+
+    private fun readHeight(): Float = Settings.readHeightScale(context.prefs(),
+        Settings.getValues().mDisplayOrientation == Configuration.ORIENTATION_LANDSCAPE, FoldableUtils.isFolded)
+
+    /** One step of 5% shorter (-1) or taller (1), between 70% and 140%. */
+    private fun changeHeight(step: Int): Float {
+        val landscape = Settings.getValues().mDisplayOrientation == Configuration.ORIENTATION_LANDSCAPE
+        val scale = ((readHeight() * 20).roundToInt() + step).coerceIn(14, 28) / 20f
+        val key = createPrefKeyForBooleanSettings(Settings.PREF_KEYBOARD_HEIGHT_SCALE_PREFIX,
+            findIndexOfDefaultSetting(landscape, FoldableUtils.isFolded), 2)
+        context.prefs().edit { putFloat(key, scale) }
+        post { KeyboardSwitcher.getInstance().reloadKeyboard() }
+        return scale
     }
 
     fun setSuggestions(suggestions: SuggestedWords, isRtlLanguage: Boolean) {
@@ -532,8 +616,17 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         showOfferLabel(slot, offer)
         slot.tag = offer
         slot.isEnabled = true
-        slot.setTextColor(Settings.getValues().mColors.get(ColorType.SUGGESTED_WORD))
-        slot.background = savedWordBackground(slot)
+        slot.setTextColor(KeepwordColors.ON_GOLD)
+        slot.background = offerBackground(slot)
+    }
+
+    /** The solid gold chip of an offer, inset like the saved-word highlight. */
+    private fun offerBackground(wordView: TextView): Drawable = offerBackgrounds.getOrPut(wordView) {
+        LayerDrawable(arrayOf<Drawable>(savedWordPill(SAVED_WORD_HIGHLIGHT_COLOR))).apply {
+            val h = 4.dpToPx(resources)
+            val v = 5.dpToPx(resources)
+            setLayerInset(0, h, v, h, v)
+        }
     }
 
     /**
@@ -561,7 +654,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             layoutParams = LinearLayout.LayoutParams(0, LayoutParams.MATCH_PARENT, 1f)
         }
         fun confirm(label: String, useSavedWord: Boolean) = part(label).apply {
-            background = savedWordPill()
+            background = savedWordPill(SAVED_WORD_HIGHLIGHT_COLOR)
+            setTextColor(KeepwordColors.ON_GOLD)
             setOnClickListener { listener.replaceWithSavedWord(offer, useSavedWord) }
         }
         val row = LinearLayout(context).apply {
@@ -575,9 +669,9 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         setExternalSuggestionView(row, true) { Replacement.dismiss(offer) }
     }
 
-    private fun savedWordPill() = GradientDrawable().apply {
+    private fun savedWordPill(color: Int = SAVED_WORD_PILL_COLOR) = GradientDrawable().apply {
         cornerRadius = 14.dpToPx(resources).toFloat()
-        setColor(SAVED_WORD_PILL_COLOR)
+        setColor(color)
     }
 
     /** Shows the learner's saved words in their own color among the normal suggestions. */

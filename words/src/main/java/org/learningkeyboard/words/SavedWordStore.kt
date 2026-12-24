@@ -69,6 +69,11 @@ class SavedWordStore private constructor(context: Context) {
         return true
     }
 
+    /** Saves [words] (word to language) if nothing is saved yet, once the store has been read. */
+    fun addIfEmpty(words: List<Pair<String, String>>) {
+        io.execute { if (keys.isEmpty()) words.forEach { (word, language) -> add(word, language) } }
+    }
+
     /** Deletes a saved word. Returns false if it was not saved. */
     fun remove(word: String): Boolean {
         val k = key(word)

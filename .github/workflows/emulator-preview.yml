@@ -8,8 +8,11 @@ on:
       script:
         description: "preview (settings and typing screenshots) or learning (saved-word features)"
         type: choice
-        options: [preview, learning]
+        options: [preview, learning, layout, features]
         default: preview
+      api:
+        description: "Android version (API level, e.g. 37.0 for Android 17)"
+        default: "34"
 
 permissions:
   contents: write
@@ -51,7 +54,7 @@ jobs:
       - name: Run keyboard on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ inputs.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -80,10 +83,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p /tmp/results && cp -r "$dir" /tmp/results/
-          git checkout --orphan emulator-results
+          git checkout --orphan results-tmp
           git rm -rf -q . && git clean -fdxq -e /tmp
           cp -r /tmp/results/"$dir" .
           git add "$dir"
           git commit -q -m "Emulator results for ${GITHUB_SHA::7} (run $GITHUB_RUN_ID)"
-          git push -f origin emulator-results
+          git push -f origin "HEAD:refs/heads/emulator-results-${{ inputs.script }}-${{ inputs.api }}"
 

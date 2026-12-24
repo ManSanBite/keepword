@@ -7,6 +7,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
+import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -18,16 +19,18 @@ import helium314.keyboard.latin.utils.prefs
 import org.learningkeyboard.learning.QuickSaveRules
 
 /**
- * Lists the saved words with an X to delete each, and offers to save the word just typed or the
- * word on the clipboard, even an everyday word that the "+ word" button skips.
+ * Lists the saved words with an X to delete each, and offers to save the word just typed, the word on
+ * the clipboard (even an everyday word that the "+ word" button skips), or a new word typed in the app.
  */
 @SuppressLint("ViewConstructor")
-class SavedWordsView(context: Context, private val lastTypedWord: () -> String?, onBack: () -> Unit) : LinearLayout(context) {
+class SavedWordsView(context: Context, private val lastTypedWord: () -> String?, private val onAddNew: () -> Unit,
+                     onBack: () -> Unit) : LinearLayout(context) {
     private val store = QuickSave.store(context)
     private val textColor = Settings.getValues().mColors.get(ColorType.KEY_TEXT)
     private val keyColor = Settings.getValues().mColors.get(ColorType.KEY_BACKGROUND)
     private val header = text("").apply { setOnClickListener { onBack() } }
     private val actions = LinearLayout(context)
+    private val actionsScroll = HorizontalScrollView(context).apply { addView(actions) }
     private val list = LinearLayout(context).apply { orientation = VERTICAL }
 
     init {
@@ -35,7 +38,7 @@ class SavedWordsView(context: Context, private val lastTypedWord: () -> String?,
         val gap = 8.dpToPx(resources)
         setPadding(gap, gap, gap, gap)
         addView(header, LayoutParams(LayoutParams.MATCH_PARENT, 40.dpToPx(resources)))
-        addView(actions)
+        addView(actionsScroll)
         addView(ScrollView(context).apply { addView(list) }, LayoutParams(LayoutParams.MATCH_PARENT, 0, 1f))
         refresh()
     }
@@ -46,6 +49,7 @@ class SavedWordsView(context: Context, private val lastTypedWord: () -> String?,
         actions.removeAllViews()
         addOffer(lastTypedWord(), R.string.learning_saved_words_add_typed)
         addOffer(copiedWord(), R.string.learning_saved_words_add_copied)
+        actions.addView(pill(context.getString(R.string.learning_saved_words_add_new)) { onAddNew() })
         list.removeAllViews()
         if (words.isEmpty()) list.addView(text(context.getString(R.string.learning_saved_words_empty)))
         for (word in words) {
@@ -90,16 +94,20 @@ class SavedWordsView(context: Context, private val lastTypedWord: () -> String?,
     private fun addOffer(word: String?, label: Int) {
         val w = word?.lowercase() ?: return
         if (store.contains(w)) return
-        actions.addView(text(context.getString(label, w)).apply {
-            background = GradientDrawable().apply {
-                cornerRadius = 18.dpToPx(resources).toFloat()
-                setColor(keyColor)
-            }
-            setOnClickListener {
-                store.add(w, if (QuickSaveRules.isArabic(w)) "ar" else "en")
-                refresh()
-            }
-        }, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { marginEnd = 8.dpToPx(resources) })
+        actions.addView(pill(context.getString(label, w)) {
+            store.add(w, if (QuickSaveRules.isArabic(w)) "ar" else "en")
+            refresh()
+        })
+    }
+
+    private fun pill(label: String, onTap: () -> Unit) = text(label).apply {
+        background = GradientDrawable().apply {
+            cornerRadius = 18.dpToPx(resources).toFloat()
+            setColor(keyColor)
+        }
+        setOnClickListener { onTap() }
+        maxLines = 1
+        layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { marginEnd = 8.dpToPx(resources) }
     }
 
     /** The copied text, if it is a single word. */

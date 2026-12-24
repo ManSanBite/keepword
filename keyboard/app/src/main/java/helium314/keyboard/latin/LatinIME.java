@@ -55,6 +55,7 @@ import helium314.keyboard.latin.learning.QuickSave; // learning-keyboard
 import helium314.keyboard.latin.learning.Replacement; // learning-keyboard
 import helium314.keyboard.latin.learning.SystemSubtypes; // learning-keyboard
 import helium314.keyboard.latin.learning.ReplacementOffer; // learning-keyboard
+import helium314.keyboard.latin.learning.SwipeTyping; // learning-keyboard
 import org.learningkeyboard.learning.QuickSaveRules; // learning-keyboard
 import helium314.keyboard.latin.settings.Defaults; // learning-keyboard
 import helium314.keyboard.latin.settings.Settings;
@@ -83,6 +84,7 @@ import helium314.keyboard.latin.utils.SubtypeLocaleUtils;
 import helium314.keyboard.latin.utils.SubtypeSettings;
 import helium314.keyboard.latin.utils.SubtypeState;
 import helium314.keyboard.latin.utils.ToolbarMode;
+import helium314.keyboard.settings.SettingsActivity;
 import helium314.keyboard.settings.SettingsActivity2;
 import kotlin.Unit;
 
@@ -496,6 +498,7 @@ public class LatinIME extends InputMethodService implements
         KeyboardIconsSet.Companion.getInstance().loadIcons(this);
         mRichImm = RichInputMethodManager.getInstance();
         AudioAndHapticFeedbackManager.init(this);
+        SwipeTyping.prepare(this); // learning-keyboard: the word list for our swipe typing
         AccessibilityUtils.init(this);
         mStatsUtilsManager.onCreate(this, mDictionaryFacilitator);
         mDisplayContext = KtxKt.getDisplayContext(this);
@@ -1594,6 +1597,16 @@ public class LatinIME extends InputMethodService implements
     }
 
     public void launchSettings() {
+        launchSettings(null);
+    }
+
+    // learning-keyboard: the tools panel opens single pages of the app
+    @Override
+    public void openAppPage(@NonNull final String page) {
+        launchSettings(page);
+    }
+
+    private void launchSettings(@Nullable final String page) {
         mInputLogic.commitTyped(mSettings.getCurrent(), LastComposedWord.NOT_A_SEPARATOR);
         requestHideSelf(0);
         closeMainKeyboard();
@@ -1602,6 +1615,7 @@ public class LatinIME extends InputMethodService implements
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                 | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED
                 | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        if (page != null) intent.putExtra(SettingsActivity.EXTRA_PAGE, page); // learning-keyboard
         startActivity(intent);
     }
 

@@ -1,35 +1,36 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.latin.utils
 
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
+import helium314.keyboard.keyboard.KeepwordColors
+import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.font.FontWeight
-import helium314.keyboard.latin.R
+
+// learning-keyboard: the app always uses its own night-and-gold colours, whatever the phone's theme.
+private val keepwordScheme = Color(KeepwordColors.NIGHT).let { night ->
+    val gold = Color(KeepwordColors.GOLD)
+    val onGold = Color(KeepwordColors.ON_GOLD)
+    val text = Color(KeepwordColors.TEXT)
+    darkColorScheme(
+        primary = gold, onPrimary = onGold, primaryContainer = gold, onPrimaryContainer = onGold,
+        secondary = gold, onSecondary = onGold, secondaryContainer = Color(KeepwordColors.KEY), onSecondaryContainer = text,
+        tertiary = gold, onTertiary = onGold,
+        background = night, onBackground = text,
+        surface = night, onSurface = text,
+        surfaceVariant = Color(KeepwordColors.KEY), onSurfaceVariant = Color(KeepwordColors.TEXT_DIM),
+        surfaceContainerLowest = night, surfaceContainerLow = night, surfaceContainer = night,
+        surfaceContainerHigh = Color(KeepwordColors.CARD), surfaceContainerHighest = Color(KeepwordColors.KEY),
+        outline = Color(KeepwordColors.HINT), outlineVariant = Color(KeepwordColors.LINE),
+    )
+}
 
 @Composable
-fun Theme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+fun Theme(@Suppress("UNUSED_PARAMETER") dark: Boolean = true, content: @Composable () -> Unit) {
     val material3 = Typography()
-    val colorScheme = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        if (dark) dynamicDarkColorScheme(LocalContext.current)
-        else dynamicLightColorScheme(LocalContext.current)
-    } else {
-        // todo (later): more colors
-        if (dark) darkColorScheme(
-            primary = colorResource(R.color.accent),
-        )
-        else lightColorScheme(
-            primary = colorResource(R.color.accent)
-        )
-    }
+    val colorScheme = keepwordScheme
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography(

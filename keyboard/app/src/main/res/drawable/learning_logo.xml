@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- learning-keyboard: the logo on the setup screens -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp" android:height="72dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#FFFFC857" android:pathData="M13,0H35C42.2,0 48,5.8 48,13V35C48,42.2 42.2,48 35,48H13C5.8,48 0,42.2 0,35V13C0,5.8 5.8,0 13,0Z"/>
+    <path android:strokeColor="#FF10131F" android:strokeWidth="4.6" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M15,13V36M15,27L28,13M20,22L30,36"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M31,0H40V17L35.5,13.4L31,17Z"/>
+</vector>

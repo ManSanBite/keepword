@@ -46,8 +46,9 @@ PY
   sleep 4
 }
 
-# Taps something yellow in the suggestion bar. $1: save (the "+ word" button), offer (the offered
-# word, a pale yellow) or confirm (the right-most pale yellow button). Fails if there is none.
+# Taps something gold in the suggestion bar. $1: save (the "+ word" button, at the right end),
+# offer (the offered word, in the left slot) or confirm (the right-most gold button of the review row).
+# Fails if there is none. The toolbar's gold icons are narrower than any of these.
 tap_yellow() {
   adb exec-out screencap -p > "$OUT/.screen.png"
   local xy
@@ -57,23 +58,25 @@ from PIL import Image
 im = Image.open(sys.argv[1]).convert("RGB")
 w, h = im.size
 kind = sys.argv[2]
-def save(r, g, b): return r > 230 and 190 < g < 225 and 80 < b < 125          # #FFD166, the button's outline
-def pale(r, g, b): return r - b > 35 and g - b > 22 and not save(r, g, b)     # the same colour, see-through
-match = save if kind == "save" else pale
+def gold(r, g, b): return r > 230 and 190 < g < 225 and 80 < b < 125          # #FFD166
 columns = {}
 for y in range(1480, 1660, 2):          # the suggestion bar, just above the top row of keys
-    for x in range(0, w, 2):
-        if match(*im.getpixel((x, y))):
+    for x in range(130, w, 2):
+        if gold(*im.getpixel((x, y))):
             columns.setdefault(x, []).append(y)
 groups = []
 for x in sorted(columns):
-    if groups and x - groups[-1][-1] <= 24:
+    if groups and x - groups[-1][-1] <= 40:
         groups[-1].append(x)
     else:
         groups.append([x])
-groups = [g for g in groups if g[-1] - g[0] >= 30]
+groups = [g for g in groups if g[-1] - g[0] >= 70]
+if kind == "save":
+    groups = [g for g in groups if g[-1] > w - 200]
+if kind == "offer":
+    groups = [g for g in groups if g[0] < 420 and g[-1] < w - 200]
 if groups:
-    g = groups[-1] if kind == "confirm" else max(groups, key=len)
+    g = groups[-1] if kind != "offer" else groups[0]
     ys = [y for x in g for y in columns[x]]
     print((g[0] + g[-1]) // 2, (min(ys) + max(ys)) // 2)
 PY
@@ -148,8 +151,13 @@ type_text "pack my box with five dozen liquor jugs"
 say "KEY CHECK (expect the pangram): '$(field_text)'"
 shot key-check
 
-save_word exhausted
-save_word starving
+# three starter words are saved on a new install; open the panel's list to see them
+adb shell input tap 65 1565; sleep 1.5; adb shell input tap 65 1565; sleep 2; shot tools-panel
+adb shell input tap 186 1749; sleep 2; shot starter-words
+adb shell input tap 65 1565; sleep 1
+adb shell input tap "$fx" "$fy"; sleep 3
+
+save_word brief
 save_word assist      # a formal word: the bar should say so
 
 try tired   "i am so tired after work today"
@@ -158,6 +166,58 @@ try typo    "im so hangry since yesterday"
 try formal  "can you help me with my homework"
 try middle  "i was so hungry that i ate two meals"
 try ending  "im so tired"              # the word to replace is the last thing typed
+
+try brief   "the meeting was short and useful"
+
+# the X in the review row: the offer goes away and stays away for this message
+clear_field
+type_text "i am so tired"
+sleep 3
+if tap_yellow offer; then
+  shot skip-review
+  adb shell input tap 1030 1565; sleep 2; shot skipped
+  if tap_yellow offer; then say "SKIP: FAILED, still offered after the X"; else
+    type_text " today"; sleep 3; shot skipped-typing-on
+    if tap_yellow offer; then say "SKIP: FAILED, offered again while typing on"; else say "SKIP: the X removed the offer and it stayed away"; fi
+  fi
+else
+  say "SKIP: nothing was offered, so the X could not be tried"
+fi
+
+# the app's Saved words page: add a word, remove one, turn explanations off
+page() { adb shell am start -n "$IME_PKG/helium314.keyboard.settings.SettingsActivity" --es learning_page "$1" >/dev/null; sleep 6; }
+ui_tap() {   # taps the first thing on screen whose text or description is $1
+  adb shell rm -f /sdcard/ui.xml; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/.ui.xml"
+  local xy
+  xy=$(python3 - "$OUT/.ui.xml" "$1" <<'PY'
+import html, re, sys
+for node in re.findall(r"<node [^>]*>", open(sys.argv[1], encoding="utf-8", errors="ignore").read()):
+    t = html.unescape((re.search(r' text="([^"]*)"', node) or [None, ""])[1])
+    d = html.unescape((re.search(r' content-desc="([^"]*)"', node) or [None, ""])[1])
+    if sys.argv[2] in (t, d) or (sys.argv[2] == "EDIT" and 'class="android.widget.EditText"' in node):
+        x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node).groups())
+        print((x1 + x2) // 2, (y1 + y2) // 2); break
+PY
+)
+  [ -z "$xy" ] && { say "not on screen: $1"; return 1; }
+  adb shell input tap $xy; sleep 2
+}
+page learning_saved_words; shot app-saved-words
+ui_tap EDIT && { adb shell input text grumpy; sleep 1; adb shell input keyevent KEYCODE_ENTER; sleep 2; shot app-added; }
+ui_tap "Delete starving" && shot app-removed
+adb shell input keyevent KEYCODE_BACK; sleep 1
+ui_tap "Explain after a swap" && { say "explanations switched off"; shot app-explanations-off; }
+adb shell input keyevent KEYCODE_HOME; sleep 2
+adb shell monkey -p org.learningkeyboard.app -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 6
+adb shell input tap "$fx" "$fy"; sleep 4
+try no-why "i am so tired after work"       # swaps, but no "why" line now
+
+# password box: nothing may be offered or saved there
+adb shell am force-stop org.learningkeyboard.app
+adb shell am start -n org.learningkeyboard.app/.MainActivity --ez password true >/dev/null; sleep 8
+adb shell input tap "$fx" "$fy"; sleep 4
+type_text "i am so tired"; sleep 3; shot password-box
+if tap_yellow offer || tap_yellow save; then say "PASSWORD: FAILED, something was offered"; else say "PASSWORD: nothing offered in the password box"; fi
 
 adb shell dumpsys meminfo "$IME_PKG" > "$OUT/memory.txt" 2>/dev/null
 say "keyboard memory: $(grep -m1 -E 'TOTAL( PSS)?' "$OUT/memory.txt" | tr -s ' ')"

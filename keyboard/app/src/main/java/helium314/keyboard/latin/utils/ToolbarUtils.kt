@@ -131,9 +131,9 @@ enum class ToolbarMode {
 val toolbarKeyStrings = entries.associateWithTo(EnumMap(ToolbarKey::class.java)) { it.toString().lowercase(Locale.US) }
 
 val defaultToolbarPref by lazy {
-    // learning-keyboard: a few spaced-out keys like Gboard's bar; everything else is a tile in the tools
-    // panel (grid button), and the arrows, select, copy and paste are under text editing (DPAD)
-    val default = listOf(CLIPBOARD, EMOJI, DPAD, SETTINGS, VOICE)
+    // learning-keyboard: only the few keys people use; everything else is a card in the tools panel
+    // (grid button), and the arrows, select, copy and paste are under text editing there
+    val default = listOf(CLIPBOARD, EMOJI, SETTINGS, VOICE)
     val others = entries.filterNot { it in default || it == CLOSE_HISTORY }
     default.joinToString(Separators.ENTRY) { it.name + Separators.KV + true } + Separators.ENTRY +
             others.joinToString(Separators.ENTRY) { it.name + Separators.KV + false }

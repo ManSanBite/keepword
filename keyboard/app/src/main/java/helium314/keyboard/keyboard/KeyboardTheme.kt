@@ -65,7 +65,9 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
         const val THEME_PINK = "pink"
         const val THEME_SAND = "sand"
         const val THEME_VIOLETTE = "violette"
+        const val THEME_KEEPWORD = "keepword" // learning-keyboard: night blue and gold, the app's own look
         fun getAvailableDefaultColors(prefs: SharedPreferences, isNight: Boolean) = listOfNotNull(
+            THEME_KEEPWORD,
             if (!isNight) THEME_LIGHT else null, THEME_DARK,
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) THEME_DYNAMIC else null,
             if (prefs.getString(Settings.PREF_THEME_STYLE, Defaults.PREF_THEME_STYLE) == STYLE_HOLO) THEME_HOLO_WHITE else null,
@@ -148,6 +150,20 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
             val hasBorders = prefs.getBoolean(Settings.PREF_THEME_KEY_BORDERS, Defaults.PREF_THEME_KEY_BORDERS)
             val backgroundImage = Settings.readUserBackgroundImage(context, isNight)
             return when (themeName) {
+                THEME_KEEPWORD -> DefaultColors( // learning-keyboard: see KeepwordColors
+                    themeStyle,
+                    hasBorders,
+                    KeepwordColors.GOLD,
+                    KeepwordColors.NIGHT,
+                    KeepwordColors.KEY,
+                    KeepwordColors.FUNCTION_KEY,
+                    KeepwordColors.KEY,
+                    KeepwordColors.TEXT,
+                    KeepwordColors.HINT,
+                    spaceBarText = KeepwordColors.HINT,
+                    keyboardBackground = backgroundImage,
+                    toolbarIcons = KeepwordColors.GOLD
+                )
                 THEME_DYNAMIC -> {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) DynamicColors(context, themeStyle, hasBorders, backgroundImage)
                     else getThemeColors(THEME_LIGHT, themeStyle, context, prefs, isNight)

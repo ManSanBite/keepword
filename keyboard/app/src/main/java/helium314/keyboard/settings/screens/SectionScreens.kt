@@ -5,6 +5,15 @@
 package helium314.keyboard.settings.screens
 
 import android.os.Build
+import org.learningkeyboard.words.SavedWordStore
+import helium314.keyboard.settings.preferences.SettingsCard
+import helium314.keyboard.settings.preferences.PreferenceCategory
+import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -25,7 +34,6 @@ import helium314.keyboard.latin.BuildConfig
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
-import helium314.keyboard.latin.utils.JniUtils
 import helium314.keyboard.latin.utils.NextScreenIcon
 import helium314.keyboard.latin.utils.SubtypeLocaleUtils.displayName
 import helium314.keyboard.latin.utils.SubtypeSettings
@@ -40,19 +48,24 @@ import helium314.keyboard.settings.SettingsDestination
 import helium314.keyboard.settings.SettingsWithoutKey
 import helium314.keyboard.settings.preferences.Preference
 
-/** The first settings page: one row per section, like Gboard. */
+/**
+ * The first settings page: the few things people change, in cards. The rest is one tap further,
+ * under "More settings", so the page does not overwhelm.
+ */
 @Composable
 fun SectionsHomeScreen(onClickBack: () -> Unit, navigate: (String) -> Unit) {
     val ctx = LocalContext.current
     @Suppress("UNUSED_VARIABLE")
     val prefsVersion = (ctx.getActivity() as? SettingsActivity)?.prefChanged?.collectAsState()?.value
+    var showMore by rememberSaveable { mutableStateOf(false) }
     SearchSettingsScreen(
         onClickBack = onClickBack,
         title = stringResource(R.string.learning_basic_settings_title),
         settings = emptyList(),
     ) {
         Scaffold(contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)) { innerPadding ->
-            Column(Modifier.verticalScroll(rememberScrollState()).then(Modifier.padding(innerPadding))) {
+            Column(Modifier.verticalScroll(rememberScrollState()).then(Modifier.padding(innerPadding))
+                .padding(horizontal = 14.dp, vertical = 6.dp)) {
                 @Composable
                 fun row(title: Int, icon: Int, route: String, description: String? = null) = Preference(
                     name = stringResource(title),
@@ -60,31 +73,64 @@ fun SectionsHomeScreen(onClickBack: () -> Unit, navigate: (String) -> Unit) {
                     onClick = { navigate(route) },
                     icon = icon
                 ) { NextScreenIcon() }
-                row(R.string.language_and_layouts_title, R.drawable.ic_settings_languages, SettingsDestination.Languages,
-                    SubtypeSettings.getEnabledSubtypes(true).joinToString(", ") { it.displayName() })
-                row(R.string.settings_screen_preferences, R.drawable.ic_settings_preferences, SettingsDestination.Preferences)
-                row(R.string.learning_section_theme, R.drawable.ic_settings_appearance, SettingsDestination.Appearance)
-                row(R.string.learning_section_corrections, R.drawable.ic_settings_correction, SettingsDestination.TextCorrection)
-                row(R.string.learning_section_glide, R.drawable.ic_settings_gesture, SettingsDestination.GestureTyping)
-                row(R.string.learning_section_emoji, R.drawable.sym_keyboard_smiley_lxx, SettingsDestination.Emoji)
-                row(R.string.settings_screen_toolbar, R.drawable.ic_settings_toolbar, SettingsDestination.Toolbar)
-                row(R.string.learning_section_clipboard, R.drawable.sym_keyboard_clipboard_lxx, SettingsDestination.Clipboard)
-                row(R.string.dictionary_settings_category, R.drawable.ic_dictionary, SettingsDestination.Dictionaries)
-                row(R.string.settings_screen_advanced, R.drawable.ic_settings_advanced, SettingsDestination.Advanced)
-                row(R.string.settings_screen_about, R.drawable.ic_settings_about, SettingsDestination.About)
+                SettingsCard {
+                    val count = SavedWordStore.get(ctx).snapshot().size
+                    row(R.string.learning_tool_saved_words, R.drawable.learning_ic_book, SettingsDestination.SavedWords,
+                        stringResource(R.string.learning_saved_words_count, count))
+                }
+                PreferenceCategory(stringResource(R.string.learning_group_typing))
+                SettingsCard {
+                    row(R.string.language_and_layouts_title, R.drawable.ic_settings_languages, SettingsDestination.Languages,
+                        SubtypeSettings.getEnabledSubtypes(true).joinToString(", ") { it.displayName() })
+                    row(R.string.settings_screen_preferences, R.drawable.ic_settings_preferences, SettingsDestination.Preferences)
+                    row(R.string.learning_section_corrections, R.drawable.ic_settings_correction, SettingsDestination.TextCorrection)
+                    row(R.string.learning_section_glide, R.drawable.ic_settings_gesture, SettingsDestination.GestureTyping)
+                }
+                PreferenceCategory(stringResource(R.string.learning_group_look))
+                SettingsCard {
+                    row(R.string.learning_colours_title, R.drawable.ic_settings_appearance, SettingsDestination.KeyboardColours)
+                    row(R.string.learning_section_theme, R.drawable.ic_settings_layout, SettingsDestination.Appearance)
+                }
+                SettingsCard {
+                    Preference(
+                        name = stringResource(if (showMore) R.string.learning_fewer_settings else R.string.learning_more_settings),
+                        description = if (showMore) null else stringResource(R.string.learning_more_settings_summary),
+                        onClick = { showMore = !showMore },
+                        icon = R.drawable.learning_ic_more,
+                    )
+                    AnimatedVisibility(showMore) {
+                        Column {
+                            row(R.string.learning_section_emoji, R.drawable.sym_keyboard_smiley_lxx, SettingsDestination.Emoji)
+                            row(R.string.settings_screen_toolbar, R.drawable.ic_settings_toolbar, SettingsDestination.Toolbar)
+                            row(R.string.learning_section_clipboard, R.drawable.sym_keyboard_clipboard_lxx, SettingsDestination.Clipboard)
+                            row(R.string.dictionary_settings_category, R.drawable.ic_dictionary, SettingsDestination.Dictionaries)
+                            row(R.string.settings_screen_advanced, R.drawable.ic_settings_advanced, SettingsDestination.Advanced)
+                            row(R.string.settings_screen_about, R.drawable.ic_settings_about, SettingsDestination.About)
+                        }
+                    }
+                }
             }
         }
     }
 }
 
-/** A section: [main] first, then the "Advanced" heading and [advanced] (left out when empty). */
+/** A section: [main] first; [advanced] stays hidden until "Show more options" is tapped. */
 @Composable
 private fun SectionScreen(title: Int, onClickBack: () -> Unit, main: List<Any?>, advanced: List<Any?>) {
     val advancedShown = advanced.filterNotNull()
+    var showAll by rememberSaveable { mutableStateOf(false) }
     SearchSettingsScreen(
         onClickBack = onClickBack,
         title = stringResource(title),
-        settings = main + if (advancedShown.isEmpty()) emptyList() else listOf(R.string.learning_section_advanced) + advanced
+        settings = main + if (advancedShown.isEmpty() || !showAll) emptyList() else listOf(R.string.learning_section_advanced) + advanced,
+        footer = if (advancedShown.isEmpty() || showAll) null else {
+            {
+                SettingsCard {
+                    Preference(name = stringResource(R.string.learning_show_more_options), onClick = { showAll = true },
+                        icon = R.drawable.learning_ic_more)
+                }
+            }
+        }
     )
 }
 
@@ -112,15 +158,15 @@ fun PreferencesSection(onClickBack: () -> Unit) {
     SectionScreen(R.string.settings_screen_preferences, onClickBack,
         main = listOf(
             Settings.PREF_SHOW_NUMBER_ROW,
-            Settings.PREF_SHOW_EMOJI_KEY,
             LearningSettings.LANGUAGE_SWITCH,
-            LearningSettings.SYSTEM_LANGUAGES,
             Settings.PREF_KEYBOARD_HEIGHT_SCALE_PREFIX,
             if (AudioAndHapticFeedbackManager.getInstance().hasVibrator()) Settings.PREF_VIBRATE_ON else null,
             Settings.PREF_SOUND_ON,
-            Settings.PREF_POPUP_ON,
         ),
         advanced = listOf(
+            Settings.PREF_SHOW_EMOJI_KEY,
+            LearningSettings.SYSTEM_LANGUAGES,
+            Settings.PREF_POPUP_ON,
             Settings.PREF_SHOW_HINTS,
             if (hints) Settings.PREF_POPUP_KEYS_HINT_ORDER else null,
             Settings.PREF_POPUP_KEYS_ORDER,
@@ -170,12 +216,12 @@ fun ThemeSection(onClickBack: () -> Unit) {
     SectionScreen(R.string.learning_section_theme, onClickBack,
         main = listOf(
             Settings.PREF_THEME_COLORS,
-            if (dayNight) Settings.PREF_THEME_COLORS_NIGHT else null,
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) Settings.PREF_THEME_DAY_NIGHT else null,
             Settings.PREF_THEME_KEY_BORDERS,
-            LearningSettings.PREF_SETTINGS_MATCH_KEYBOARD,
         ),
         advanced = listOf(
+            if (dayNight) Settings.PREF_THEME_COLORS_NIGHT else null,
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) Settings.PREF_THEME_DAY_NIGHT else null,
+            LearningSettings.PREF_SETTINGS_MATCH_KEYBOARD,
             Settings.PREF_THEME_STYLE,
             Settings.PREF_ICON_STYLE,
             Settings.PREF_ACCENT_SHIFTED_ICON,
@@ -198,17 +244,17 @@ fun CorrectionsSection(onClickBack: () -> Unit) {
     val autocorrect = prefs.getBoolean(Settings.PREF_AUTO_CORRECTION, Defaults.PREF_AUTO_CORRECTION)
     val suggestionsVisible = Settings.readToolbarMode(prefs).let { it == ToolbarMode.SUGGESTION_STRIP || it == ToolbarMode.EXPANDABLE }
     val suggestions = suggestionsVisible && prefs.getBoolean(Settings.PREF_SHOW_SUGGESTIONS, Defaults.PREF_SHOW_SUGGESTIONS)
-    val gesture = JniUtils.sHaveGestureLib && prefs.getBoolean(Settings.PREF_GESTURE_INPUT, Defaults.PREF_GESTURE_INPUT)
+    val gesture = prefs.getBoolean(Settings.PREF_GESTURE_INPUT, Defaults.PREF_GESTURE_INPUT)
     SectionScreen(R.string.learning_section_corrections, onClickBack,
         main = listOf(
             if (suggestionsVisible) Settings.PREF_SHOW_SUGGESTIONS else null,
             Settings.PREF_AUTO_CORRECTION,
             Settings.PREF_AUTO_CAP,
+        ),
+        advanced = listOf(
             Settings.PREF_KEY_USE_DOUBLE_SPACE_PERIOD,
             Settings.PREF_BLOCK_POTENTIALLY_OFFENSIVE,
             SettingsWithoutKey.EDIT_PERSONAL_DICTIONARY,
-        ),
-        advanced = listOf(
             if (autocorrect) Settings.PREF_MORE_AUTO_CORRECTION else null,
             if (autocorrect) Settings.PREF_AUTOCORRECT_SHORTCUTS else null,
             if (autocorrect) Settings.PREF_AUTOCORRECT_CAPITALIZED_SUGGESTION else null,
@@ -240,13 +286,12 @@ fun CorrectionsSection(onClickBack: () -> Unit) {
 @Composable
 fun GlideSection(onClickBack: () -> Unit) {
     val prefs = sectionPrefs()
-    val have = JniUtils.sHaveGestureLib
-    val gesture = have && prefs.getBoolean(Settings.PREF_GESTURE_INPUT, Defaults.PREF_GESTURE_INPUT)
+    val gesture = prefs.getBoolean(Settings.PREF_GESTURE_INPUT, Defaults.PREF_GESTURE_INPUT)
     val floatingPreview = prefs.getBoolean(Settings.PREF_GESTURE_FLOATING_PREVIEW_TEXT, Defaults.PREF_GESTURE_FLOATING_PREVIEW_TEXT)
     val loadLib = if (BuildConfig.BUILD_TYPE != "nouserlib") SettingsWithoutKey.LOAD_GESTURE_LIB else null
     SectionScreen(R.string.learning_section_glide, onClickBack,
-        main = if (have) listOf(Settings.PREF_GESTURE_INPUT) else listOf(loadLib),
-        advanced = if (!have) emptyList() else listOf(
+        main = listOf(Settings.PREF_GESTURE_INPUT),
+        advanced = listOf(
             if (gesture) Settings.PREF_GESTURE_PREVIEW_TRAIL else null,
             if (gesture) Settings.PREF_GESTURE_FLOATING_PREVIEW_TEXT else null,
             if (gesture && floatingPreview) Settings.PREF_GESTURE_FLOATING_PREVIEW_DYNAMIC else null,
@@ -266,9 +311,9 @@ fun EmojiSection(onClickBack: () -> Unit) {
         main = listOf(
             Settings.PREF_SHOW_EMOJI_KEY,
             Settings.PREF_SUGGEST_EMOJIS,
-            Settings.PREF_INLINE_EMOJI_SEARCH,
         ),
         advanced = listOf(
+            Settings.PREF_INLINE_EMOJI_SEARCH,
             Settings.PREF_SHOW_EMOJI_DESCRIPTIONS,
             Settings.PREF_ABC_AFTER_EMOJI,
             if (prefs.getInt(Settings.PREF_EMOJI_MAX_SDK, 0) >= 24) Settings.PREF_EMOJI_SKIN_TONE else null,
@@ -332,13 +377,14 @@ fun AdvancedSection(onClickBack: () -> Unit) {
     SectionScreen(R.string.settings_screen_advanced, onClickBack,
         main = listOf(
             Settings.PREF_ALWAYS_INCOGNITO_MODE,
-            LearningSettings.SECONDARY_LAYOUTS,
             SettingsWithoutKey.BACKUP_RESTORE,
+        ),
+        advanced = listOf(
+            LearningSettings.SECONDARY_LAYOUTS,
             Settings.PREF_ENABLE_HARDWARE_KEYBOARD,
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) Settings.PREF_SHOW_SETUP_WIZARD_ICON else null,
             if (BuildConfig.DEBUG || prefs.getBoolean(helium314.keyboard.latin.settings.DebugSettings.PREF_SHOW_DEBUG_SETTINGS, Defaults.PREF_SHOW_DEBUG_SETTINGS))
                 SettingsWithoutKey.DEBUG_SETTINGS else null,
         ),
-        advanced = emptyList(),
     )
 }
