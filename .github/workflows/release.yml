@@ -30,7 +30,7 @@ jobs:
       - name: Privacy rule (only wordhelper-client may use the network)
         run: ./tools/check-network-usage.sh
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
