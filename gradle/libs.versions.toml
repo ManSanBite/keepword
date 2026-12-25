@@ -1,15 +1,15 @@
 [versions]
 # Checked against developer.android.com and kotlinlang.org on 2026-12-14.
 agp = "9.5.3"                # Android Gradle Plugin (needs Gradle 9.6+, JDK 17+)
-kotlin = "2.4.20"            # Kotlin is built into AGP 9; this pins the Compose compiler and KGP
-composeBom = "2026.09.00"
-coreKtx = "1.17.0"
+kotlin = "2.5.0"            # Kotlin is built into AGP 9; this pins the Compose compiler and KGP
+composeBom = "2026.12.00"
+coreKtx = "1.20.0"
 activityCompose = "1.11.0"
 junit = "4.13.2"
 # Do not raise without checking the AAR: 1.29 and later add the INTERNET permission and a telemetry
 # component to the app that includes them. 1.27.0 has neither.
-onnxruntime = "1.27.0"
-json = "20240303"
+onnxruntime = "1.32.0"
+json = "20261213"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
