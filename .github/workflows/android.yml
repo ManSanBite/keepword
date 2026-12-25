@@ -45,14 +45,14 @@ jobs:
         run: ./tools/check-apk-permissions.sh
 
       - name: Upload keyboard debug APK
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: keyboard-debug
           path: keyboard/app/build/outputs/apk/debug/*.apk
           retention-days: 14
 
       - name: Upload companion app debug APK
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: app-debug
           path: app/build/outputs/apk/debug/*.apk
@@ -60,7 +60,7 @@ jobs:
 
       - name: Upload reports on failure
         if: failure()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: reports
           path: "**/build/reports/"
