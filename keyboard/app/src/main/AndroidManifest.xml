@@ -30,6 +30,24 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
             tools:remove="android:appComponentFactory"
             tools:targetApi="33">
 
+        <!-- learning-keyboard: "Save to Keepword" for text selected or shared in other apps -->
+        <activity android:name="helium314.keyboard.latin.learning.SaveWordActivity"
+                android:label="@string/learning_save_to_app"
+                android:theme="@android:style/Theme.Translucent.NoTitleBar"
+                android:excludeFromRecents="true"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
         <!-- Services -->
         <service android:name="LatinIME"
                 android:label="@string/english_ime_name"

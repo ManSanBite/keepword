@@ -4,7 +4,7 @@
 set -u
 OUT=preview
 mkdir -p "$OUT"
-IME_PKG=helium314.keyboard.debug
+IME_PKG=${IME_PKG:-io.github.mansanbite.keepword.debug}
 IME_ID="$IME_PKG/helium314.keyboard.latin.LatinIME"
 SETTINGS="$IME_PKG/helium314.keyboard.settings.SettingsActivity"
 N=0

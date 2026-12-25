@@ -116,4 +116,54 @@
     <string name="learning_saved_words_add_copied">+ Save copied “%1$s”</string>
     <string name="learning_saved_words_empty">No saved words yet</string>
     <string name="learning_saved_words_delete">Delete %1$s</string>
+    <!-- the explanation's second language, pause, how often -->
+    <string name="learning_explain_other_language">Show in the other language</string>
+    <string name="learning_explain_language">Explanations start in</string>
+    <string name="learning_tool_pause">Pause hints</string>
+    <string name="learning_tool_resume">Resume hints</string>
+    <string name="learning_level_title">Saved-word suggestions</string>
+    <string name="learning_level_normal">Normal</string>
+    <string name="learning_level_less">Less often</string>
+    <string name="learning_level_off">Off</string>
+    <string name="learning_forget_closed">Offer closed suggestions again</string>
+    <string name="learning_forget_closed_done">Done: closed suggestions can come back</string>
+    <string name="learning_learned">learned</string>
+    <!-- Spoken by screen readers. %s is the word. -->
+    <string name="learning_say">Say %s aloud</string>
+    <string name="learning_no_voice">This phone has no English voice installed</string>
+    <!-- Find words to learn -->
+    <string name="learning_browse_title">Find words to learn</string>
+    <string name="learning_browse_search">Search in English or Arabic</string>
+    <string name="learning_browse_save_all">Save all %d</string>
+    <string name="learning_pack_feelings">Feelings</string>
+    <string name="learning_pack_stronger">Stronger words</string>
+    <string name="learning_pack_work">Work and study</string>
+    <string name="learning_pack_formal">Formal emails</string>
+    <string name="learning_pack_everyday">Everyday phrases</string>
+    <string name="learning_pack_people">People</string>
+    <string name="learning_pack_places">Places and things</string>
+    <!-- Your progress -->
+    <string name="learning_progress_title">Your progress</string>
+    <string name="learning_progress_saved">words saved</string>
+    <string name="learning_progress_learned">learned</string>
+    <string name="learning_progress_used_week">used this week</string>
+    <string name="learning_progress_week">Last 7 days</string>
+    <string name="learning_progress_month">Last 30 days</string>
+    <string name="learning_progress_offered">Suggestions shown</string>
+    <string name="learning_progress_used">Used</string>
+    <string name="learning_progress_closed">Closed</string>
+    <string name="learning_progress_explained">Meanings opened</string>
+    <string name="learning_progress_speed">Time to check a message</string>
+    <string name="learning_progress_millis">%d ms</string>
+    <string name="learning_progress_none">No checks yet</string>
+    <string name="learning_progress_note">Only numbers are counted, never what you type. They stay on your phone unless you share them.</string>
+    <string name="learning_progress_share">Share my numbers</string>
+    <string name="learning_progress_share_text">Keepword: %1$d words saved, %2$d learned.\nLast 7 days: %3$d suggestions shown, %4$d used, %5$d closed.\nLast 30 days: %6$d shown, %7$d used, %8$d closed.\nTime to check a message: %9$s ms.</string>
+    <!-- "Save to Keepword" from other apps -->
+    <string name="learning_save_to_app">Save to Keepword</string>
+    <string name="learning_save_select_word">Select one word to save it</string>
+    <string name="learning_save_arabic_note">Kept in your list. Suggestions are for English words.</string>
+    <string name="learning_saved_to_keepword">Saved “%s”</string>
+    <string name="learning_already_saved">Already saved</string>
+    <string name="learning_try_label">Try it here</string>
 </resources>

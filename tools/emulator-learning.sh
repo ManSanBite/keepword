@@ -5,7 +5,7 @@
 set -u
 OUT=learning-test
 mkdir -p "$OUT"
-IME_PKG=helium314.keyboard.debug
+IME_PKG=${IME_PKG:-io.github.mansanbite.keepword.debug}
 IME_ID="$IME_PKG/helium314.keyboard.latin.LatinIME"
 N=0
 

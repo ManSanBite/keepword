@@ -87,6 +87,8 @@ import helium314.keyboard.latin.learning.ToolsPanel
 import helium314.keyboard.latin.learning.QuickSaveCandidate
 import helium314.keyboard.latin.learning.Replacement
 import helium314.keyboard.latin.learning.ReplacementOffer
+import helium314.keyboard.latin.learning.LearningPrefs
+import org.learningkeyboard.words.UsageStats
 
 @SuppressLint("InflateParams")
 class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int) :
@@ -328,6 +330,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     }
 
     private val toolActions = object : ToolsPanelActions {
+        override fun onSuggestionsPaused() = listener.refreshSavedWordOffer()
         override fun onToolKey(code: Int) {
             hideToolsPanel()
             listener.onCodeInput(code, Constants.SUGGESTION_STRIP_COORDINATE, Constants.SUGGESTION_STRIP_COORDINATE, false)
@@ -550,27 +553,62 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
 
     /**
      * One short line in the bar, after a saved word is used or saved. It leaves by itself, or at the
-     * next key press. Tapping it shows [more] (meaning and tone).
+     * next key press. Tapping it shows [more] (meaning and tone). With an Arabic version, a small
+     * button switches between the two languages; the choice is remembered.
      */
-    fun showLearningNote(line: String, more: String = "") {
+    fun showLearningNote(line: String, more: String = "", lineArabic: String = "", moreArabic: String = "") {
         if (line.isBlank()) return
         clear()
         isExternalSuggestionVisible = true
         updateQuickSaveVisibility()
-        val view = TextView(context, null, R.attr.suggestionWordStyle).apply {
-            text = line
-            setTextColor(Settings.getValues().mColors.get(ColorType.SUGGESTED_WORD))
+        val color = Settings.getValues().mColors.get(ColorType.SUGGESTED_WORD)
+        var arabic = lineArabic.isNotBlank() && LearningPrefs.explainArabic(context)
+        var detail = false
+        val text = TextView(context, null, R.attr.suggestionWordStyle).apply {
+            setTextColor(color)
             textSize = 13f
             setSingleLine(false)
             maxLines = 2
             ellipsize = TextUtils.TruncateAt.END
-            gravity = Gravity.CENTER_VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LayoutParams.MATCH_PARENT, 1f)
+        }
+        val language = TextView(context, null, R.attr.suggestionWordStyle).apply {
+            setTextColor(color)
+            textSize = 14f
+            gravity = Gravity.CENTER
+            background = savedWordPill()
+            contentDescription = context.getString(R.string.learning_explain_other_language)
+            layoutParams = LinearLayout.LayoutParams(44.dpToPx(resources), LayoutParams.MATCH_PARENT)
+            isVisible = lineArabic.isNotBlank()
+        }
+        fun show() {
+            val shown = if (arabic) (if (detail) moreArabic else lineArabic) else (if (detail) more else line)
+            text.text = shown
+            text.textDirection = if (arabic) TEXT_DIRECTION_RTL else TEXT_DIRECTION_LTR
+            text.gravity = Gravity.CENTER_VERTICAL or (if (arabic) Gravity.RIGHT else Gravity.LEFT)
+            language.text = if (arabic) "EN" else "ع"
+        }
+        fun stay() {
+            removeCallbacks(hideNoteLater)
+            postDelayed(hideNoteLater, NOTE_MILLIS)
+        }
+        show()
+        if (more.isNotBlank()) text.setOnClickListener {
+            detail = !detail
+            if (detail) UsageStats.get(context).count(UsageStats.Event.EXPLAINED)
+            show()
+            stay()
+        }
+        language.setOnClickListener {
+            arabic = !arabic
+            LearningPrefs.setExplainArabic(context, arabic)
+            show()
+            stay()
+        }
+        val view = LinearLayout(context).apply {
+            addView(text)
+            addView(language)
             layoutParams = LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
-            if (more.isNotBlank()) setOnClickListener {
-                text = if (text.toString() == line) more else line
-                this@SuggestionStripView.removeCallbacks(hideNoteLater)
-                this@SuggestionStripView.postDelayed(hideNoteLater, NOTE_MILLIS)
-            }
             alpha = 0f
             animate().alpha(1f).duration = 250
         }
@@ -616,6 +654,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
                 && (view.tag as? Int)?.let { it < suggestedWords.size && suggestedWords.getInfo(it).isKindOf(SuggestedWordInfo.KIND_TYPED) } != true
         } ?: return
         showOfferLabel(slot, offer)
+        Replacement.shown(context, offer)
         slot.tag = offer
         slot.isEnabled = true
         slot.setTextColor(KeepwordColors.ON_GOLD)
@@ -668,7 +707,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             }
             layoutParams = LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
         }
-        setExternalSuggestionView(row, true) { Replacement.dismiss(offer) }
+        setExternalSuggestionView(row, true) { Replacement.dismiss(context, offer) }
     }
 
     private fun savedWordPill(color: Int = SAVED_WORD_PILL_COLOR) = GradientDrawable().apply {

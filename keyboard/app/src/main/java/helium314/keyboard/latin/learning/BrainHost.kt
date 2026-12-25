@@ -15,6 +15,7 @@ import org.learningkeyboard.learning.brain.JudgeSettings
 import org.learningkeyboard.learning.brain.OrtModel
 import org.learningkeyboard.learning.brain.SpellingList
 import org.learningkeyboard.learning.brain.WordPieces
+import org.learningkeyboard.words.UsageStats
 import java.io.File
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger
@@ -73,7 +74,11 @@ object BrainHost {
         val loaded = load(context) ?: return
         val result = try {
             val started = System.currentTimeMillis()
-            job(loaded, stale).also { Log.d(TAG, "looked in ${System.currentTimeMillis() - started} ms") }
+            job(loaded, stale).also {
+                val took = System.currentTimeMillis() - started
+                Log.d(TAG, "looked in $took ms")
+                if (!stale()) UsageStats.get(context).recordCheckMillis(took) // an abandoned look was cut short
+            }
         } catch (e: Exception) {
             Log.w(TAG, "could not look for a saved word", e)
             return

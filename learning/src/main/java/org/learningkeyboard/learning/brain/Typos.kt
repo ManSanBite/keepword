@@ -117,9 +117,10 @@ object Typos {
 
     /**
      * Is the model sure enough of a spelling to show it? A very likely slip (letters swapped, a vowel or
-     * doubled letter) may score lower. Cut-offs measured in the lab.
+     * doubled letter) may score lower. Cut-offs measured in the lab (judge.json).
      */
-    fun sure(pick: SpellingPick?): Boolean = pick != null && (pick.value >= -8 || (pick.cost <= 0.5 && pick.value >= -12))
+    fun sure(pick: SpellingPick?, bar: Double = -8.0, likelyBar: Double = -12.0): Boolean =
+        pick != null && (pick.value >= bar || (pick.cost <= 0.5 && pick.value >= likelyBar))
 
     /**
      * What correcting one typo would give: swaps on the corrected word itself, and swaps elsewhere that

@@ -77,6 +77,8 @@ fun SectionsHomeScreen(onClickBack: () -> Unit, navigate: (String) -> Unit) {
                     val count = SavedWordStore.get(ctx).snapshot().size
                     row(R.string.learning_tool_saved_words, R.drawable.learning_ic_book, SettingsDestination.SavedWords,
                         stringResource(R.string.learning_saved_words_count, count))
+                    row(R.string.learning_browse_title, R.drawable.learning_ic_add_words, SettingsDestination.BrowseWords)
+                    row(R.string.learning_progress_title, R.drawable.learning_ic_chart, SettingsDestination.Progress)
                 }
                 PreferenceCategory(stringResource(R.string.learning_group_typing))
                 SettingsCard {

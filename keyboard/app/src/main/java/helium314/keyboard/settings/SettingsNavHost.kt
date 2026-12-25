@@ -33,6 +33,8 @@ import helium314.keyboard.settings.screens.AdvancedSection // learning-keyboard
 import helium314.keyboard.settings.screens.KeyboardColoursScreen
 import helium314.keyboard.settings.screens.MainSettingsScreen
 import helium314.keyboard.settings.screens.SavedWordsScreen
+import helium314.keyboard.settings.screens.BrowseWordsScreen
+import helium314.keyboard.settings.screens.ProgressScreen
 import helium314.keyboard.settings.screens.PersonalDictionariesScreen
 import helium314.keyboard.settings.screens.PersonalDictionaryScreen
 import helium314.keyboard.settings.screens.SecondaryLayoutScreen
@@ -76,7 +78,13 @@ fun SettingsNavHost(
             SectionsHomeScreen(onClickBack = ::goBack, navigate = { navController.navigate(it) })
         }
         composable(SettingsDestination.SavedWords) {
-            SavedWordsScreen(onClickBack = ::goBack) // learning-keyboard
+            SavedWordsScreen(onClickBack = ::goBack, onBrowse = { navController.navigate(SettingsDestination.BrowseWords) }) // learning-keyboard
+        }
+        composable(SettingsDestination.BrowseWords) {
+            BrowseWordsScreen(onClickBack = ::goBack) // learning-keyboard
+        }
+        composable(SettingsDestination.Progress) {
+            ProgressScreen(onClickBack = ::goBack) // learning-keyboard
         }
         composable(SettingsDestination.KeyboardColours) {
             KeyboardColoursScreen(onClickBack = ::goBack) // learning-keyboard
@@ -171,6 +179,8 @@ object SettingsDestination {
     const val MoreSettings = "more_settings" // learning-keyboard
     const val SavedWords = "learning_saved_words" // learning-keyboard
     const val KeyboardColours = "learning_colours" // learning-keyboard
+    const val BrowseWords = "learning_browse" // learning-keyboard
+    const val Progress = "learning_progress" // learning-keyboard
     const val Emoji = "learning_emoji" // learning-keyboard
     const val Clipboard = "learning_clipboard" // learning-keyboard
     const val About = "about"

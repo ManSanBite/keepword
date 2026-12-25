@@ -11,15 +11,16 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "helium314.keyboard"
+        applicationId = "io.github.mansanbite.keepword" // learning-keyboard: the app's own ID
         minSdk = 21
         targetSdk = 37
-        versionCode = 4301
-        versionName = "4.3-beta2"
+        versionCode = 4302 // learning-keyboard: kept above HeliBoard's, whose settings upgrades look at it
+        versionName = "1.0"
         ndk {
             abiFilters.clear()
             // learning-keyboard: no 32-bit x86 (old emulators only): the model runtime is large for every processor type
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86_64"))
+            // -Pabis=arm64-v8a,armeabi-v7a builds the smaller download, without the emulator's processor type
+            abiFilters.addAll((project.findProperty("abis") as String?)?.split(",") ?: listOf("armeabi-v7a", "arm64-v8a", "x86_64"))
         }
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
@@ -71,7 +72,7 @@ android {
             }
             variant.outputs.forEach { output ->
                 if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
-                    output.outputFileName = "HeliBoard_${defaultConfig.versionName}-${variant.buildType}.apk"
+                    output.outputFileName = "keepword-${defaultConfig.versionName}-${variant.buildType}.apk"
                 }
             }
         }

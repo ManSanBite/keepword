@@ -16,7 +16,8 @@ class Card(
     val meaning: String,
     val why: String,
     val whyFor: Map<String, String>,       // "tired" → why the saved word is better than it
-    val arabic: String,
+    val arabic: String,                    // the saved word's meaning in Arabic
+    val whyForArabic: Map<String, String>, // the same explanations as whyFor, in Arabic
     triggerRules: List<String>,
     afterRules: List<String>,
     cueWords: List<String>,
@@ -64,6 +65,7 @@ class Card(
                 why = o.optString("why"),
                 whyFor = map(o.optJSONObject("whyFor")),
                 arabic = o.optString("ar"),
+                whyForArabic = map(o.optJSONObject("whyForAr")),
                 triggerRules = strings(o.opt("triggers"), Regex("\n")),
                 afterRules = strings(o.opt("after"), Regex("\n")),
                 cueWords = wordList(o.opt("cues")),

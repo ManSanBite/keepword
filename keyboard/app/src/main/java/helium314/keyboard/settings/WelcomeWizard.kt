@@ -31,6 +31,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -40,6 +41,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -190,6 +192,15 @@ private fun ColumnScope.Steps(
         if (step == 3) {
             Spacer(Modifier.height(14.dp))
             LearningSetupExtraSteps()
+            // somewhere to see the first suggestion right away: "tired" brings "exhausted"
+            var tried by rememberSaveable { mutableStateOf("") }
+            OutlinedTextField(
+                value = tried,
+                onValueChange = { tried = it },
+                label = { Text(stringResource(R.string.learning_try_label)) },
+                placeholder = { Text("I am so tired today") },
+                modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
+            )
         }
     }
     when (step) {

@@ -8,6 +8,7 @@ import helium314.keyboard.latin.DictionaryFacilitator
 import helium314.keyboard.latin.RichInputConnection
 import org.learningkeyboard.learning.QuickSaveRules
 import org.learningkeyboard.learning.brain.Offer
+import org.learningkeyboard.words.UsageStats
 
 /** How much text around the cursor is looked at. */
 private const val SCAN_BEFORE = 400
@@ -30,8 +31,13 @@ private const val PAUSE_IN_WORD_MILLIS = 600L
  * @property cursor where the cursor was in [window]
  * @property explanation why the saved word is better, shown after it is used
  * @property more its meaning and tone, shown if the explanation is tapped
+ * @property explanationArabic [explanation] in Arabic
+ * @property moreArabic [more] in Arabic
  */
-data class ReplacementOffer(val offer: Offer, val window: String, val cursor: Int, val explanation: String, val more: String) {
+data class ReplacementOffer(
+    val offer: Offer, val window: String, val cursor: Int, val explanation: String, val more: String,
+    val explanationArabic: String = "", val moreArabic: String = "",
+) {
     /** The corrected spelling, or null if this is not a typo. */
     val spelling: String? get() = offer.typo
 
@@ -60,6 +66,8 @@ object Replacement {
 
     // offers the user closed with X; forgotten when the text box is empty again
     private val skipped = HashSet<String>()
+    // offers already counted as shown, so a redrawn bar does not count one twice
+    private val counted = HashSet<String>()
 
     // the last question and answer, so that typing on does not make the offer blink
     private var askedFor: String? = null
@@ -76,8 +84,12 @@ object Replacement {
         listener: OfferListener,
     ): ReplacementOffer? {
         // a new message: offers closed with X may come back (checked first, since an empty box shows no suggestions)
-        if (connection.expectedSelectionStart == 0) skipped.clear()
-        if (noLearning || !BrainHost.supported || facilitator.currentLocale.language != "en") return forget()
+        if (connection.expectedSelectionStart == 0) {
+            skipped.clear()
+            counted.clear()
+        }
+        if (noLearning || !BrainHost.supported || facilitator.currentLocale.language != "en"
+            || LearningPrefs.quiet(context)) return forget()
         val store = QuickSave.store(context)
         val saved = store.snapshot()
         if (saved.isEmpty()) return forget()
@@ -89,17 +101,23 @@ object Replacement {
         if (window.isBlank()) return forget()
         val cursor = before.length
 
-        val key = "${store.version}|${skipped.size}|$cursor|$window"
+        val extraSure = if (LearningPrefs.level(context) == LearningPrefs.LEVEL_LESS) LearningPrefs.LESS_EXTRA_SURE else 0.0
+        val key = "${store.version}|${skipped.size}|$extraSure|$cursor|$window"
         if (key == answeredFor) return answer
         if (key != askedFor) {
             askedFor = key
             BrainHost.isKnownWord = { facilitator.getMainDictionaryFrequency(it) >= 0 }
-            val skip = skipped.toSet()
+            // swaps closed twice stay closed, also in later messages
+            val skip = skipped + UsageStats.get(context).muted()
+            val learned = store.learned()
             val inWord = before.lastOrNull()?.let(QuickSaveRules::isWordChar) == true
             BrainHost.ask(context, if (inWord) PAUSE_IN_WORD_MILLIS else PAUSE_AFTER_WORD_MILLIS, { brain, stale ->
-                brain.offers(window, saved, skip, typing = cursor, stale = stale).firstOrNull()?.let { offer ->
-                    ReplacementOffer(offer, window, cursor, offer.swap?.let(brain::explain).orEmpty(), offer.swap?.let(brain::about).orEmpty())
-                }
+                brain.offers(window, saved, skip, typing = cursor, stale = stale, extraSure = extraSure, learned = learned)
+                    .firstOrNull()?.let { offer ->
+                        val swap = offer.swap
+                        ReplacementOffer(offer, window, cursor, swap?.let(brain::explain).orEmpty(), swap?.let(brain::about).orEmpty(),
+                            swap?.let(brain::explainArabic).orEmpty(), swap?.let(brain::aboutArabic).orEmpty())
+                    }
             }) { found ->
                 if (askedFor != key) return@ask // the features were turned off meanwhile
                 answeredFor = key
@@ -122,10 +140,19 @@ object Replacement {
         return null
     }
 
+    /** The offer is on screen. Counted once per message. */
+    fun shown(context: Context, offer: ReplacementOffer) {
+        if (counted.add(offer.offer.key)) UsageStats.get(context).count(UsageStats.Event.OFFERED)
+    }
+
     /** The user closed the review bar: do not offer this again for this message. */
     @JvmStatic
-    fun dismiss(offer: ReplacementOffer) {
+    fun dismiss(context: Context, offer: ReplacementOffer) {
         skipped += offer.offer.key
+        UsageStats.get(context).apply {
+            count(UsageStats.Event.CLOSED)
+            closed(offer.offer.key)
+        }
         forget()
     }
 
@@ -168,6 +195,7 @@ object Replacement {
             connection.setSelection(cursor, cursor)
         }
         connection.endBatchEdit()
+        UsageStats.get(context).count(UsageStats.Event.USED)
         if (swap != null) {
             val store = QuickSave.store(context)
             // count the use against the word the learner saved, which may be another form of the card's word

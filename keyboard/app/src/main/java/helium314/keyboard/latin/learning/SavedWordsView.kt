@@ -6,6 +6,9 @@ import android.annotation.SuppressLint
 import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.drawable.GradientDrawable
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.RelativeSizeSpan
 import android.view.Gravity
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
@@ -68,10 +71,15 @@ class SavedWordsView(context: Context, private val lastTypedWord: () -> String?,
     }
 
     /** The word, with a mark if it is formal or if the library cannot suggest it. */
-    private fun label(word: String): String {
+    private fun label(word: String): CharSequence {
         if (!BrainHost.supported || QuickSaveRules.isArabic(word)) return word
         val card = BrainHost.cardFor(context, word) ?: return context.getString(R.string.learning_saved_words_no_card, word)
-        return if (card.tone == "formal") context.getString(R.string.learning_saved_words_formal, word) else word
+        val first = if (card.tone == "formal") context.getString(R.string.learning_saved_words_formal, word) else word
+        if (card.arabic.isEmpty()) return first
+        // the Arabic meaning on a smaller second line
+        return SpannableString("$first\n${card.arabic}").apply {
+            setSpan(RelativeSizeSpan(0.85f), first.length + 1, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
     }
 
     /** "Why" lines after a swap can be turned off. */
@@ -118,8 +126,9 @@ class SavedWordsView(context: Context, private val lastTypedWord: () -> String?,
         return text.takeIf { it.length <= MAX_COPIED_LENGTH && QuickSaveRules.isWordShaped(it, minLength = 2) }
     }
 
-    private fun text(label: String) = TextView(context).apply {
+    private fun text(label: CharSequence) = TextView(context).apply {
         text = label
+        textDirection = TEXT_DIRECTION_LTR // an Arabic second line stays under its word
         setTextColor(textColor)
         textSize = 16f
         gravity = Gravity.CENTER_VERTICAL

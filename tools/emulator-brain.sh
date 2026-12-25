@@ -5,7 +5,7 @@
 set -u
 OUT=brain-test
 mkdir -p "$OUT"
-IME_PKG=helium314.keyboard.debug
+IME_PKG=${IME_PKG:-io.github.mansanbite.keepword.debug}
 IME_ID="$IME_PKG/helium314.keyboard.latin.LatinIME"
 N=0
 
@@ -127,12 +127,17 @@ adb shell settings put global hide_error_dialogs 1   # a slow emulator's "not re
 adb shell svc power stayon true
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
+adb shell settings put secure show_ime_with_hard_keyboard 1   # Android 16 and newer emulators hide the keyboard otherwise
 adb shell settings put system screen_off_timeout 1800000
 pip3 install --quiet pillow 2>/dev/null || true
 sleep 45   # let the freshly booted system settle
 
-adb install -r -g keyboard/app/build/outputs/apk/debug/*.apk || { say "keyboard APK did not install"; exit 1; }
+KEYBOARD_APK=${KEYBOARD_APK:-$(ls keyboard/app/build/outputs/apk/debug/*.apk)}
+adb install -r -g "$KEYBOARD_APK" || { say "keyboard APK did not install"; exit 1; }
 adb install -r -g app/build/outputs/apk/debug/*.apk || { say "app APK did not install"; exit 1; }
+# the welcome screen of a fresh install, before the keyboard is switched on
+adb shell monkey -p "$IME_PKG" -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 12; shot welcome
+adb shell input keyevent KEYCODE_HOME
 adb shell ime enable "$IME_ID"
 adb shell ime set "$IME_ID"
 adb logcat -G 16M
@@ -220,6 +225,64 @@ adb shell am start -n org.learningkeyboard.app/.MainActivity --ez password true 
 adb shell input tap "$fx" "$fy"; sleep 4
 type_text "i am so tired"; sleep 3; shot password-box
 if tap_yellow offer || tap_yellow save; then say "PASSWORD: FAILED, something was offered"; else say "PASSWORD: nothing offered in the password box"; fi
+
+adb shell am force-stop org.learningkeyboard.app
+adb shell monkey -p org.learningkeyboard.app -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 6
+adb shell input tap "$fx" "$fy"; sleep 4
+
+# explanations back on for the Arabic check
+page learning_saved_words; ui_tap "Explain after a swap" || say "could not switch explanations back on"
+adb shell input keyevent KEYCODE_HOME; sleep 2
+adb shell monkey -p org.learningkeyboard.app -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 6
+adb shell input tap "$fx" "$fy"; sleep 4
+
+# the explanation in English, then in Arabic with the button at the end of the bar
+clear_field; type_text "i was so hungry"; sleep 3
+if tap_yellow offer && tap_yellow confirm; then
+  sleep 1; shot why-english
+  adb shell input tap 1022 1565; sleep 1; shot why-arabic
+  say "ARABIC WHY: screenshots why-english and why-arabic"
+else
+  say "ARABIC WHY: nothing was offered"
+fi
+
+# pause from the tools panel: nothing is offered; resume brings it back
+adb shell input tap 65 1565; sleep 1; adb shell input tap 65 1565; sleep 2
+ui_tap "More" && ui_tap "Pause hints" && shot paused-panel
+adb shell input tap 65 1565; sleep 1; adb shell input tap "$fx" "$fy"; sleep 2
+clear_field; type_text "i am so tired today"; sleep 3; shot paused-typing
+if tap_yellow offer; then say "PAUSE: FAILED, something was offered while paused"; else say "PAUSE: nothing offered while paused"; fi
+adb shell input tap 65 1565; sleep 1; adb shell input tap 65 1565; sleep 2
+ui_tap "More" && ui_tap "Resume hints"
+adb shell input tap 65 1565; sleep 1; adb shell input tap "$fx" "$fy"; sleep 2
+try resumed "i am so tired"
+
+# the app's new pages
+adb shell input keyevent KEYCODE_HOME; sleep 2
+page learning_browse; shot find-words
+ui_tap "Stronger words" && shot find-words-stronger
+ui_tap "+" && shot find-words-added
+page learning_progress; shot progress
+adb shell input swipe 540 1900 540 600 300; sleep 2; shot progress-lower
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/.ui.xml"
+say "PROGRESS page text: $(grep -o 'text="[^"]*"' "$OUT/.ui.xml" | sed 's/text=//' | tr '\n' ' ' | cut -c1-400)"
+
+# "Save to Keepword" from another app's selected text
+adb shell am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT reluctant -n "$IME_PKG/helium314.keyboard.latin.learning.SaveWordActivity" >/dev/null
+sleep 6; shot save-from-app
+ui_tap "Add" && say "SAVE FROM APP: saved reluctant"
+page learning_saved_words; shot saved-after-share
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+if adb shell cat /sdcard/ui.xml | grep -q 'text="reluctant"'; then say "SAVE FROM APP: reluctant is in the list"; else say "SAVE FROM APP: FAILED, not in the list"; fi
+
+# the app in Arabic (Android 13 and newer choose a language per app)
+adb shell cmd locale set-app-locales "$IME_PKG" --locales ar
+sleep 3
+page learning_saved_words; shot arabic-saved-words
+page learning_progress; shot arabic-progress
+page settings; shot arabic-settings
+adb shell cmd locale set-app-locales "$IME_PKG" --locales en
+adb shell input keyevent KEYCODE_HOME; sleep 2
 
 adb shell dumpsys meminfo "$IME_PKG" > "$OUT/memory.txt" 2>/dev/null
 say "keyboard memory: $(grep -m1 -E 'TOTAL( PSS)?' "$OUT/memory.txt" | tr -s ' ')"

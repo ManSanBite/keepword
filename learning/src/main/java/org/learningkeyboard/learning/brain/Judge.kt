@@ -65,10 +65,14 @@ class JudgeSettings(
     private val spread: DoubleArray,
     private val weights: DoubleArray,
     val threshold: Double,
+    /** How well a spelling fix must fit to be shown; a very likely slip may score lower. */
+    val typoBar: Double = -8.0,
+    val likelyTypoBar: Double = -12.0,
 ) {
-    fun probability(signals: Map<String, Double>): Double {
+    /** [signal] is only asked for the signals this formula uses, so the others cost nothing. */
+    fun probability(signal: (String) -> Double): Double {
         var z = weights[0]
-        names.forEachIndexed { i, n -> z += weights[i + 1] * (signals.getValue(n) - mean[i]) / spread[i] }
+        names.forEachIndexed { i, n -> z += weights[i + 1] * (signal(n) - mean[i]) / spread[i] }
         return 1 / (1 + exp(-z))
     }
 
@@ -77,7 +81,8 @@ class JudgeSettings(
             val o = JSONObject(json)
             fun numbers(key: String) = o.getJSONArray(key).let { a -> DoubleArray(a.length()) { a.getDouble(it) } }
             val names = o.getJSONArray("names").let { a -> List(a.length()) { a.getString(it) } }
-            return JudgeSettings(names, numbers("mu"), numbers("sd"), numbers("w"), o.getDouble("threshold"))
+            return JudgeSettings(names, numbers("mu"), numbers("sd"), numbers("w"), o.getDouble("threshold"),
+                o.optDouble("typoBar", -8.0), o.optDouble("likelyTypoBar", -12.0))
         }
     }
 }
@@ -92,6 +97,9 @@ class Judge(
     private val settings: JudgeSettings,
 ) {
     val threshold: Double get() = settings.threshold
+
+    /** Is the model sure enough of a spelling to show it? */
+    fun sureSpelling(pick: SpellingPick?): Boolean = Typos.sure(pick, settings.typoBar, settings.likelyTypoBar)
 
     // the same sentence is asked about again on every key press, so answers are remembered
     private val fits = object : LinkedHashMap<String, Double>(64, 0.75f, true) {
@@ -145,14 +153,18 @@ class Judge(
         val old = text.substring(start, end)
         val new = insert.trim()
         return verdicts.getOrPut("$left\u0001$new\u0001$old\u0001$right") {
-            val before = fit(left, old, right)
-            val p = 1 / (1 + exp(-sideBySide(left, old, new, right)))
-            settings.probability(mapOf(
-                "judge" to ln((p + 1e-6) / (1 - p + 1e-6)),
-                "word" to fit(left, new, right) - before,
-                "rarity" to rarity(new) - rarity(old),
-                "old" to before,
-            ))
+            settings.probability { signal ->
+                when (signal) {
+                    "judge" -> {
+                        val p = 1 / (1 + exp(-sideBySide(left, old, new, right)))
+                        ln((p + 1e-6) / (1 - p + 1e-6))
+                    }
+                    "word" -> fit(left, new, right) - fit(left, old, right)
+                    "rarity" -> rarity(new) - rarity(old)
+                    "old" -> fit(left, old, right)
+                    else -> error("unknown signal $signal")
+                }
+            }
         }
     }
 

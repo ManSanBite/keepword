@@ -32,12 +32,20 @@ class SavedWordStore private constructor(context: Context) {
     /** The saved words (lowercase). Fast, safe on the UI thread. */
     fun snapshot(): Set<String> = keys
 
+    @Volatile private var learnedKeys: Set<String> = emptySet()
+
+    /** The words used often enough to count as learned. Fast, safe on the UI thread. */
+    fun learned(): Set<String> = learnedKeys
+
     private val lock = Any()
 
     init {
         io.execute {
-            val loaded = loadKeys()
-            synchronized(lock) { keys = keys + loaded } // keep words added while loading
+            val (loaded, learned) = loadKeys()
+            synchronized(lock) {
+                learnedKeys = learnedKeys + learned
+                keys = keys + loaded // keep words added while loading
+            }
         }
     }
 
@@ -84,6 +92,7 @@ class SavedWordStore private constructor(context: Context) {
         val k = key(word)
         synchronized(lock) {
             if (k !in keys) return false
+            learnedKeys = learnedKeys - k
             keys = keys - k
         }
         io.execute { helper.writableDatabase.delete(TABLE, "$COL_TEXT = ?", arrayOf(k)) }
@@ -102,15 +111,29 @@ class SavedWordStore private constructor(context: Context) {
                     "WHERE $COL_TEXT = ?",
                 arrayOf(k)
             )
+            if (k !in learnedKeys && statusOf(k) == Status.LEARNED.name) synchronized(lock) {
+                learnedKeys = learnedKeys + k
+                version++
+            }
         }
     }
 
-    private fun loadKeys(): Set<String> {
-        val set = HashSet<String>()
-        helper.readableDatabase.query(TABLE, arrayOf(COL_TEXT), null, null, null, null, null).use { c ->
-            while (c.moveToNext()) set += c.getString(0)
+    private fun statusOf(k: String): String? =
+        helper.readableDatabase.query(TABLE, arrayOf(COL_STATUS), "$COL_TEXT = ?", arrayOf(k), null, null, null).use { c ->
+            if (c.moveToFirst()) c.getString(0) else null
         }
-        return set
+
+    /** All saved words, and those among them that are learned. */
+    private fun loadKeys(): Pair<Set<String>, Set<String>> {
+        val all = HashSet<String>()
+        val learned = HashSet<String>()
+        helper.readableDatabase.query(TABLE, arrayOf(COL_TEXT, COL_STATUS), null, null, null, null, null).use { c ->
+            while (c.moveToNext()) {
+                all += c.getString(0)
+                if (c.getString(1) == Status.LEARNED.name) learned += c.getString(0)
+            }
+        }
+        return all to learned
     }
 
     private class Helper(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, DB_VERSION) {

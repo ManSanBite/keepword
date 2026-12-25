@@ -32,6 +32,8 @@ interface ToolsPanelActions {
     fun onResizeKeyboard()
     /** Opens a page of the app (a [helium314.keyboard.settings.SettingsDestination]). */
     fun onOpenPage(page: String)
+    /** Saved-word suggestions were paused or started again. */
+    fun onSuggestionsPaused()
 }
 
 /** A card: [icon] is a [KeyboardIconsSet] name or one of our drawables. */
@@ -92,7 +94,14 @@ class ToolsPanel(context: Context, private val lastTypedWord: () -> String?, int
         val toggle = Tile(if (more) R.string.learning_tool_less else R.string.learning_tool_more, drawable = R.drawable.learning_ic_more) {
             showTiles(!more)
         }
-        val tiles = (if (more) mainTiles + moreTiles else mainTiles).filter { it.show() } + toggle
+        val paused = LearningPrefs.paused(context)
+        val pause = Tile(if (paused) R.string.learning_tool_resume else R.string.learning_tool_pause,
+            drawable = if (paused) R.drawable.learning_ic_play else R.drawable.learning_ic_pause) {
+            LearningPrefs.setPaused(context, !paused)
+            actions.onSuggestionsPaused()
+            showTiles(more)
+        }
+        val tiles = (if (more) mainTiles + pause + moreTiles else mainTiles).filter { it.show() } + toggle
         tiles.chunked(COLUMNS).forEach { line ->
             val row = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
             line.forEach { row.addView(tileView(it), LinearLayout.LayoutParams(0, 68.dpToPx(resources), 1f).apply { setMargins(gap, gap, gap, gap) }) }

@@ -1431,7 +1431,8 @@ public class LatinIME extends InputMethodService implements
         }
         removeExternalSuggestions();
         if (changed && useSavedWord && KtxKt.prefs(this).getBoolean(Replacement.PREF_SHOW_EXPLANATIONS, true))
-            mSuggestionStripView.showLearningNote(offer.getExplanation(), offer.getMore());
+            mSuggestionStripView.showLearningNote(offer.getExplanation(), offer.getMore(),
+                    offer.getExplanationArabic(), offer.getMoreArabic());
     }
 
     // learning-keyboard: the word right before the cursor, for the saved words page
