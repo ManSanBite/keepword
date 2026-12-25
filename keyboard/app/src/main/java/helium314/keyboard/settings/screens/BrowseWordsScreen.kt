@@ -146,7 +146,7 @@ fun BrowseWordsScreen(onClickBack: () -> Unit) {
                                     Text("  ${card.arabic}", style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content),
                                         color = MaterialTheme.colorScheme.primary, maxLines = 1)
                                 }
-                                Text(card.meaning, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(english(card.meaning), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             IconButton(onClick = { Speaker.say(ctx, word) }) {
                                 Icon(painterResource(R.drawable.learning_ic_speak), stringResource(R.string.learning_say, word))

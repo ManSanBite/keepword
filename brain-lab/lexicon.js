@@ -1,0 +1,200 @@
+/*
+ * Starter learning dictionary: 16 words an Arabic speaker learning English might save.
+ * Card fields:
+ *   word, pos (verb | adj | noun | adv), tone (casual | neutral | formal)
+ *   meaning, ar (Arabic gloss), why (the explanation shown on tap)
+ *   triggers   lines: what the user types that this word can replace (see engine.js "rule syntax")
+ *   after      lines: words that often come right before it (suggested as the next word)
+ *   cues       words that show the topic fits (each one raises the score)
+ *   intense    true for strong words: absorbs "so/very/really", and is blocked after "not"
+ *   blockBefore / blockAfter / blockCues / blockAtStart: when it must not be suggested
+ */
+(function (root) {
+  const CARDS = [
+    {
+      id: 'exhaust', word: 'exhaust', pos: 'verb', tone: 'neutral', intense: true,
+      meaning: 'exhausted: extremely tired · exhaust: to make someone extremely tired',
+      ar: 'مُنهَك = متعب جدًا · يُرهِق',
+      why: '“Exhausted” means extremely tired. It is stronger than “tired”, so it doesn’t need “so” or “very”.',
+      triggers: ['tired -> pp', 'worn out -> pp', 'tired out -> pp', 'knackered -> pp', 'tiring -> ing', '~tire'],
+      after: ['completely -> pp', 'absolutely -> pp', 'utterly -> pp', 'physically -> pp', 'mentally -> pp'],
+      cues: 'work shift gym workout run marathon sleep night day week study exam trip travel flight hours long meeting kids training',
+    },
+    {
+      id: 'delighted', word: 'delighted', pos: 'adj', tone: 'neutral', intense: true, blockAtStart: true,
+      meaning: 'very pleased and happy, especially about news or an event',
+      ar: 'مسرور جدًا / مبتهج',
+      why: '“Delighted” means very happy, especially about news or an invitation. It sounds warmer and more grown-up than “really happy”.',
+      triggers: ['happy @0.55', 'glad @0.55', 'pleased @0.55'],
+      after: ['absolutely', 'truly'],
+      cues: 'news hear invite invitation offer meet see gift accept announce congratulations help join',
+      blockAfter: 'birthday new eid anniversary hour holidays ending',
+    },
+    {
+      id: 'postpone', word: 'postpone', pos: 'verb', tone: 'neutral',
+      meaning: 'to move an event or plan to a later time',
+      ar: 'يؤجّل',
+      why: '“Postpone” means moving a plan to a later time. “Put off” is the casual version; “postpone” is clearer for meetings and events.',
+      triggers: ['~put off', '~push back @0.5'],
+      cues: 'meeting appointment trip exam wedding event party call launch interview until till tomorrow week month later date monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december',
+      blockAfter: 'by against on',
+    },
+    {
+      id: 'reluctant', word: 'reluctant', pos: 'adj', tone: 'neutral',
+      meaning: 'not wanting to do something, and so slow to do it',
+      ar: 'متردّد / غير راغب',
+      why: '“Reluctant” means you don’t really want to do something. One word instead of “not willing”.',
+      triggers: ['unwilling', 'not willing', 'hesitant @0.5'],
+      after: ['slightly', 'a bit', 'rather'],
+      cues: 'agree sign accept admit join change commit share risk decision help',
+    },
+    {
+      id: 'hilarious', word: 'hilarious', pos: 'adj', tone: 'neutral', intense: true,
+      meaning: 'extremely funny',
+      ar: 'مضحك جدًا',
+      why: '“Hilarious” means extremely funny. Use it when something really made you laugh.',
+      triggers: ['funny @0.4'],
+      after: ['absolutely'],
+      cues: 'video joke movie film show meme story lol haha lmao prank comedian episode clip',
+    },
+    {
+      id: 'crucial', word: 'crucial', pos: 'adj', tone: 'neutral', intense: true,
+      meaning: 'extremely important; everything else depends on it',
+      ar: 'بالغ الأهمية / حاسم',
+      why: '“Crucial” means extremely important: something everything else depends on.',
+      triggers: ['important @0.45', 'essential @0.5', 'vital @0.5'],
+      after: ['absolutely'],
+      cues: 'decision deadline exam step role meeting part moment factor interview test project information point',
+    },
+    {
+      id: 'eager', word: 'eager', pos: 'adj', tone: 'neutral',
+      meaning: 'wanting very much to do something',
+      ar: 'متلهّف / متشوّق',
+      why: '“Eager to” means you really want to do something soon. It replaces “excited to” and puts the focus on wanting to start.',
+      triggers: ['excited to => eager to', 'keen to @0.5 => eager to'],
+      cues: 'start see meet learn join begin hear help try know',
+    },
+    {
+      id: 'purchase', word: 'purchase', pos: 'verb', tone: 'formal',
+      meaning: 'to buy (formal)',
+      ar: 'يشتري (أسلوب رسمي)',
+      why: '“Purchase” is the formal word for “buy”. Use it in emails, orders and official messages, not with friends.',
+      triggers: ['~buy'],
+      cues: 'order invoice tickets licence license laptops equipment property online company item shares insurance',
+    },
+    {
+      id: 'enormous', word: 'enormous', pos: 'adj', tone: 'neutral', intense: true,
+      meaning: 'extremely big',
+      ar: 'ضخم / هائل',
+      why: '“Enormous” means extremely big. It works for size and amounts: an enormous meal, an enormous mistake.',
+      triggers: ['huge', 'massive @0.5', 'big @0.4', 'giant @0.4'],
+      cues: 'house meal mistake queue line crowd difference amount building room bill portion wave task pressure',
+      blockAfter: 'deal brother sister fan',
+    },
+    {
+      id: 'furious', word: 'furious', pos: 'adj', tone: 'neutral', intense: true,
+      meaning: 'extremely angry',
+      ar: 'غاضب جدًا / مستشيط غضبًا',
+      why: '“Furious” means extremely angry. Use it when “angry” isn’t strong enough.',
+      triggers: ['angry @0.5', 'mad @0.4'],
+      after: ['absolutely'],
+      cues: 'shout shouted yelled argument fight boss lied late broke ruined insulted',
+    },
+    {
+      id: 'reckon', word: 'reckon', pos: 'verb', tone: 'casual',
+      meaning: 'to think or guess (informal)',
+      ar: 'أظنّ (عامية)',
+      why: '“Reckon” is a casual way to say “think” when you give an opinion or a guess (“I reckon it’ll rain”). Don’t use it in formal emails.',
+      triggers: ['~think [base,s]'],
+      cues: 'rain win late probably maybe game match weather',
+      blockBefore: 'me to',
+      blockAfter: 'about of through over twice abt bout for later again before hard carefully back',
+    },
+    {
+      id: 'brief', word: 'brief', pos: 'adj', tone: 'neutral',
+      meaning: 'lasting only a short time',
+      ar: 'قصير (في الوقت) / موجز',
+      why: '“Brief” means short in time. Use it for meetings, calls and messages, not for height or hair.',
+      triggers: ['short @0.45', 'quick @0.45'],
+      cues: 'meeting call chat summary visit break pause update talk message note introduction stay conversation',
+      blockAfter: 'hair legs sleeves of cut term',
+      blockCues: 'hair height tall legs dress skirt sleeves',
+    },
+    {
+      id: 'gorgeous', word: 'gorgeous', pos: 'adj', tone: 'neutral', intense: true,
+      meaning: 'extremely beautiful',
+      ar: 'رائع الجمال / خلّاب',
+      why: '“Gorgeous” means extremely beautiful. Friendly and expressive: great for photos, places, outfits and weather.',
+      triggers: ['beautiful @0.45', 'lovely @0.45', 'pretty @0.4'],
+      cues: 'view dress weather day photo picture sunset beach house place wedding baby flowers garden outfit',
+      blockAfter: 'good bad much sure well hard cool easy nice big quick fast soon late',
+    },
+    {
+      id: 'overwhelm', word: 'overwhelm', pos: 'verb', tone: 'neutral', intense: true,
+      meaning: 'overwhelmed: feeling there is too much to cope with',
+      ar: 'مُثقَل / غارق (في الضغط)',
+      why: '“Overwhelmed” means there is so much happening that you can’t cope. It names the feeling more exactly than “stressed out”.',
+      triggers: ['stressed out -> pp', 'stressed -> pp @0.45', 'swamped -> pp'],
+      after: ['completely -> pp', 'totally -> pp', 'a bit -> pp'],
+      cues: 'work exams emails deadlines assignments tasks everything news kids much',
+    },
+    {
+      id: 'nevertheless', word: 'nevertheless', pos: 'adv', tone: 'neutral',
+      meaning: 'despite that; even so',
+      ar: 'ومع ذلك',
+      why: '“Nevertheless” means “even so / despite that”. It links two contrasting ideas and sounds more polished in writing.',
+      triggers: ['even so @0.65'],
+    },
+    {
+      id: 'figure-out', word: 'figure out', pos: 'verb', tone: 'neutral',
+      meaning: 'to find the answer or understand something after thinking',
+      ar: 'يكتشف / يجد الحل',
+      why: '“Figure out” means finding the answer after thinking about it. Very common in everyday English. With “it” or “them”, the pronoun goes in the middle: “figure it out”.',
+      triggers: ['~solve @0.5', '~work out @0.45'],
+      cues: 'problem how why bug issue puzzle way answer code question math homework',
+      blockCues: 'gym exercise workout fitness',
+    },
+  ];
+
+  // Test cases: "|" marks the cursor (end of text if absent). expect = word shown in the bar, or null.
+  const TESTS = [
+    { text: "Long shift at work today and I'm so tired", expect: 'exhausted', result: "Long shift at work today and I'm exhausted", note: 'Absorbs “so”, uses the -ed form' },
+    { text: 'This week has been really tiring', expect: 'exhausting', result: 'This week has been exhausting', note: 'tiring → exhausting' },
+    { text: 'Long meetings tire| me', expect: 'exhaust', result: 'Long meetings exhaust me', note: 'Verb in the middle of a sentence' },
+    { text: 'I need a new tire', expect: null, note: '“tire” is a noun here' },
+    { text: "Honestly I'm not tired", expect: null, note: '“not exhausted” means something else' },
+    { text: 'After the marathon I was completely ', expect: 'exhausted', result: 'After the marathon I was completely exhausted ', note: 'Next-word suggestion from a collocation' },
+    { text: 'Happy', expect: null, note: 'Could be “Happy birthday”' },
+    { text: 'We are so happy| to hear the news', expect: 'delighted', result: 'We are delighted to hear the news' },
+    { text: 'lol that video was so funny', expect: 'hilarious' },
+    { text: "That's funny", expect: null, note: 'Weak trigger without context' },
+    { text: 'Can we put off| the meeting until Monday?', expect: 'postpone', result: 'Can we postpone the meeting until Monday?' },
+    { text: 'I was put off| by the smell', expect: null, note: '“put off by” means disgusted' },
+    { text: 'Dear Sir, I would like to buy', expect: 'purchase', note: 'Formal word in a formal message' },
+    { text: 'gonna buy| snacks lol', expect: null, note: 'Formal word in a casual chat' },
+    { text: 'That was a big| mistake', expect: 'enormous', result: 'That was an enormous mistake', note: 'a → an' },
+    { text: "He's my big| brother", expect: null },
+    { text: "hey I think| it'll rain later", expect: 'reckon', result: "hey I reckon it'll rain later" },
+    { text: 'Dear Mr Ali, I think| the proposal is strong', expect: null, note: 'Casual word in a formal email' },
+    { text: 'Let me think', expect: null },
+    { text: "I'm thinking| about it", expect: null, note: 'Only “think/thinks” can become “reckon”' },
+    { text: 'The meeting was short', expect: 'brief', result: 'The meeting was brief' },
+    { text: 'She has short| hair', expect: null },
+    { text: 'What a beautiful| view', expect: 'gorgeous', result: 'What a gorgeous view' },
+    { text: "I'm so stressed out| with exams", expect: 'overwhelmed', result: "I'm overwhelmed with exams" },
+    { text: 'The results were weak. Even so|, we continued', expect: 'Nevertheless', result: 'The results were weak. Nevertheless, we continued', note: 'Keeps the capital letter' },
+    { text: "I can't solve| this bug", expect: 'figure out', result: "I can't figure out this bug" },
+    { text: 'She solved| it in five minutes', expect: 'figured out', result: 'She figured it out in five minutes', note: 'Pronoun goes in the middle' },
+    { text: 'I work out| every morning at the gym', expect: null, note: 'Exercise, not solving' },
+    { text: "I'm exhausted and my legs are so tired", expect: null, note: 'Already used it once' },
+    { text: "I'm so excited to| start my new job", expect: 'eager to', result: "I'm so eager to start my new job" },
+    { text: 'This step is very important', expect: 'crucial', result: 'This step is crucial' },
+    { text: 'she was not willing| to sign', expect: 'reluctant', result: 'she was reluctant to sign' },
+    { text: 'He was so angry', expect: 'furious', result: 'He was furious' },
+    { text: 'They pushed back| the launch to May', expect: 'postponed', result: 'They postponed the launch to May' },
+  ];
+
+  const api = { CARDS, TESTS };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.KeepwordLexicon = api;
+})(typeof self !== 'undefined' ? self : this);

@@ -1,0 +1,7 @@
+# built by factory/build_library.js; the app ships its copy in learning/src/main/assets/brain
+library/library.json
+library/report.txt
+__pycache__/
+fit/out/
+fit/*.npz
+fit/judge.json

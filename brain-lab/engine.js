@@ -1,4 +1,3 @@
-// Copied from the model lab (engine.js): the word rules, the same ones the app uses in Kotlin.
 /*
  * Keepword suggestion engine
  * --------------------------
@@ -579,7 +578,7 @@
    * A very likely slip (two letters swapped, a vowel or doubled letter) may score lower: in an open
    * sentence ("The ___ was short") even the right word has a low score. Cut-offs measured, see README.
    */
-  const sureSpelling = (pick) => !!pick && (pick.value >= -8 || (pick.cost <= 0.5 && pick.value >= -12));
+  const sureSpelling = (pick, bar = -8, likelyBar = -12) => !!pick && (pick.value >= bar || (pick.cost <= 0.5 && pick.value >= likelyBar));
 
   /**
    * What correcting one typo would give: swaps on the corrected word itself, and swaps elsewhere

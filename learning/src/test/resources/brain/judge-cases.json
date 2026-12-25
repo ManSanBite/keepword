@@ -4,55 +4,55 @@
   "start": 5,
   "end": 13,
   "insert": "exhausted",
-  "score": 0.9583
+  "score": 0.9508
  },
  {
   "m": "I am tired of having the same argument with you.",
   "start": 5,
   "end": 10,
   "insert": "exhausted",
-  "score": 0.3365
+  "score": 0.6266
  },
  {
   "m": "I am so hungry, what is for dinner?",
   "start": 5,
   "end": 14,
   "insert": "starving",
-  "score": 0.9852
+  "score": 0.9609
  },
  {
   "m": "The meeting was short and useful.",
   "start": 16,
   "end": 21,
   "insert": "brief",
-  "score": 0.8462
+  "score": 0.8151
  },
  {
   "m": "My hair is short now.",
   "start": 11,
   "end": 16,
   "insert": "brief",
-  "score": 0.3013
+  "score": 0.5387
  },
  {
   "m": "I can't put up with this noise.",
   "start": 8,
   "end": 19,
   "insert": "tolerate",
-  "score": 0.9421
+  "score": 0.927
  },
  {
   "m": "Please send in the form by Friday.",
   "start": 7,
   "end": 14,
   "insert": "submit",
-  "score": 0.9485
+  "score": 0.8398
  },
  {
   "m": "can a girl talk to me lol",
   "start": 11,
   "end": 15,
   "insert": "chat",
-  "score": 0.2066
+  "score": 0.383
  }
 ]

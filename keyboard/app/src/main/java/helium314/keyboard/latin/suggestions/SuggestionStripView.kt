@@ -573,10 +573,11 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             layoutParams = LinearLayout.LayoutParams(0, LayoutParams.MATCH_PARENT, 1f)
         }
         val language = TextView(context, null, R.attr.suggestionWordStyle).apply {
-            setTextColor(color)
-            textSize = 14f
+            setTextColor(Settings.getValues().mColors.get(ColorType.ACTION_KEY_BACKGROUND))
+            textSize = 16f
+            typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
-            background = savedWordPill()
+            background = savedWordPill(Settings.getValues().mColors.get(ColorType.KEY_BACKGROUND))
             contentDescription = context.getString(R.string.learning_explain_other_language)
             layoutParams = LinearLayout.LayoutParams(44.dpToPx(resources), LayoutParams.MATCH_PARENT)
             isVisible = lineArabic.isNotBlank()

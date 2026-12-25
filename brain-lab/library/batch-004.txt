@@ -1,0 +1,235 @@
+# Batch 004: verbs. Format: word|kind|replaces (;)|meaning|test sentence
+accomplish|v|~get done @0.45|to finish something successfully|We can get this done by Friday.
+adapt|v|~get used to => adapt to|to change to suit new conditions|It takes time to get used to a new city.
+adjust|v|~change slightly|to change something a little|Can you change slightly the settings?
+admit|v|~own up @0.5|to say something is true, often a mistake|He finally decided to own up.
+advise|vf|~tell to => advise to @0.3|to say what someone should do|Doctors advise people to sleep well.
+allocate|vf|~set aside|to give for a special use|We should set aside money for repairs.
+alter|vf|~change @0.35|to make different|We cannot change the date now.
+analyse|v|~break down @0.35|to study carefully|We need to break down the results.
+announce|v|~make known @0.45;~tell everyone|to say officially or publicly|They will tell everyone the news tomorrow.
+approve|v|~sign off on|to accept officially|The boss has to sign off on the budget.
+argue|v|~quarrel|to disagree angrily|My sisters quarrel every day.
+arise|vf|~come up @0.45|to happen or appear|Problems may come up during the project.
+ascertain|vf|~find out @0.3|to discover the truth|We need to find out the cause.
+assemble|v|~put together|to join parts|It took an hour to put together the table.
+astonish|v|~really surprise|to surprise very much|Her results really surprise everyone.
+attain|vf|~reach @0.3|to reach after effort|He worked hard to reach that level.
+attempt|vf|~try to => attempt to|to try to do something|We will try to fix it today.
+authorise|vf|~give permission|to give official permission|Only a manager can give permission for this.
+ban|v|~forbid|to officially stop|The school may forbid phones.
+bargain|v|~haggle|to discuss a lower price|You can haggle in the market.
+bewilder|v|~confuse @0.4|to confuse completely|These instructions confuse me.
+broaden|v|~widen|to make wider|Travel helps to widen your mind.
+cease|vf|~stop @0.3|to stop completely|The factory will stop production.
+collapse|v|~fall down|to fall suddenly|The old wall might fall down.
+collide|v|~crash into @0.45 => collide with|to hit each other|Two cars almost crash into each other.
+commend|vf|~praise|to praise officially|I want to praise your effort.
+compensate|vf|~make up for => compensate for|to pay or balance for a loss|Nothing can make up for lost time.
+compile|vf|~put together @0.35|to collect into one list or book|I will put together a list of names.
+comply|vf|~go along with => comply with|to obey a rule|All staff must go along with the rules.
+comprehend|vf|~understand @0.3|to understand fully|It is hard to understand his theory.
+conceal|vf|~hide|to keep out of sight|He tried to hide the truth.
+concede|vf|~give in @0.4|to admit defeat or a point|In the end he had to give in.
+conclude|v|~wrap up @0.45|to end|Let's wrap up the meeting.
+condemn|v|~speak out against|to say something is very wrong|Leaders should speak out against violence.
+confess|v|~admit @0.3|to say you did something wrong|He will admit that he took the money.
+confine|vf|~limit @0.3|to keep within limits|Please limit your answer to one page.
+confirm|v|~make certain|to say something is definitely true|I will call to make certain.
+confront|v|~face up to|to deal directly with|You have to face up to your fears.
+conserve|vf|~save @0.3|to protect from waste|We must save water.
+consult|vf|~talk to @0.3|to ask for advice|You should talk to a lawyer.
+consume|vf|~use up;~eat @0.3|to use, eat or drink|Old machines use up more energy.
+contemplate|vf|~think about @0.35|to think deeply|I sometimes think about moving abroad.
+contribute|v|~chip in|to give money or help|Everyone should chip in for the gift.
+cooperate|v|~help each other|to work together|The two teams must help each other.
+corrupt|v|~spoil @0.35|to make bad or damaged|Money can spoil people.
+crave|v|really want to eat => crave;really want some => crave some;really want chocolate => crave chocolate;really want pizza => crave pizza;really want ice cream => crave ice cream;really want something sweet => crave something sweet|to want very badly|I really want chocolate right now.
+criticise|v|~find fault with|to say what is wrong|Don't find fault with everything I do.
+crumble|v|~fall apart @0.45|to break into pieces|The old bricks fall apart when touched.
+curb|vf|~control @0.35|to limit something bad|We need to control spending.
+dash|v|~rush|to go very quickly|I have to rush to the shop.
+deceive|v|~trick|to make someone believe a lie|Don't let them trick you.
+decline|vf|~turn down @0.4;~say no to|to politely refuse|I had to say no to the invitation.
+dedicate|v|~devote|to give time fully|She wants to devote her life to medicine.
+defend|v|~stand up for|to protect or support|Good friends stand up for you.
+defer|vf|~delay @0.4|to leave until later|We may delay the decision.
+deliberately|r|on purpose|intentionally|He broke it on purpose.
+depart|vf|~leave @0.3;~set off @0.4|to leave on a journey|The bus will leave at nine.
+deplete|vf|~run out @0.3|to use almost all|We could run out our supplies.
+deprive|vf|~take away from => deprive of|to stop someone having|This can take away from us our sleep.
+deserve|v|~have earned|to be worthy of|You have earned a long holiday.
+detect|v|~notice @0.45;~pick up on|to discover something hidden|The test can pick up on the virus early.
+deteriorate|vf|~get worse|to become worse|His health may get worse.
+determine|vf|~work out @0.3|to discover or decide|We must work out the exact cost.
+devise|vf|~come up with @0.45;~think up|to plan or invent|We need to think up a better plan.
+diminish|vf|~get smaller;~lessen|to become smaller|The pain will get smaller with time.
+disclose|vf|~reveal @0.45|to make known|The bank cannot reveal that information.
+discourage|v|~put off @0.3|to make less keen|Don't let one failure put off you.
+dismiss|vf|~sack @0.45|to remove from a job|They will sack him next week.
+disperse|vf|~spread out|to move apart|The crowd began to spread out.
+disregard|vf|~ignore|to pay no attention to|Please ignore my last message.
+dread|v|~fear @0.45|to be very afraid of something coming|I fear Monday mornings.
+dwell|vf|~live @0.3|to live in a place|Many animals live in the forest.
+elaborate|v|~explain more|to give more detail|Could you explain more on that point?
+elevate|vf|~lift @0.4;~raise @0.3|to raise higher|The doctor said to raise your leg.
+embark|vf|~set out on => embark on|to begin a journey or project|We are about to set out on a new project.
+embrace|v|~hug @0.45;~welcome @0.3|to hold or accept warmly|We should welcome new ideas.
+emigrate|v|~move abroad|to leave your country to live in another|Many young people want to move abroad.
+endure|v|~go through @0.35;~suffer through|to suffer something patiently|They had to suffer through a long winter.
+enquire|vf|~ask about => enquire about|to ask for information|I am writing to ask about the course.
+enrol|v|~sign up @0.5|to join a course|I want to sign up for the class.
+entail|vf|~involve @0.4|to need as a part|The job may involve some travel.
+envisage|vf|~imagine @0.45|to picture in the future|I cannot imagine living there.
+evacuate|v|~get out of @0.3|to leave a dangerous place|Everyone had to get out of the building.
+evaluate|v|~rate @0.4|to judge the quality|We will rate each candidate.
+evolve|v|~develop @0.35;~change over time|to change gradually|Languages change over time.
+exaggerate|v|~overdo it @0.4;~blow up @0.3|to make something sound bigger|Don't blow up the story.
+exceed|vf|~go above|to be more than|Costs must not go above the limit.
+excel|v|~do really well|to be very good at|She can do really well at science.
+exclude|v|~leave out|to not include|Don't leave out your brother.
+exert|vf|~put pressure @0.3|to use force or influence|They may put pressure on him.
+exhibit|vf|~display @0.45;~show @0.25|to show publicly|The museum will display old coins.
+expel|v|~kick out @0.5|to force to leave|The school may kick out the student.
+exploit|v|~take advantage of|to use unfairly or fully|Some bosses take advantage of new workers.
+facilitate|vf|~make easier|to make something easier|Good roads make easier trade.
+fade|v|~lose colour|to slowly lose colour or strength|This shirt will lose colour in the sun.
+flee|v|~run away from @0.45|to escape quickly|Families had to run away from the war.
+flourish|v|~do well @0.3;~thrive @0.45|to grow or succeed strongly|Plants thrive in this climate.
+foresee|vf|~see coming|to know in advance|Nobody could see coming this problem.
+fulfil|v|~carry out @0.3|to do or achieve what was promised|He will carry out his promise.
+generate|vf|~create @0.45;~produce @0.45|to make or produce|Solar panels produce electricity.
+glance|v|~look quickly at => glance at|to look for a moment|Let me look quickly at your notes.
+glare|v|~stare angrily|to look angrily|Don't stare angrily at me.
+grasp|v|~get the idea of|to understand|I cannot get the idea of this lesson.
+grumble|vc|~complain @0.45;~moan @0.45|to complain quietly|Stop complaining and help me.
+halt|vf|~bring to a stop|to stop|The snow may bring to a stop all traffic.
+hamper|vf|~slow down @0.35|to make difficult|Bad weather may slow down the rescue.
+harass|v|~keep bothering|to annoy repeatedly|People should not keep bothering her.
+hasten|vf|~speed up|to make faster|This will speed up the process.
+hinder|vf|~get in the way of|to make progress difficult|Worry can get in the way of learning.
+hoard|v|~stock up on|to collect and keep a lot|People hoard sugar before the price goes up.
+hover|v|~hang around @0.3|to stay in one place in the air|Helicopters hover over the city.
+illustrate|vf|~show with an example|to explain with examples or pictures|Let me show with an example my point.
+imply|v|~hint at|to suggest without saying|What did he hint at in his email?
+incorporate|vf|~include @0.35;~build in|to include as part|We will include your ideas in the plan.
+induce|vf|~cause @0.35|to cause|Too much coffee can cause headaches.
+infer|vf|~work out from @0.3|to reach an opinion from facts|You can guess a lot from his face.
+inhabit|vf|~live in|to live in a place|Few people live in that desert.
+inhibit|vf|~hold back @0.4|to prevent or slow|Fear can hold back progress.
+initiate|vf|~kick off @0.45;~begin @0.3|to start something|We will begin the process next week.
+insist|v|~keep saying|to demand or say firmly|They keep saying that I stay for dinner.
+inspire|v|~give ideas to|to make someone want to do something|Great teachers inspire their students.
+integrate|vf|~combine @0.4;~fit in @0.35|to join into a whole|It is hard to fit in at a new school.
+intend|vf|~plan to => intend to|to have as a plan|I plan to study medicine.
+intervene|vf|~step in|to act to stop or change something|The teacher had to step in.
+justify|v|~explain why @0.3|to show a good reason|Can you justify the price?
+lament|vf|~be sad about|to express sadness about|Old people often complain about the past.
+linger|v|~stay around|to stay longer than expected|The smell may stay around for days.
+loathe|v*|~really hate|to hate very much|I really hate waking up early.
+loiter|v|~hang about|to wait around with no purpose|Don't hang about outside the shop.
+magnify|v|~make bigger @0.45|to make look bigger|This glass will make bigger the letters.
+manipulate|v|~use @0.2|to influence unfairly|He tries to control people with lies.
+mediate|vf|~settle @0.3|to help two sides agree|She offered to settle their dispute.
+migrate|v|~move south @0.45|to move to another place with the seasons|Many birds move south in winter.
+mimic|v|~copy @0.35|to copy a voice or behaviour|He can copy our teacher perfectly.
+minimise|v|~keep low;~cut down on|to make as small as possible|We should cut down on waste.
+mock|v|~make fun of|to laugh at unkindly|It is rude to make fun of accents.
+monitor|v|~keep an eye on|to watch carefully over time|Nurses keep an eye on the patients.
+motivate|v|~push to work @0.3|to make someone want to act|Good pay can motivate workers.
+multiply|v|~grow in number|to increase quickly in number|Germs multiply in warm food.
+narrate|vf|~tell the story of|to tell a story|He will tell the story of his journey.
+neglect|v|~not look after;~not take care of|to fail to care for|Parents must not forget or not take care of children.
+nurture|vf|~bring up @0.3;~take care of @0.3|to care for and help grow|We must take care of young talent.
+obey|v|~follow orders @0.3;~do as told|to do what you are told|Soldiers must do as told.
+object|vf|~be against @0.45 => object to|to say you disagree|I am against this plan.
+observe|vf|~watch @0.35;~notice @0.35|to watch carefully|Scientists watch the stars at night.
+offend|v|~hurt feelings @0.45|to make someone feel insulted|I did not want to hurt feelings.
+omit|vf|~leave out @0.4|to not include|Please do not leave out any question.
+outweigh|vf|~matter more than|to be more important than|The benefits matter more than the risks.
+oversee|vf|~be in charge of @0.45|to watch over work|Who will be in charge of the project?
+overwhelm|v|~be too much for|to be too strong to deal with|The work may be too much for him.
+perceive|vf|~see as => perceive as|to understand or see in a way|Some people see as a threat every change.
+perish|vf*|~die @0.3|to die, often in a disaster|Many animals die in forest fires.
+persevere|v|~keep trying|to continue despite difficulty|You must keep trying even when it is hard.
+persist|v|~carry on @0.3;~keep going @0.3|to continue|If the pain continues and you keep going, see a doctor.
+plead|v|~beg|to ask strongly|She had to beg for more time.
+plunge|v|~drop sharply|to fall quickly|Prices may drop sharply next month.
+ponder|vf|~think over|to think carefully|Give me a day to think over it.
+possess|vf|~own @0.45|to have or own|He does not own a car.
+precede|vf|~come before|to happen before|Dark clouds often come before rain.
+presume|vf|~suppose;~assume @0.45|to think something is true|I suppose you are tired.
+prevail|vf|~win in the end|to succeed at last|Truth will win in the end.
+proceed|vf|~go ahead;~carry on @0.35|to continue|We can go ahead with the order.
+procrastinate|v|~keep putting off @0.45|to delay doing what you should|I always keep putting off my homework.
+procure|vf|~get supplies of|to obtain|We need to get supplies of medicine.
+prolong|vf|~make longer;~drag out|to make last longer|Let's not drag out the meeting.
+prosper|vf|~do well @0.3|to become successful|I wish your business to do well.
+provoke|v|~stir up|to cause anger or a reaction|His words may stir up trouble.
+quench|v|~satisfy thirst @0.3|to satisfy thirst|Cold water will satisfy your thirst.
+ration|v|~share out|to give limited amounts|We had to share out the food.
+reassure|v|~calm down @0.3|to make less worried|I tried to calm down my mother.
+rebuild|v|~build again|to build again|They will build again the bridge.
+recall|vf|~remember @0.35|to bring back to memory|I cannot remember his name.
+recede|vf|~go back down|to move back|The flood water will go back down soon.
+reckon with|v=|~take into account @0.4|to consider seriously|We have to take into account the weather.
+recollect|vf|~remember @0.3|to remember|Do you remember that day?
+reconcile|v|~make up with @0.5 => reconcile with|to become friends again|I want to make up with my brother.
+recount|vf|~tell about @0.3|to tell what happened|He will tell about his trip.
+rectify|vf|~put right|to correct|We will put right the error.
+redeem|v|~make up for @0.3|to make good again|He scored to make up for his mistake.
+refine|v|~fine tune|to improve by small changes|We need to fine tune the design.
+refrain|vf|~stop yourself @0.3;~hold back from => refrain from|to not do something|Please hold back from smoking.
+rejoice|vf*|~be very happy|to feel great joy|The whole town will be very happy.
+relinquish|vf|~give up @0.35|to give up control|He refused to give up his power.
+relish|v|~really enjoy|to enjoy very much|I really enjoy a good challenge.
+remedy|vf|~fix @0.3|to correct a problem|We must fix the situation.
+reminisce|v|~talk about old times|to talk about happy memories|We love to talk about old times.
+render|vf|~leave useless @0.3|to cause to become|The damage could leave useless the machine.
+repay|v|~pay back|to return money|I will pay back the loan.
+replenish|vf|~fill up again|to fill again|We need to fill up again the stock.
+reprimand|vf|~tell off @0.4|to criticise officially|The manager may tell off late staff.
+resemble|vf|~look like @0.45|to be similar to|The twins look like their mother.
+resent|v|~feel bitter about|to feel angry about|I feel bitter about the way he left.
+restrain|vf|~hold back @0.4|to stop from acting|I had to hold back my dog.
+restrict|v|~limit @0.45|to keep within limits|The new rule will limit parking.
+resume|vf|~start again|to begin again after stopping|Classes will start again on Sunday.
+retain|vf|~keep @0.3;~hold on to|to continue to have|The company wants to hold on to its staff.
+retaliate|vf|~hit back;~get back at => retaliate against|to attack in return|He wanted to hit back.
+revive|v|~bring back to life|to make alive or active again|Water will bring back to life the plant.
+safeguard|vf|~protect @0.4|to keep safe|We must protect our data.
+saunter|v|~stroll @0.4|to walk in a relaxed way|We like to stroll along the beach.
+scatter|v|~throw around @0.45|to throw or move in many directions|The kids throw around their toys.
+scrutinise|vf|~look closely at|to examine very carefully|The bank will look closely at your request.
+seclude|vf|~keep away from others|to keep apart|He likes to keep away from others.
+shatter|v*|~smash|to break into many pieces|The ball could smash the window.
+shiver|v|~shake with cold|to shake because of cold|I started to shake with cold.
+shrink|v|~get smaller @0.4|to become smaller|This sweater will get smaller in hot water.
+simplify|v|~make simpler;~make easier @0.45|to make easier|We should make simpler the form.
+soothe|v|~calm @0.45|to make calm or less painful|Music can calm a crying baby.
+squander|vs|~waste @0.45|to waste carelessly|Don't waste your money on games.
+stammer|v|~stutter|to speak with repeated sounds|He starts to stutter when nervous.
+stimulate|vf|~wake up @0.25;~boost @0.4|to encourage activity|Tax cuts may boost the economy.
+strengthen|v|~make stronger|to make stronger|Exercise will make stronger your heart.
+strive|vf|~try hard|to try very hard|We try hard to do our best.
+subside|vf|~die down|to become less strong|The storm will die down tonight.
+summarise|v|~sum up;~wrap up @0.3|to give the main points|Can you sum up the story?
+supervise|vf|~watch over|to watch and direct|An adult must watch over the children.
+supplement|vf|~add to @0.3|to add something extra|I work at night to add to my income.
+suppress|vf|~hold down @0.3;~hold in @0.35|to stop from being shown|She tried to hold in her tears.
+surpass|vf|~do better than;~go beyond|to be better than|Sales may do better than last year.
+sustain|vf|~keep up @0.3|to keep going|We cannot keep up this speed.
+terminate|vf|~put an end to|to end officially|They may put an end to the contract.
+thrive|v|~grow well|to grow strongly|These plants grow well in shade.
+transform|v|~completely change|to change completely|The internet will completely change schools.
+undermine|vf|~weaken|to make weaker|Gossip can weaken trust.
+undertake|vf|~take on @0.45|to accept and start a task|I cannot take on more work.
+uphold|vf|~stand by @0.35|to support a rule or decision|Judges must stand by the law.
+urge|vf|~strongly advise|to try hard to persuade|I strongly advise you to see a doctor.
+utilise|vf|~use @0.3|to use effectively|We should use all our resources.
+verify|vf|~double check|to make sure something is true|Please double check your email address.
+violate|vf|~break @0.25|to break a law or rule|Drivers who break the law will pay.
+visualise|v|~picture @0.45|to see in your mind|Try to picture your success.
+withhold|vf|~keep back|to refuse to give|The bank can keep back the money.
+withstand|vf|~stand up to|to resist|These walls can stand up to strong winds.
+yearn|v|~long for => yearn for|to want very much|I long for a quiet holiday.

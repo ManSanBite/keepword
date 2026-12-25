@@ -1,0 +1,132 @@
+# Batch 003: describing words. Format: word|kind|replaces (;)|meaning|test sentence
+# kind: a=adjective v=verb r=adverb n=noun   *=strong word  f=formal  c=casual  ==words stay together
+ecstatic|a*|so happy|extremely happy|We won the final and everyone was so happy.
+content|a|satisfied|quietly happy with what you have|I am satisfied with my simple life.
+elated|a*|very happy|very happy and excited about news|He was very happy after hearing the results.
+gloriously|r|beautifully|in a wonderful way|The sun was shining beautifully.
+heartbroken|a*|very sad|extremely sad, often after a loss|She was very sad when her cat died.
+gutted|ac|very disappointed|very disappointed|I was very disappointed when they cancelled the trip.
+sorrowful|af|sad @0.4|full of sadness|It was a sad day for the whole family.
+irritated|a|annoyed|a little angry|I was annoyed by the constant noise.
+livid|a*|very angry|extremely angry|My dad was very angry about the broken window.
+astonished|a*|very surprised|extremely surprised|I was very surprised to see him there.
+speechless|a|shocked @0.4|so surprised you cannot talk|I was shocked when I saw the price.
+petrified|a*|very scared|so frightened you cannot move|I was very scared during the flight.
+tense|a|nervous @0.4|unable to relax|Everyone was nervous before the exam.
+restless|a|unable to relax|unable to keep still or calm|I felt unable to relax all night.
+apprehensive|af|worried @0.4|worried about something coming|I am a bit worried about the new job.
+enthusiastic|a|keen|full of interest and energy|The students are very keen to learn.
+passionate|a|very interested in => passionate about|caring very strongly|He is very interested in football.
+exhilarated|a*|very excited|excited and full of energy|I was very excited after the race.
+drowsy|a|sleepy|almost asleep|This medicine makes me sleepy.
+refreshed|a|rested|feeling new energy|I feel rested after that nap.
+ravenous|a*|very hungry|extremely hungry|The boys were very hungry after swimming.
+parched|a*|very thirsty|extremely thirsty|I am very thirsty after that walk.
+nauseous|a|sick @0.35|feeling you may vomit|The boat ride made me feel sick.
+unwell|a|poorly|not healthy|My mum has been sick since Monday.
+weary|a|tired of @0.3 => weary of|tired after a long time|I am tired of all these meetings.
+composed|a|calm @0.4|calm and in control|She stayed calm during the interview.
+serene|a|very calm|calm and peaceful|The lake looked very calm in the morning.
+tranquil|a|calm @0.35;quiet @0.35|quiet and peaceful|We found a quiet spot by the river.
+chaotic|a|messy @0.4;crazy @0.35|completely disorganised|The airport was crazy this morning.
+cluttered|a|messy|full of things in no order|My desk is so messy right now.
+tidy|a|neat|arranged in good order|Please keep your room neat.
+immaculate|a*|very clean|perfectly clean and neat|His car is always very clean.
+shabby|a|old and worn|old and in bad condition|He wore an old and worn jacket.
+dilapidated|af|run down|old and falling apart|They live in a run down building.
+charming|a|lovely @0.4|pleasant and attractive|What a lovely old town.
+elegant|a|stylish|graceful and stylish|Your dress looks very stylish.
+dull|a|boring @0.45|not interesting at all|The lecture was so boring.
+monotonous|a|repetitive|the same all the time|The work is repetitive and slow.
+riveting|a*|very interesting|so interesting you cannot stop|The documentary was very interesting.
+intriguing|a|interesting @0.45|interesting in a mysterious way|That is an interesting question.
+captivating|a*|very attractive @0.4;very interesting @0.45|holding all your attention|Her story was very interesting.
+amusing|a|funny @0.45|making you smile|He told us a funny story.
+witty|a|clever @0.35|clever and funny|She always has a clever reply.
+absurd|a*|ridiculous @0.45|completely unreasonable|It is ridiculous to pay that much for water.
+bizarre|a*|very strange|extremely strange|Something very strange happened last night.
+peculiar|a|strange @0.45;odd @0.45;!socks number numbers jobs one|strange in a special way|There is a strange smell in here.
+ordinary|a|normal|not special|It was just a normal day.
+remarkable|a*|amazing @0.45|unusual and worth noticing|She made an amazing recovery.
+phenomenal|a*|amazing @0.45|extremely impressive|His memory is amazing.
+impressive|a|great @0.3|making you admire it|That is a great result.
+terrific|ac*|great @0.4|very good|We had a great time.
+splendid|a*|wonderful @0.45|excellent and beautiful|It was a wonderful evening.
+dreadful|a*|terrible @0.45|very bad|The weather has been terrible.
+appalling|a*|terrible @0.45;shocking @0.45|shockingly bad|The service there was terrible.
+atrocious|a*|very bad|extremely bad|His handwriting is very bad.
+substandard|af|poor quality|below the expected level|The hotel rooms were poor quality.
+adequate|af|enough|good or large enough|The food was enough for everyone.
+sufficient|af|enough|as much as is needed|We do not have enough time.
+insufficient|af|not enough|less than is needed|There is not enough information in the report.
+abundant|af|plenty of @0.3|more than enough|There is plenty of water here.
+scarce|a|hard to find|not easy to get|Good jobs are hard to find these days.
+plentiful|a|easy to find|available in large amounts|Fresh fruit is easy to find here.
+immense|a*|huge @0.45;very big @0.45|extremely large|This project takes a huge amount of work.
+colossal|a*|huge @0.35|enormously large|That was a huge mistake.
+minuscule|a*|very small|extremely small|The portions were very small.
+lengthy|af|long @0.4|taking a long time|Sorry for the long email.
+prolonged|af|long @0.3|continuing for a long time|The long delay upset the passengers.
+swift|af|quick @0.45;fast @0.4|happening quickly|Thank you for your quick reply.
+sudden|a|unexpected @0.35|happening quickly without warning|His unexpected death shocked us.
+punctual|a|on time|never late|He is always on time for work.
+overdue|a|late @0.35|past the date it was due|My payment is late.
+imminent|af|coming soon|about to happen|The results are coming soon.
+previous|af|last @0.3;earlier|happening before|As I said in my earlier message.
+constant|a|non stop|never stopping|The non stop noise kept me awake.
+temporary|a|short term|lasting only for a while|This is a short term solution.
+permanent|a|lasting @0.45|staying forever|The accident caused lasting damage.
+wealthy|a|rich|having a lot of money|His family is very rich.
+affluent|af|rich @0.3|rich, about people or areas|They live in a rich neighbourhood.
+broke|ac|out of money|having no money left|I am out of money until Friday.
+frugal|a|careful with money|not wasting money|My mother is very careful with money.
+exorbitant|af*|very expensive|far too expensive|The fees are very expensive.
+complimentary|af|free of charge|given free|Breakfast is free of charge for guests.
+compulsory|af|required @0.4;mandatory|that must be done|Attendance is mandatory.
+optional|a|not required|you can choose|The second class is not required.
+prohibited|af|banned;not allowed @0.45|officially not allowed|Smoking is not allowed here.
+eligible|af|allowed to apply|having the right to|Students are allowed to apply for this.
+unavailable|af|not available|cannot be had or reached|The doctor is not available today.
+accessible|a|easy to reach|easy to get to or use|The park is easy to reach by bus.
+nearby|a|close by|not far|Is there a pharmacy close by?
+adjacent|af|next to @0.3 => adjacent to|directly beside|The office is next to the bank.
+spontaneous|a|unplanned|done without planning|We took an unplanned trip.
+deliberate|a|on purpose @0.3|done on purpose|It was not an accident, it was planned on purpose.
+accidental|a|by mistake @0.3|not planned|The damage was done by mistake.
+inevitable|a|unavoidable|certain to happen|Some delays are unavoidable.
+feasible|af|possible @0.35;doable|possible to do|Is this plan doable?
+viable|af|workable|able to succeed|We need a workable solution.
+futile|a|pointless|having no result|It is pointless to argue with him.
+beneficial|af|good for @0.3 => beneficial for|having a good effect|Walking is good for your health.
+detrimental|af|harmful|causing damage|Smoking is harmful to your health.
+hazardous|af|dangerous @0.45|able to cause harm|These chemicals are dangerous.
+perilous|a*|very dangerous|full of danger|It was a very dangerous journey.
+harmless|a|safe @0.3|causing no damage|Don't worry, the dog is safe.
+cautious|a|careful|avoiding risk|Be careful when you drive at night.
+reckless|a|careless @0.45|not caring about danger|His careless driving caused a crash.
+courageous|a|brave|showing courage|It was a brave decision.
+timid|a|shy|shy and easily frightened|She is too shy to speak.
+arrogant|a|proud of himself @0.3;full of himself|thinking you are better|He is so full of himself.
+humble|a|modest|not proud of yourself|He is very modest about his success.
+considerate|a|thoughtful|thinking about others|That was very thoughtful of you.
+compassionate|a|caring|feeling for others' pain|She is a caring nurse.
+ruthless|a*|cruel @0.45|showing no pity|He is a cruel businessman.
+sincere|a|heartfelt|really meant|Please accept my heartfelt apology.
+deceitful|a|dishonest|trying to trick|I never thought he was so dishonest.
+gullible|a|easy to fool|believing anything|My brother is so easy to fool.
+sceptical|a|doubtful|not ready to believe|I am doubtful about this offer.
+open-minded|a|open to new ideas|willing to accept new ideas|Our manager is open to new ideas.
+narrow-minded|a|closed minded|not willing to accept new ideas|Some people are so closed minded.
+diligent|af|hardworking;hard working|working carefully and hard|He is a hardworking student.
+negligent|af|careless @0.3|not taking proper care|The company was careless about safety.
+competent|a|able @0.3;skilled @0.4|able to do a job well|We need a skilled engineer.
+inexperienced|a|new to the job|lacking experience|He is still new to the job.
+versatile|a|useful in many ways|able to do many things|This tool is useful in many ways.
+resourceful|a|good at solving problems|clever at finding ways|She is good at solving problems.
+articulate|a|well spoken|able to speak clearly|He is a well spoken young man.
+talkative|a|chatty|talking a lot|My new neighbour is very chatty.
+sociable|a|friendly @0.35|enjoying company|He is a friendly person who loves parties.
+hospitable|a|welcoming|kind to guests|The villagers were very welcoming.
+hostile|a|unfriendly|showing anger or dislike|The crowd became unfriendly.
+supportive|a|helpful @0.35|giving help and courage|My parents have been very helpful.
+reluctantly|r|unwillingly|not wanting to|He agreed unwillingly.

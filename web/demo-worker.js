@@ -110,11 +110,12 @@ async function score({ text, start, end, insert }) {
   return 1 / (1 + Math.exp(-z));
 }
 
-// which close spelling did the typist mean? How well it fits, minus how big the slip is
+// which close spelling did the typist mean? How well it fits, how big the slip is, how common the word is
 async function choose({ text, start, end, candidates }) {
   let best = null;
   for (const c of candidates) {
-    const value = (await fit(text.slice(0, start), c.word, text.slice(end))) - 2 * c.cost;
+    const common = (judge.commonWordWeight ?? 0) * (freq.get(c.word) ?? Math.log(1e-8));
+    const value = (await fit(text.slice(0, start), c.word, text.slice(end))) - (judge.slipCost ?? 2) * c.cost + common;
     if (!best || value > best.value) best = { word: c.word, cost: c.cost, value };
   }
   return best;

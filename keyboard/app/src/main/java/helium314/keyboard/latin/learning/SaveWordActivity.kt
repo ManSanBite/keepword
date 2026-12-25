@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import androidx.core.text.BidiFormatter
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.utils.Theme
 import org.learningkeyboard.learning.QuickSaveRules
@@ -77,7 +78,7 @@ class SaveWordActivity : ComponentActivity() {
                         val arabic = card?.arabic.orEmpty()
                         if (arabic.isNotEmpty()) Text(arabic, style = MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Content),
                             color = MaterialTheme.colorScheme.primary)
-                        Text(card?.meaning ?: stringResource(if (QuickSaveRules.isArabic(word)) R.string.learning_save_arabic_note
+                        Text(card?.meaning?.let { BidiFormatter.getInstance().unicodeWrap(it) } ?: stringResource(if (QuickSaveRules.isArabic(word)) R.string.learning_save_arabic_note
                             else R.string.learning_word_not_in_library))
                     }
                 },

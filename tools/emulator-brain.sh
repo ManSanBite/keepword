@@ -93,6 +93,7 @@ clear_field() { adb shell input keyevent KEYCODE_MOVE_END; adb shell "input keye
 save_word() {
   clear_field
   type_text "$1 "
+  shot "save-offer-$1"
   if tap_yellow save; then
     sleep 1.5; shot "saved-$1"; say "SAVE $1: tapped '+ word'"
   else
@@ -237,7 +238,7 @@ adb shell monkey -p org.learningkeyboard.app -c android.intent.category.LAUNCHER
 adb shell input tap "$fx" "$fy"; sleep 4
 
 # the explanation in English, then in Arabic with the button at the end of the bar
-clear_field; type_text "i was so hungry"; sleep 3
+clear_field; type_text "i am so tired today"; sleep 3
 if tap_yellow offer && tap_yellow confirm; then
   sleep 1; shot why-english
   adb shell input tap 1022 1565; sleep 1; shot why-arabic
@@ -246,14 +247,16 @@ else
   say "ARABIC WHY: nothing was offered"
 fi
 
-# pause from the tools panel: nothing is offered; resume brings it back
-adb shell input tap 65 1565; sleep 1; adb shell input tap 65 1565; sleep 2
-ui_tap "More" && ui_tap "Pause hints" && shot paused-panel
+# pause from the tools panel: nothing is offered; resume brings it back. The keyboard's buttons are not
+# in the screen dump, so they are tapped where they are on a Pixel 6: grid button (twice), More, then
+# Pause/Resume, which takes More's place
+pause_button() { adb shell input tap 65 1565; sleep 1; adb shell input tap 65 1565; sleep 2; adb shell input tap 890 2112; sleep 2; shot "$1"; adb shell input tap 890 2112; sleep 2; }
+type_text " "
+pause_button pause-panel
 adb shell input tap 65 1565; sleep 1; adb shell input tap "$fx" "$fy"; sleep 2
 clear_field; type_text "i am so tired today"; sleep 3; shot paused-typing
 if tap_yellow offer; then say "PAUSE: FAILED, something was offered while paused"; else say "PAUSE: nothing offered while paused"; fi
-adb shell input tap 65 1565; sleep 1; adb shell input tap 65 1565; sleep 2
-ui_tap "More" && ui_tap "Resume hints"
+pause_button resume-panel
 adb shell input tap 65 1565; sleep 1; adb shell input tap "$fx" "$fy"; sleep 2
 try resumed "i am so tired"
 

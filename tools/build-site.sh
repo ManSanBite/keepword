@@ -7,6 +7,7 @@ out=site
 rm -rf "$out"
 mkdir -p "$out/brain" "$out/ort"
 cp -r web/. "$out/"
+cp brain-lab/engine.js "$out/" # the word rules, the same ones the app uses in Kotlin
 for f in model-0.bin model-1.bin vocab.txt judge.json freq.tsv spelling.txt library.json; do
   cp "learning/src/main/assets/brain/$f" "$out/brain/"
 done

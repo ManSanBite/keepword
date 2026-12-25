@@ -1,0 +1,504 @@
+# The Arabic meaning of each saved word: word|Arabic. (Cards that carry their own Arabic keep it.)
+ecstatic|في غاية السعادة
+content|راضٍ / قانع
+elated|مبتهج جدًا
+gloriously|بشكل رائع
+heartbroken|منفطر القلب
+gutted|محبط جدًا / خائب الأمل بشدة
+sorrowful|حزين جدًا
+irritated|منزعج
+livid|غاضب إلى أقصى حد
+astonished|مذهول
+speechless|عاجز عن الكلام
+petrified|متجمّد من الخوف
+tense|متوتّر
+restless|قلِق لا يهدأ
+apprehensive|متوجّس مما سيأتي
+enthusiastic|متحمّس
+passionate|شغوف
+exhilarated|مفعم بالحماس والنشاط
+drowsy|نعسان
+refreshed|منتعش
+ravenous|جائع جدًا
+parched|عطشان جدًا
+composed|هادئ ومتمالك لنفسه
+serene|هادئ وساكن
+cluttered|مكدّس وفوضوي
+tidy|مرتّب
+immaculate|في غاية النظافة
+shabby|رثّ / بالٍ
+dilapidated|متهالك
+charming|ساحر / جذّاب
+elegant|أنيق
+dull|مملّ
+monotonous|رتيب
+riveting|يشدّ الانتباه
+intriguing|مثير للفضول
+captivating|آسر / خلّاب
+amusing|مسلٍّ / طريف
+absurd|سخيف / غير معقول
+bizarre|غريب جدًا
+peculiar|غريب بطريقة مميزة
+ordinary|عادي
+remarkable|لافت / يستحق الذكر
+phenomenal|استثنائي / مذهل
+terrific|رائع
+splendid|بديع / فاخر
+dreadful|فظيع
+appalling|مروّع / صادم
+atrocious|سيئ للغاية
+substandard|دون المستوى المطلوب
+adequate|كافٍ / ملائم
+sufficient|كافٍ
+insufficient|غير كافٍ
+scarce|شحيح / نادر
+plentiful|وفير
+immense|هائل
+minuscule|متناهي الصغر
+lengthy|مطوّل
+swift|سريع
+punctual|دقيق في مواعيده
+imminent|وشيك
+previous|سابق
+constant|مستمر / دائم
+temporary|مؤقت
+permanent|دائم
+wealthy|ثري
+broke|مفلس
+frugal|مقتصد
+exorbitant|باهظ جدًا
+complimentary|مجاني (ضيافة)
+compulsory|إلزامي
+optional|اختياري
+prohibited|محظور
+eligible|مؤهَّل / يحقّ له
+unavailable|غير متوفّر
+accessible|يسهل الوصول إليه
+nearby|قريب
+spontaneous|عفوي
+inevitable|حتمي / لا مفرّ منه
+feasible|ممكن التنفيذ
+viable|قابل للنجاح
+futile|عديم الجدوى
+detrimental|ضارّ
+hazardous|خطِر
+perilous|محفوف بالمخاطر
+cautious|حذِر
+reckless|متهوّر
+courageous|شجاع
+timid|خجول / هيّاب
+arrogant|متغطرس
+humble|متواضع
+considerate|يراعي مشاعر الآخرين
+compassionate|رحيم / حنون
+ruthless|قاسٍ بلا رحمة
+sincere|صادق / مخلص
+deceitful|مخادع
+gullible|سهل الانخداع
+sceptical|متشكّك
+open-minded|منفتح الذهن
+narrow-minded|ضيّق الأفق
+diligent|مجتهد / مثابر
+competent|كفء
+inexperienced|قليل الخبرة
+versatile|متعدّد المهارات
+resourceful|واسع الحيلة
+articulate|فصيح / يعبّر بوضوح
+talkative|كثير الكلام
+hospitable|مضياف
+hostile|عدائي
+reluctantly|على مضض
+adapt|يتأقلم / يتكيّف
+adjust|يعدّل / يضبط
+admit|يعترف
+allocate|يخصّص
+announce|يعلن
+approve|يعتمد / يوافق رسميًا
+argue|يتشاجر / يتجادل
+arise|ينشأ / يطرأ
+assemble|يركّب / يجمّع
+astonish|يدهش
+attempt|يحاول
+authorise|يأذن رسميًا
+ban|يحظر
+bargain|يساوم
+bewilder|يربك / يحيّر
+broaden|يوسّع
+collapse|ينهار
+collide|يصطدم
+commend|يثني على
+compensate|يعوّض
+comply|يمتثل
+conceal|يخفي
+concede|يسلّم بالهزيمة أو بصحة رأي
+conclude|يختتم
+condemn|يدين / يستنكر
+confirm|يؤكّد
+confront|يواجه
+consume|يستهلك
+contribute|يسهم / يتبرّع
+cooperate|يتعاون
+crave|يشتهي بشدة
+criticise|ينتقد
+crumble|يتفتّت
+dash|ينطلق مسرعًا
+deceive|يخدع
+decline|يعتذر عن / يرفض بأدب
+dedicate|يكرّس
+defend|يدافع عن
+defer|يرجئ
+deliberately|عمدًا
+deprive|يحرم
+deserve|يستحق
+detect|يكتشف / يرصد
+deteriorate|يتدهور
+devise|يبتكر / يضع خطة
+diminish|يتضاءل
+disclose|يفصح عن
+dismiss|يقيل من العمل
+disperse|يتفرّق
+disregard|يتجاهل
+dread|يخشى بشدة
+elaborate|يوضّح بالتفصيل
+embark|يشرع في
+emigrate|يهاجر
+endure|يتحمّل
+enquire|يستفسر
+enrol|يلتحق / يسجّل
+entail|يستلزم
+envisage|يتصوّر
+evaluate|يقيّم
+evolve|يتطوّر
+excel|يتفوّق
+exclude|يستثني
+exhibit|يعرض
+expel|يطرد
+exploit|يستغلّ
+facilitate|ييسّر
+fade|يبهت / يتلاشى
+flee|يفرّ
+flourish|يزدهر
+foresee|يتوقّع مسبقًا
+generate|يولّد / ينتج
+glance|يلقي نظرة سريعة
+glare|يحدّق بغضب
+grasp|يستوعب
+grumble|يتذمّر
+halt|يوقف
+harass|يضايق باستمرار
+hasten|يعجّل
+hinder|يعيق
+illustrate|يوضّح بالأمثلة
+imply|يلمّح / يعني ضمنًا
+inhabit|يسكن
+inhibit|يثبّط / يكبح
+insist|يصرّ
+intend|ينوي
+intervene|يتدخّل
+linger|يطيل البقاء
+loathe|يمقت
+loiter|يتسكّع
+magnify|يكبّر
+migrate|يهاجر
+minimise|يقلّل إلى أدنى حد
+mock|يسخر من
+monitor|يراقب
+narrate|يروي
+neglect|يهمل
+obey|يطيع
+offend|يسيء إلى
+omit|يحذف / يسقط
+outweigh|يفوق أهمية
+oversee|يشرف على
+perceive|يدرك / يرى
+persevere|يثابر
+plead|يتوسّل
+plunge|يهوي
+ponder|يتأمّل
+possess|يمتلك
+precede|يسبق
+presume|يفترض
+prevail|ينتصر في النهاية
+proceed|يتابع / يمضي
+procrastinate|يماطل
+procure|يحصل على
+prolong|يطيل
+provoke|يستفزّ
+ration|يقنّن
+rebuild|يعيد البناء
+recede|ينحسر / يتراجع
+reckon with|يحسب حسابًا لـ
+reconcile|يتصالح
+rectify|يصحّح
+refine|يصقل / يحسّن
+refrain|يمتنع
+rejoice|يبتهج
+relish|يستمتع بـ
+reminisce|يستعيد الذكريات
+repay|يسدّد
+replenish|يعيد ملء
+reprimand|يوبّخ
+resemble|يشبه
+resent|يستاء من
+restrain|يكبح
+restrict|يقيّد
+resume|يستأنف
+retain|يحتفظ بـ
+retaliate|يردّ بالمثل
+revive|ينعش / يحيي
+safeguard|يصون / يحمي
+saunter|يتمشّى على مهل
+scatter|يبعثر
+scrutinise|يدقّق في
+seclude|يعزل
+shatter|يتحطّم
+shiver|يرتجف
+shrink|ينكمش
+simplify|يبسّط
+soothe|يهدّئ / يسكّن
+squander|يبدّد
+stammer|يتلعثم
+stimulate|يحفّز
+strengthen|يقوّي
+strive|يسعى جاهدًا
+subside|يهدأ
+summarise|يلخّص
+supervise|يشرف على
+surpass|يتجاوز
+terminate|ينهي رسميًا
+thrive|ينمو بقوة
+transform|يحوّل
+undermine|يقوّض
+undertake|يتولّى / يتعهّد بـ
+urge|يحثّ
+verify|يتحقّق من
+visualise|يتخيّل
+withhold|يحجب
+withstand|يصمد أمام
+yearn|يتوق
+exceptionally|بشكل استثنائي
+remarkably|بشكل لافت
+slightly|قليلًا
+somewhat|إلى حدّ ما
+entirely|تمامًا
+genuinely|حقًا / بصدق
+presumably|على الأرجح
+evidently|من الواضح
+undoubtedly|بلا شك
+primarily|في المقام الأول
+occasionally|أحيانًا
+frequently|بشكل متكرر
+rarely|نادرًا
+constantly|باستمرار
+eventually|في النهاية
+initially|في البداية
+subsequently|لاحقًا
+currently|حاليًا
+shortly|قريبًا
+promptly|فورًا دون تأخير
+instantly|على الفور
+simultaneously|في آنٍ واحد
+meanwhile|في هذه الأثناء
+furthermore|علاوةً على ذلك
+moreover|والأكثر من ذلك
+consequently|وبالتالي
+therefore|لذلك
+nonetheless|ومع ذلك
+likewise|وكذلك
+otherwise|وإلا
+namely|أي / تحديدًا
+overall|بشكل عام
+essentially|في جوهره
+specifically|على وجه التحديد
+abroad|في الخارج
+colleague|زميل عمل
+acquaintance|أحد المعارف
+rival|منافس
+mentor|مرشد / موجّه
+spectator|متفرّج
+ancestor|جدّ من الأسلاف
+sibling|أخ أو أخت
+obstacle|عقبة
+drawback|عيب / سلبية
+advantage|ميزة
+opportunity|فرصة
+challenge|تحدٍّ
+ambition|طموح
+determination|عزيمة / إصرار
+dilemma|معضلة
+outcome|نتيجة
+impact|أثر قوي
+incentive|حافز
+priority|أولوية
+alternative|بديل
+strategy|خطة / استراتيجية
+deadline|الموعد النهائي
+schedule|جدول المواعيد
+appointment|موعد
+venue|مكان إقامة الحدث
+accommodation|سكن / إقامة
+vacancy|وظيفة شاغرة
+salary|راتب
+revenue|إيرادات
+discount|خصم
+receipt|إيصال
+refund|استرداد المبلغ
+complaint|شكوى
+enquiry|استفسار
+recommendation|توصية
+perspective|وجهة نظر
+evidence|دليل
+insight|فهم عميق
+expertise|خبرة متخصصة
+aptitude|موهبة طبيعية
+capability|قدرة
+quantity|كمية
+majority|أغلبية
+fraction|جزء صغير
+shortage|نقص
+hazard|مصدر خطر
+catastrophe|كارثة
+dispute|خلاف / نزاع
+compromise|حلّ وسط
+affection|مودّة
+enthusiasm|حماس
+grief|حزن شديد على فقيد
+rage|غضب شديد
+despair|يأس
+nostalgia|حنين إلى الماضي
+reputation|سمعة
+integrity|نزاهة
+resilience|قدرة على التعافي
+courage|شجاعة
+imagination|خيال
+routine|روتين
+lifestyle|أسلوب حياة
+atmosphere|أجواء
+environment|البيئة المحيطة
+destination|وجهة
+journey|رحلة
+landscape|منظر طبيعي
+disappointed|خائب الأمل
+annoyed|منزعج قليلًا
+nervous|متوتّر
+worried|قلِق
+stressed|تحت ضغط نفسي
+shocked|مصدوم
+envious|يغبط / يحسد
+ashamed|خجلان من فعله
+guilty|يشعر بالذنب
+fed up|ضاق ذرعًا
+relaxed|مسترخٍ
+frightened|خائف
+uncomfortable|غير مرتاح
+awkward|محرج
+insecure|غير واثق من نفسه
+cheerful|مرح / مبتهج
+optimistic|متفائل
+pessimistic|متشائم
+resentful|ممتعض / حاقد
+amazing|مذهل
+brilliant|ذكي جدًا / لامع
+fantastic|رائع جدًا
+impressive|مثير للإعجاب
+incredible|لا يُصدَّق
+terrible|فظيع
+horrible|مريع / كريه
+excellent|ممتاز
+superior|أفضل من / متفوّق على
+delightful|لطيف جدًا / مبهج
+adorable|لطيف ومحبوب
+massive|ضخم جدًا
+huge|ضخم
+significant|كبير ومهم
+substantial|كبير / معتبَر
+vital|ضروري / حيوي
+minor|بسيط
+major|كبير ورئيسي
+bland|بلا طعم
+stale|بائت
+scorching|لاهب / شديد الحرارة
+mild|معتدل
+breezy|فيه نسيم لطيف
+current|حالي
+upcoming|القادم
+valid|ساري المفعول
+frequent|متكرر
+rapid|سريع
+breathtaking|يخطف الأنفاس
+appreciate|يقدّر / يشكر
+recommend|ينصح بـ
+encounter|يصادف / يواجه
+discuss|يناقش
+realise|يدرك فجأة
+recall|يتذكّر
+reply|يردّ على
+bring up|يطرح موضوعًا
+call off|يلغي
+reschedule|يغيّر الموعد
+receive|يستلم
+invest|يستثمر
+handle|يتعامل مع
+solve|يحلّ
+improve|يحسّن / يتحسّن
+prevent|يمنع
+protect|يحمي
+motivate|يحفّز
+influence|يؤثّر في
+deny|ينكر
+celebrate|يحتفل بـ
+congratulate|يهنّئ
+memorise|يحفظ عن ظهر قلب
+sign up|يسجّل اسمه
+apply for|يتقدّم لوظيفة
+graduate|يتخرّج
+retire|يتقاعد
+earn|يكسب
+quit|يترك / يتوقّف عن
+praise|يمدح
+indicate|يدلّ على
+benefit|يفيد
+oppose|يعارض
+overlook|يسهو عن
+decrease|ينخفض
+restore|يرمّم / يعيد
+retrieve|يسترجع
+seize|يغتنم
+undergo|يخضع لـ
+look forward to|يتطلّع إلى
+get along|ينسجم مع
+look after|يعتني بـ
+run out of|ينفد منه
+come up with|يخطر بباله / يبتكر
+get over|يتعافى من / يتجاوز
+achievement|إنجاز
+goal|هدف
+purpose|غرض
+consequence|عاقبة
+disadvantage|عيب / سلبية
+concern|مصدر قلق
+conflict|صراع
+progress|تقدّم
+attitude|موقف / طريقة التفكير
+effort|مجهود
+solution|حلّ
+variety|تنوّع
+knowledge|معرفة
+anxiety|قلق شديد
+warranty|ضمان المنتج
+feedback|ملاحظات على العمل
+assumption|افتراض
+particularly|خصوصًا
+definitely|بالتأكيد
+absolutely|تمامًا
+immediately|فورًا
+gradually|تدريجيًا
+apparently|على ما يبدو
+fortunately|لحسن الحظ
+unfortunately|للأسف
+approximately|تقريبًا
+hardly|بالكاد
+nearly|تقريبًا / يكاد
+recently|مؤخرًا
+suddenly|فجأة
+barely|بالكاد

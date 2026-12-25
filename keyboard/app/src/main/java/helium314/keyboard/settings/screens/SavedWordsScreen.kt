@@ -46,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import androidx.core.text.BidiFormatter
 import androidx.core.content.edit
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.learning.BrainHost
@@ -196,6 +197,9 @@ private fun <T> Choice(title: String, options: List<Pair<String, T>>, chosen: T,
     }
 }
 
+/** An English sentence inside the Arabic app stays one piece, punctuation and all. */
+internal fun english(sentence: String): String = BidiFormatter.getInstance().unicodeWrap(sentence)
+
 @Composable
 private fun WordRow(word: String, learned: Boolean, onRemove: () -> Unit) {
     val ctx = LocalContext.current
@@ -203,8 +207,8 @@ private fun WordRow(word: String, learned: Boolean, onRemove: () -> Unit) {
     val note = when {
         QuickSaveRules.isArabic(word) -> null
         card == null -> stringResource(R.string.learning_word_not_in_library)
-        card.tone == "formal" -> stringResource(R.string.learning_word_formal, card.meaning)
-        else -> card.meaning
+        card.tone == "formal" -> stringResource(R.string.learning_word_formal, english(card.meaning))
+        else -> english(card.meaning)
     }
     Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {

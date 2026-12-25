@@ -68,6 +68,9 @@ class JudgeSettings(
     /** How well a spelling fix must fit to be shown; a very likely slip may score lower. */
     val typoBar: Double = -8.0,
     val likelyTypoBar: Double = -12.0,
+    /** Choosing a spelling: how much each slip counts against it, and how much a common word counts for it. */
+    val slipCost: Double = 2.0,
+    val commonWordWeight: Double = 0.0,
 ) {
     /** [signal] is only asked for the signals this formula uses, so the others cost nothing. */
     fun probability(signal: (String) -> Double): Double {
@@ -82,7 +85,8 @@ class JudgeSettings(
             fun numbers(key: String) = o.getJSONArray(key).let { a -> DoubleArray(a.length()) { a.getDouble(it) } }
             val names = o.getJSONArray("names").let { a -> List(a.length()) { a.getString(it) } }
             return JudgeSettings(names, numbers("mu"), numbers("sd"), numbers("w"), o.getDouble("threshold"),
-                o.optDouble("typoBar", -8.0), o.optDouble("likelyTypoBar", -12.0))
+                o.optDouble("typoBar", -8.0), o.optDouble("likelyTypoBar", -12.0),
+                o.optDouble("slipCost", 2.0), o.optDouble("commonWordWeight", 0.0))
         }
     }
 }
@@ -168,15 +172,20 @@ class Judge(
         }
     }
 
-    /** Which close spelling did the typist mean? Weighs how well it fits against how big the slip is. */
+    /**
+     * Which close spelling did the typist mean? Weighs how well it fits against how big the slip is
+     * and how common the word is.
+     */
     fun choose(text: String, start: Int, end: Int, candidates: List<Typos.Candidate>): SpellingPick? =
-        candidates.map { SpellingPick(it.word, it.cost, fit(text.substring(0, start), it.word, text.substring(end)) - SLIP_COST * it.cost) }
-            .maxByOrNull { it.value }
+        candidates.map {
+            val fits = fit(text.substring(0, start), it.word, text.substring(end))
+            val common = settings.commonWordWeight * (logFrequency[it.word] ?: UNKNOWN_FREQUENCY)
+            SpellingPick(it.word, it.cost, fits - settings.slipCost * it.cost + common)
+        }.maxByOrNull { it.value }
 
     private companion object {
         const val FIT_CONTEXT = 40
         const val PAIR_CONTEXT = 32
-        const val SLIP_COST = 2.0
         val UNKNOWN_FREQUENCY = ln(1e-8)
         val RARITY_WORDS = Regex("[a-z']+")
     }

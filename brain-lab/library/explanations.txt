@@ -1,0 +1,962 @@
+# One short explanation for each "plain word -> saved word" pair: saved word|plain word|explanation
+exhaust|tired|“Exhausted” is much stronger than “tired”: you have no energy left.
+exhaust|worn out|“Exhausted” and “worn out” are equally strong; “exhausted” also suits writing.
+exhaust|tired out|One word instead of two, and it sounds stronger.
+exhaust|knackered|“Knackered” is British slang. “Exhausted” works with anyone.
+exhaust|tiring|“Exhausting” is stronger than “tiring”: it takes all your energy.
+exhaust|tire|To “exhaust” someone is to make them very tired, not just tired.
+delighted|happy|“Delighted” is happier and warmer, especially about news or an invitation.
+delighted|glad|“Delighted” is much stronger than “glad”.
+delighted|pleased|“Delighted” shows more joy than “pleased”.
+postpone|put off|“Postpone” is clearer than “put off” for meetings and events.
+postpone|push back|“Postpone” is more common in writing than “push back”.
+reluctant|unwilling|“Reluctant” is softer: you may still do it, but you don’t want to.
+reluctant|not willing|One word for “not really wanting to”.
+reluctant|hesitant|“Hesitant” is being unsure; “reluctant” is not wanting to.
+hilarious|funny|“Hilarious” is very funny, the kind that makes you laugh out loud.
+crucial|important|“Crucial” is stronger: everything depends on it.
+crucial|essential|“Crucial” stresses that success depends on it.
+crucial|vital|“Crucial” and “vital” mean almost the same; it adds variety.
+eager|excited to|“Eager to” shows you really want to start.
+eager|keen to|“Eager” is a bit stronger than “keen”.
+purchase|buy|“Purchase” is the formal word for “buy”.
+enormous|huge|“Enormous” means the same as “huge”; it adds variety.
+enormous|massive|“Enormous” sounds a little more careful than “massive”.
+enormous|big|“Enormous” is much bigger than “big”.
+enormous|giant|“Enormous” is the more usual word for amounts and problems.
+furious|angry|“Furious” is much stronger than “angry”.
+furious|mad|“Furious” is clearer: “mad” can also mean crazy.
+reckon|think|“Reckon” is a casual way to give your opinion or guess.
+brief|short|“Brief” means short in time: meetings, calls, messages.
+brief|quick|“Brief” means it did not last long; “quick” often means fast.
+gorgeous|beautiful|“Gorgeous” is warmer and more expressive than “beautiful”.
+gorgeous|lovely|“Gorgeous” is much stronger than “lovely”.
+gorgeous|pretty|“Gorgeous” is far stronger than “pretty”.
+overwhelm|stressed out|“Overwhelmed” means there is too much to cope with.
+overwhelm|stressed|“Overwhelmed” is stronger: you can’t handle it all.
+overwhelm|swamped|“Overwhelmed” also describes feelings, not only work.
+nevertheless|even so|“Nevertheless” is the more polished way to say “even so”.
+figure out|solve|“Figure out” is the everyday way to say you found the answer.
+figure out|work out|Both mean find the answer; “figure out” can’t be mistaken for exercise.
+thrilled|happy|“Thrilled” is very happy and excited about something.
+thrilled|excited|“Thrilled” adds joy to excitement.
+grateful|thankful|“Grateful” is warmer and more common in messages.
+anxious|worried|“Anxious” is a stronger, nervous kind of worry about what may happen.
+anxious|nervous|“Anxious” includes worry, not only nerves.
+terrified|scared|“Terrified” is extremely scared.
+terrified|frightened|“Terrified” is much stronger than “frightened”.
+devastated|very sad|“Devastated” is deep shock and sadness after bad news.
+devastated|heartbroken|“Devastated” also fits bad results and losses, not only love.
+miserable|unhappy|“Miserable” is stronger: unhappy and uncomfortable.
+frustrated|annoyed|“Frustrated” means annoyed because you can’t change something.
+frustrated|fed up|“Frustrated” is the more neutral way to say “fed up”.
+embarrassed|ashamed|“Embarrassed” is feeling silly; “ashamed” is about doing wrong.
+relieved|glad|“Relieved” is being glad that a worry is over.
+confused|mixed up|“Confused” is the usual word when you don’t understand.
+curious|interested|“Curious” means you really want to know.
+proud|happy|“Proud” is being happy about what you or someone close achieved.
+upset|sad|“Upset” is sad with worry or anger after something happened.
+jealous|envious|“Jealous” is the everyday word for “envious”.
+stunned|shocked|“Stunned” means so surprised that you can’t react.
+stunned|surprised|“Stunned” is far stronger than “surprised”.
+amazed|surprised|“Amazed” is very surprised, usually by something good.
+hopeful|optimistic|“Hopeful” is about one thing you wish for; “optimistic” is a general outlook.
+lonely|so alone|“Lonely” is the sad feeling of being alone.
+lonely|feel alone|“Alone” means no one is there; “lonely” is how it feels.
+starving|very hungry|“Starving” is a casual way to say very hungry.
+starving|hungry|“Starving” is much stronger than “hungry”.
+freezing|very cold|One strong word: “freezing” means extremely cold.
+freezing|cold|“Freezing” is much colder than “cold”.
+boiling|very hot|“Boiling” is a casual way to say very hot.
+boiling|hot|“Boiling” is much stronger than “hot”.
+soaked|very wet|“Soaked” means completely wet.
+soaked|wet|“Soaked” is wet all the way through.
+filthy|very dirty|One strong word for very dirty.
+filthy|dirty|“Filthy” is much worse than “dirty”.
+spotless|very clean|“Spotless” means not one mark.
+spotless|clean|“Spotless” is perfectly clean.
+tiny|very small|One word for very small.
+tiny|small|“Tiny” is much smaller than “small”.
+vast|huge|“Vast” is used for very large areas and amounts.
+vast|very large|One word for very large, often areas or amounts.
+spacious|big|“Spacious” says a place has a lot of room inside.
+spacious|roomy|“Spacious” is more common than “roomy” in writing.
+cramped|crowded|“Cramped” means there isn’t enough room to move.
+cramped|small|“Cramped” means too small to be comfortable.
+cramped|tight|“Cramped” describes spaces; “tight” often describes clothes.
+crowded|busy|“Crowded” means full of people.
+crowded|full|“Crowded” is for too many people in one place.
+deserted|empty|“Deserted” is empty of people, often strangely quiet.
+delicious|very tasty|“Delicious” is the most natural word for food you loved.
+delicious|tasty|“Delicious” is stronger praise than “tasty”.
+delicious|yummy|“Yummy” sounds childish; “delicious” suits everyone.
+disgusting|gross|“Disgusting” is the standard word; “gross” is slang.
+disgusting|very bad|“Disgusting” means so bad it makes you feel sick.
+stunning|very beautiful|“Stunning” is so beautiful that it surprises you.
+stunning|amazing|“Stunning” is about how something looks.
+hideous|very ugly|One strong word for very ugly.
+hideous|ugly|“Hideous” is much stronger than “ugly”.
+fascinating|very interesting|One word for very interesting.
+fascinating|interesting|“Fascinating” holds all your attention.
+tedious|boring|“Tedious” is boring because it is long and repetitive.
+awful|very bad|“Awful” is a natural way to say very bad.
+awful|bad|“Awful” is stronger than “bad”.
+awful|terrible|“Awful” and “terrible” mean about the same; it adds variety.
+superb|very good|“Superb” means excellent, of top quality.
+superb|excellent|“Superb” is a livelier word than “excellent”.
+outstanding|excellent|“Outstanding” means better than all the others.
+decent|not bad|“Decent” means good enough, said positively.
+mediocre|average|“Mediocre” says it was not good; “average” is neutral.
+mediocre|so so|“Mediocre” is the proper word for “so-so”.
+flawless|perfect|“Flawless” means without any mistake at all.
+pricey|expensive|“Pricey” is a casual word for expensive.
+affordable|cheap|“Affordable” sounds positive; “cheap” can mean low quality.
+affordable|not expensive|One word: you can pay for it easily.
+unbearable|too much|“Unbearable” means you really can’t stand it.
+tough|hard|“Tough” is a common way to describe a difficult time.
+tough|difficult|“Tough” is more casual and suggests struggle.
+challenging|difficult|“Challenging” is positive: hard, but it tests you.
+challenging|hard|“Challenging” sounds less negative than “hard”.
+straightforward|simple|“Straightforward” means clear steps, nothing tricky.
+straightforward|easy|“Straightforward” says it is easy to understand or do.
+convenient|easy|“Convenient” means it suits your time or place.
+convenient|handy|“Convenient” is the more common word in writing.
+essential|necessary|“Essential” is stronger: you can’t do without it.
+essential|needed|“Essential” means absolutely needed.
+obvious|clear|“Obvious” is so clear that anyone can see it.
+accurate|correct|“Accurate” means correct in every detail.
+accurate|exact|“Accurate” is close to the truth; “exact” is to the last detail.
+reliable|trustworthy|“Reliable” means it always works as expected.
+reliable|dependable|“Reliable” is the more common of the two.
+genuine|real|“Genuine” stresses that it is not fake.
+genuine|true|“Genuine” is used for sincere people and feelings.
+ridiculous|silly|“Ridiculous” is stronger than “silly”.
+ridiculous|crazy|“Ridiculous” says it makes no sense.
+outrageous|shocking|“Outrageous” is shocking and also unfair.
+gloomy|dark|“Gloomy” is dark in a sad way.
+gloomy|grey|“Gloomy” adds the sad mood of a grey sky.
+gloomy|gray|“Gloomy” adds the sad mood of a gray sky.
+chilly|cold|“Chilly” is a little cold, not freezing.
+humid|sticky|“Humid” is the proper word for hot, wet air.
+cozy|comfortable|“Cozy” is warm and comfortable, like home.
+cozy|warm|“Cozy” is warm in a pleasant, relaxing way.
+noisy|loud|“Noisy” describes places or people that make a lot of sound.
+peaceful|quiet|“Peaceful” is quiet and relaxing.
+peaceful|calm|“Peaceful” is calm with no trouble.
+hectic|busy|“Hectic” is very busy and rushed.
+hectic|crazy|“Hectic” is clearer than “crazy” for a busy day.
+rare|unusual|“Rare” means it doesn’t happen often.
+rare|uncommon|“Rare” is even less common than “uncommon”.
+weird|strange|“Weird” is the casual word for strange.
+weird|odd|“Weird” is stronger and more casual than “odd”.
+ancient|very old|“Ancient” is thousands of years old, or said for fun.
+fragile|delicate|“Fragile” means it breaks easily.
+fragile|easy to break|One word for “easy to break”.
+sturdy|strong|“Sturdy” is strong and well made, for things.
+sturdy|solid|“Sturdy” says it won’t break or shake.
+vivid|bright|“Vivid” colours are bright and full of life.
+vivid|clear|A “vivid” memory or dream is very clear and detailed.
+fluent|good|“Fluent” means you speak a language easily.
+confident|sure|“Confident” is being sure of yourself.
+generous|kind|“Generous” is kind with money, time or gifts.
+stubborn|hard headed|“Stubborn” is the usual word for not changing your mind.
+polite|nice|“Polite” means having good manners.
+polite|respectful|“Polite” is about manners in speaking and acting.
+rude|impolite|“Rude” is the everyday word, and stronger.
+rude|not polite|One word for “not polite”.
+honest|truthful|“Honest” is the more common word.
+patient|calm|“Patient” is staying calm while you wait.
+fierce|strong|“Fierce” is strong and aggressive.
+fierce|intense|“Fierce” adds a feeling of fighting.
+arrange|set up|“Arrange” is clearer for meetings and plans.
+arrange|organise|“Arrange” is used for times, meetings and trips.
+arrange|organize|“Arrange” is used for times, meetings and trips.
+attend|go to|“Attend” is the proper word for events and classes.
+achieve|reach|“Achieve” shows you got it through effort.
+adore|love|“Adore” is to love very much.
+admire|look up to|One word: you respect someone and think highly of them.
+apologise|say sorry|“Apologise” is a fuller, more serious “say sorry”.
+avoid|stay away from|One word for keeping away from something.
+boost|increase|“Boost” is to raise and make stronger.
+boost|raise|“Boost” suggests help that lifts something up.
+browse|look around|“Browse” is looking without a plan to buy.
+clarify|clear up|“Clarify” is the usual word in messages and work.
+clarify|explain|“Clarify” is explaining something that was unclear.
+collaborate|work together|One word for working together on a project.
+concentrate|focus|“Concentrate” and “focus” mean the same; it adds variety.
+consider|think about|“Consider” is thinking carefully before deciding.
+convince|persuade|“Convince” is making someone believe something.
+cope with|deal with|“Cope with” is managing something difficult.
+tackle|deal with|“Tackle” is facing a problem with determination.
+tackle|handle|“Tackle” suggests real effort on a hard problem.
+demolish|knock down|“Demolish” is the proper word for destroying buildings.
+demolish|tear down|“Demolish” is the proper word for destroying buildings.
+discover|find out|“Discover” is finding something for the first time.
+ensure|make sure|“Ensure” is a neater way to say “make sure”, good in emails.
+estimate|guess|“Estimate” is a careful guess about a number.
+examine|look at|“Examine” is looking very carefully.
+examine|check|“Examine” is a closer, more careful check.
+exceed|go over|“Exceed” is the formal way to say go over a limit.
+explore|walk around|“Explore” is going around to discover a place.
+gather|get together|“Gather” is coming together as a group.
+gather|collect|“Gather” is bringing things or people into one place.
+grab|get|“Grab” is a casual “get quickly”, like a coffee.
+inform|tell|“Inform” is telling someone officially.
+inform|let know|“Inform” is the formal “let know”.
+install|put in|“Install” is the proper word for software and equipment.
+install|set up|“Install” is putting software in place.
+investigate|look into|“Investigate” is examining to find the truth.
+maintain|keep up|“Maintain” is keeping something at the same level.
+negotiate|discuss|“Negotiate” is discussing to reach a deal.
+obtain|get|“Obtain” is formal: get something by a process.
+occur|happen|“Occur” is the formal word for “happen”.
+overcome|get over|“Overcome” is succeeding against a fear or problem.
+participate|take part|One word for “take part”, common in writing.
+predict|guess|“Predict” is saying what will happen.
+prepare|get ready|“Prepare” is one word for getting ready.
+recover|get better|“Recover” is getting healthy again.
+refuse|say no to|“Refuse” is one clear word for “say no to”.
+refuse|say no|“Refuse” means you firmly will not.
+reject|turn down|“Reject” is saying no to an offer or application.
+rely on|depend on|“Rely on” shows trust in someone’s help.
+rely on|count on|“Rely on” suits speaking and writing.
+renovate|fix up|“Renovate” is improving an old building or room.
+renovate|redo|“Renovate” is the proper word for rooms and houses.
+request|ask for|“Request” is asking politely and officially.
+resign|quit|“Resign” is officially leaving a job.
+resolve|sort out|“Resolve” is finding a solution, good in work messages.
+resolve|fix|“Resolve” suits problems between people or issues.
+respond|reply|“Respond” is the more formal “reply”.
+respond|answer|“Respond” covers any formal reaction.
+revise|go over|“Revise” is studying again before an exam.
+revise|study|“Revise” means study what you already learned.
+scold|tell off|“Scold” is speaking angrily to someone who did wrong.
+struggle|find it hard|One word: you try hard and it is difficult.
+submit|hand in|“Submit” is the official word for giving in work.
+submit|send in|“Submit” is the official word for sending a form or work.
+succeed|do well|“Succeed” is reaching what you wanted.
+tolerate|put up with|“Tolerate” is one word for accepting something unpleasant.
+tolerate|stand|“Tolerate” is more exact than “stand”.
+vanish|disappear|“Vanish” is disappearing suddenly and completely.
+wander|walk around|“Wander” is walking slowly with no plan.
+wander|stroll|“Wander” means no clear direction.
+withdraw|take out|“Withdraw” is the banking word for taking out money.
+boast|show off|“Boast” is talking too proudly about yourself.
+distribute|hand out|“Distribute” is giving things to many people.
+distribute|give out|“Distribute” is the proper word for large amounts.
+commence|start|“Commence” is a very formal “start”.
+commence|begin|“Commence” is a very formal “begin”.
+demonstrate|show|“Demonstrate” is showing how something works.
+implement|carry out|“Implement” is putting a plan into action.
+implement|put in place|“Implement” is one formal word for “put in place”.
+prohibit|ban|“Prohibit” is the formal word for “ban”.
+emphasise|highlight|“Emphasise” shows something is especially important.
+encourage|push|“Encourage” is kinder than “push”: you give confidence.
+encourage|motivate|“Encourage” is giving someone confidence to try.
+enhance|improve|“Enhance” is a formal “make even better”.
+expand|grow|“Expand” is used for businesses getting bigger.
+reduce|lower|“Reduce” is the usual word for costs and amounts.
+reduce|cut|“Reduce” is clearer and more formal than “cut”.
+cherish|treasure|“Cherish” is loving and caring about something deeply.
+assist|help|“Assist” is the polite, formal “help”.
+anticipate|expect|“Anticipate” is expecting and getting ready.
+pursue|go after|“Pursue” is working toward a goal over time.
+pursue|follow|“Pursue” suggests real effort for a dream or career.
+rescue|save|“Rescue” is saving someone from danger.
+ecstatic|so happy|“Ecstatic” is extremely happy.
+content|satisfied|“Content” is quietly happy with what you have.
+elated|very happy|“Elated” is very happy and excited by news.
+gloriously|beautifully|“Gloriously” is beautifully in a grand way.
+heartbroken|very sad|“Heartbroken” is deep sadness, often after a loss.
+gutted|very disappointed|“Gutted” is British slang for very disappointed.
+sorrowful|sad|“Sorrowful” is a formal, deep “sad”.
+irritated|annoyed|“Irritated” is annoyed by something small that goes on.
+livid|very angry|“Livid” is extremely angry.
+astonished|very surprised|One word for very surprised.
+speechless|shocked|“Speechless” is so surprised you can’t talk.
+petrified|very scared|“Petrified” is too scared to move.
+tense|nervous|“Tense” is nervous and unable to relax.
+restless|unable to relax|One word for not being able to keep still.
+apprehensive|worried|“Apprehensive” is worried about something coming.
+enthusiastic|keen|“Enthusiastic” shows more energy than “keen”.
+passionate|very interested in|“Passionate about” shows you care strongly.
+exhilarated|very excited|“Exhilarated” is excited and full of energy.
+drowsy|sleepy|“Drowsy” is almost asleep, like after medicine.
+refreshed|rested|“Refreshed” is full of new energy.
+ravenous|very hungry|“Ravenous” is extremely hungry.
+parched|very thirsty|“Parched” is extremely thirsty.
+composed|calm|“Composed” is calm and in control.
+serene|very calm|“Serene” is very calm and beautiful.
+cluttered|messy|“Cluttered” is full of too many things.
+tidy|neat|“Tidy” means everything is in its place.
+immaculate|very clean|“Immaculate” is perfectly clean and neat.
+shabby|old and worn|One word for old and in bad shape.
+dilapidated|run down|“Dilapidated” is falling apart, for buildings.
+charming|lovely|“Charming” has an attractive character, like a town.
+elegant|stylish|“Elegant” is stylish in a graceful way.
+dull|boring|“Dull” means about the same as “boring”; it adds variety.
+monotonous|repetitive|“Monotonous” is repetitive and boring.
+riveting|very interesting|“Riveting” is so interesting you can’t look away.
+intriguing|interesting|“Intriguing” makes you want to know more.
+captivating|very attractive|“Captivating” holds your attention.
+captivating|very interesting|“Captivating” holds all your attention.
+amusing|funny|“Amusing” makes you smile; it is milder.
+absurd|ridiculous|“Absurd” makes no sense at all.
+bizarre|very strange|One word for very strange.
+peculiar|strange|“Peculiar” is strange in a particular way.
+peculiar|odd|“Peculiar” sounds more careful than “odd”.
+ordinary|normal|“Ordinary” means nothing special.
+remarkable|amazing|“Remarkable” is worth noticing, good in writing too.
+phenomenal|amazing|“Phenomenal” is extremely impressive.
+terrific|great|“Terrific” is a warm, casual “great”.
+splendid|wonderful|“Splendid” is a British, old-style “wonderful”.
+dreadful|terrible|“Dreadful” means about the same as “terrible”; British.
+appalling|terrible|“Appalling” is so bad that it shocks you.
+appalling|shocking|“Appalling” is shocking in a very bad way.
+atrocious|very bad|“Atrocious” is extremely bad.
+substandard|poor quality|“Substandard” is below the expected level.
+adequate|enough|“Adequate” is good enough, but not more.
+sufficient|enough|“Sufficient” is the formal “enough”.
+insufficient|not enough|One formal word for “not enough”.
+scarce|hard to find|One word: there is not much of it.
+plentiful|easy to find|One word: there is a lot of it.
+immense|huge|“Immense” stresses size you can hardly measure.
+immense|very big|One word for extremely big.
+minuscule|very small|“Minuscule” is extremely small.
+lengthy|long|“Lengthy” is long, often too long.
+swift|quick|“Swift” is a formal “quick”, common in replies.
+swift|fast|“Swift” is a formal word for something done fast.
+punctual|on time|“Punctual” describes someone who is never late.
+imminent|coming soon|“Imminent” means about to happen.
+previous|earlier|“Previous” means the one before.
+constant|non stop|“Constant” never stops.
+temporary|short term|“Temporary” lasts only for a while.
+permanent|lasting|“Permanent” stays forever.
+wealthy|rich|“Wealthy” is a politer word than “rich”.
+broke|out of money|“Broke” is casual for having no money.
+frugal|careful with money|“Frugal” means not wasting money.
+exorbitant|very expensive|“Exorbitant” is far too expensive.
+complimentary|free of charge|“Complimentary” is given free, like hotel breakfast.
+compulsory|required|“Compulsory” must be done by rule.
+compulsory|mandatory|Both mean you must; it adds variety.
+optional|not required|“Optional” means you can choose.
+prohibited|banned|“Prohibited” is the official word for banned.
+prohibited|not allowed|One official word for “not allowed”.
+eligible|allowed to apply|“Eligible” means you meet the conditions.
+unavailable|not available|One word for “not available”.
+accessible|easy to reach|“Accessible” is easy to get to or use.
+nearby|close by|“Nearby” means not far.
+spontaneous|unplanned|“Spontaneous” is done on a sudden idea, in a good way.
+inevitable|unavoidable|“Inevitable” will surely happen.
+feasible|doable|“Feasible” is the formal “doable”.
+viable|workable|“Viable” can succeed in real life.
+futile|pointless|“Futile” will have no result.
+detrimental|harmful|“Detrimental” is a formal “harmful”.
+hazardous|dangerous|“Hazardous” is used for chemicals and warnings.
+perilous|very dangerous|“Perilous” is full of danger.
+cautious|careful|“Cautious” avoids any risk.
+reckless|careless|“Reckless” ignores danger, stronger than “careless”.
+courageous|brave|“Courageous” is brave when it is hard.
+timid|shy|“Timid” is shy and easily frightened.
+arrogant|full of himself|“Arrogant” is thinking you are better than others.
+humble|modest|“Humble” is not proud of yourself.
+considerate|thoughtful|“Considerate” thinks about others’ comfort.
+compassionate|caring|“Compassionate” feels for others’ pain.
+ruthless|cruel|“Ruthless” shows no pity to get what it wants.
+sincere|heartfelt|“Sincere” means honestly meant.
+deceitful|dishonest|“Deceitful” actively tries to trick.
+gullible|easy to fool|“Gullible” believes anything.
+sceptical|doubtful|“Sceptical” is not ready to believe.
+open-minded|open to new ideas|One word for welcoming new ideas.
+narrow-minded|closed minded|The usual word for not accepting new ideas.
+diligent|hardworking|“Diligent” works carefully as well as hard.
+diligent|hard working|“Diligent” works carefully as well as hard.
+competent|skilled|“Competent” can do the job well.
+inexperienced|new to the job|One word for lacking experience.
+versatile|useful in many ways|One word: it can do many things.
+resourceful|good at solving problems|One word for clever at finding ways.
+articulate|well spoken|“Articulate” expresses ideas clearly.
+talkative|chatty|“Talkative” is the neutral word; “chatty” is casual.
+hospitable|welcoming|“Hospitable” is generous and kind to guests.
+hostile|unfriendly|“Hostile” is much stronger: angry or against you.
+reluctantly|unwillingly|“Reluctantly” means you did it without wanting to.
+adapt|get used to|“Adapt to” is changing to fit a new situation.
+adjust|change slightly|“Adjust” is one word for a small change.
+admit|own up|“Admit” is the more common word.
+allocate|set aside|“Allocate” is setting money or time for a purpose.
+announce|make known|“Announce” is telling people officially.
+announce|tell everyone|“Announce” is one word for telling everyone.
+approve|sign off on|“Approve” is officially agreeing.
+argue|quarrel|“Argue” is the everyday word.
+arise|come up|“Arise” is a formal “come up”.
+assemble|put together|“Assemble” is joining parts.
+astonish|really surprise|“Astonish” is to surprise very much.
+attempt|try to|“Attempt” is a formal “try”.
+authorise|give permission|“Authorise” is giving official permission.
+ban|forbid|“Ban” is the usual word in rules and news.
+bargain|haggle|“Bargain” is discussing to get a lower price.
+bewilder|confuse|“Bewilder” is to confuse completely.
+broaden|widen|“Broaden” is used for your mind and knowledge.
+collapse|fall down|“Collapse” is falling suddenly.
+collide|crash into|“Collide” is hitting each other.
+commend|praise|“Commend” is formal praise.
+compensate|make up for|“Compensate” is paying or balancing for a loss.
+comply|go along with|“Comply” is obeying a rule.
+conceal|hide|“Conceal” is a formal “hide”.
+concede|give in|“Concede” is admitting the other side is right.
+conclude|wrap up|“Conclude” is a formal way to end.
+condemn|speak out against|“Condemn” is saying something is very wrong.
+confirm|make certain|“Confirm” is saying it is definitely true.
+confront|face up to|“Confront” is facing something directly.
+consume|use up|“Consume” is a formal “use up”.
+contribute|chip in|“Contribute” is the standard word for “chip in”.
+cooperate|help each other|One word for working together.
+crave|really want|“Crave” is wanting something very badly.
+criticise|find fault with|One word for saying what is wrong.
+crumble|fall apart|“Crumble” is breaking into small pieces.
+dash|rush|“Dash” is going very quickly, casual.
+deceive|trick|“Deceive” is making someone believe something false.
+decline|turn down|“Decline” is a polite way to refuse.
+decline|say no to|“Decline” is saying no politely.
+dedicate|devote|“Dedicate” is giving your time fully.
+defend|stand up for|“Defend” is protecting someone or something.
+defer|delay|“Defer” is formally moving to later.
+deliberately|on purpose|One word for “on purpose”.
+deprive|take away from|“Deprive of” is stopping someone having something.
+deserve|have earned|“Deserve” means it is right that you get it.
+detect|notice|“Detect” is finding something hidden.
+detect|pick up on|“Detect” is noticing something hard to see.
+deteriorate|get worse|“Deteriorate” is a formal “get worse”.
+devise|come up with|“Devise” is planning or inventing carefully.
+devise|think up|“Devise” is inventing a plan.
+diminish|get smaller|“Diminish” is becoming less.
+diminish|lessen|“Diminish” is a formal “lessen”.
+disclose|reveal|“Disclose” is officially making something known.
+dismiss|sack|“Dismiss” is the formal word for “sack”.
+disperse|spread out|“Disperse” is moving apart, like a crowd.
+disregard|ignore|“Disregard” is a formal “ignore”.
+dread|fear|“Dread” is fearing something that is coming.
+elaborate|explain more|“Elaborate” is giving more detail.
+embark|set out on|“Embark on” is starting something big.
+emigrate|move abroad|One word for leaving to live in another country.
+endure|suffer through|“Endure” is bearing something patiently.
+enquire|ask about|“Enquire” is a polite, formal “ask”.
+enrol|sign up|“Enrol” is officially joining a course.
+entail|involve|“Entail” is needing something as part of it.
+envisage|imagine|“Envisage” is picturing a future plan.
+evaluate|rate|“Evaluate” is judging carefully.
+evolve|change over time|One word for slow change.
+excel|do really well|“Excel” is being very good at something.
+exclude|leave out|“Exclude” is a formal “leave out”.
+exhibit|display|“Exhibit” is showing publicly, like in a museum.
+expel|kick out|“Expel” is officially forcing someone to leave.
+exploit|take advantage of|“Exploit” is using fully, often unfairly.
+facilitate|make easier|“Facilitate” is a formal “make easier”.
+fade|lose colour|“Fade” is slowly losing colour or strength.
+flee|run away from|“Flee” is escaping from danger.
+flourish|thrive|“Flourish” is growing strongly and well.
+foresee|see coming|“Foresee” is knowing before it happens.
+generate|create|“Generate” is producing, like energy or income.
+generate|produce|“Generate” is often used for power and money.
+glance|look quickly at|“Glance at” is one word for a quick look.
+glare|stare angrily|“Glare” is an angry stare.
+grasp|get the idea of|“Grasp” is understanding something.
+grumble|complain|“Grumble” is complaining quietly and often.
+grumble|moan|“Grumble” is a softer, low complaint.
+halt|bring to a stop|“Halt” is one formal word for stop.
+harass|keep bothering|“Harass” is annoying someone again and again.
+hasten|speed up|“Hasten” is a formal “speed up”.
+hinder|get in the way of|“Hinder” is making progress difficult.
+illustrate|show with an example|“Illustrate” is explaining with an example.
+imply|hint at|“Imply” is suggesting without saying.
+inhabit|live in|“Inhabit” is a formal “live in”.
+inhibit|hold back|“Inhibit” is preventing or slowing.
+insist|keep saying|“Insist” is saying firmly and not changing.
+intend|plan to|“Intend to” is having it as your aim.
+intervene|step in|“Intervene” is acting to stop something.
+linger|stay around|“Linger” is staying longer than expected.
+loathe|really hate|“Loathe” is to hate very much.
+loiter|hang about|“Loiter” is waiting around with no purpose.
+magnify|make bigger|“Magnify” is making something look bigger.
+migrate|move south|“Migrate” is moving with the seasons.
+minimise|keep low|“Minimise” is making as small as possible.
+minimise|cut down on|“Minimise” is reducing as much as you can.
+mock|make fun of|“Mock” is laughing at someone unkindly.
+monitor|keep an eye on|“Monitor” is watching carefully over time.
+narrate|tell the story of|“Narrate” is telling a story.
+neglect|not look after|“Neglect” is failing to care for.
+neglect|not take care of|“Neglect” is failing to care for.
+obey|do as told|“Obey” is doing what you are told.
+offend|hurt feelings|“Offend” is making someone feel insulted.
+omit|leave out|“Omit” is a formal “leave out”.
+outweigh|matter more than|“Outweigh” is being more important than.
+oversee|be in charge of|“Oversee” is watching over work.
+perceive|see as|“Perceive as” is understanding something in a way.
+persevere|keep trying|“Persevere” is not giving up when it is hard.
+plead|beg|“Plead” is asking strongly and emotionally.
+plunge|drop sharply|“Plunge” is falling fast and far.
+ponder|think over|“Ponder” is thinking deeply and slowly.
+possess|own|“Possess” is a formal “own” or “have”.
+precede|come before|“Precede” is happening before.
+presume|suppose|“Presume” is thinking it is true without proof.
+presume|assume|“Presume” is very close to “assume”.
+prevail|win in the end|“Prevail” is succeeding after struggle.
+proceed|go ahead|“Proceed” is a formal “go ahead”.
+procrastinate|keep putting off|One word for delaying what you should do.
+procure|get supplies of|“Procure” is formally obtaining goods.
+prolong|make longer|“Prolong” is making something last longer.
+prolong|drag out|“Prolong” is the neutral way to say “drag out”.
+provoke|stir up|“Provoke” is causing anger or a reaction.
+ration|share out|“Ration” is sharing limited amounts.
+rebuild|build again|One word for building again.
+recede|go back down|“Recede” is moving back, like flood water.
+reckon with|take into account|“Reckon with” is seriously considering something hard.
+reconcile|make up with|“Reconcile with” is becoming friends again.
+rectify|put right|“Rectify” is formally correcting a mistake.
+refine|fine tune|“Refine” is improving by small changes.
+refrain|hold back from|“Refrain from” is politely not doing something.
+rejoice|be very happy|“Rejoice” is feeling and showing great joy.
+relish|really enjoy|“Relish” is enjoying something very much.
+reminisce|talk about old times|One word for sharing happy memories.
+repay|pay back|“Repay” is returning money or a favour.
+replenish|fill up again|“Replenish” is restoring a supply.
+reprimand|tell off|“Reprimand” is an official telling off.
+resemble|look like|“Resemble” is a formal “look like”.
+resent|feel bitter about|“Resent” is feeling angry about unfairness.
+restrain|hold back|“Restrain” is stopping someone or yourself.
+restrict|limit|“Restrict” is keeping within strict limits.
+resume|start again|“Resume” is starting again after a break.
+retain|hold on to|“Retain” is a formal “keep”.
+retaliate|hit back|“Retaliate” is attacking in return.
+retaliate|get back at|“Retaliate” is the formal “get back at”.
+revive|bring back to life|“Revive” is making alive or active again.
+safeguard|protect|“Safeguard” is protecting against future harm.
+saunter|stroll|“Saunter” is walking in a very relaxed way.
+scatter|throw around|“Scatter” is spreading in many directions.
+scrutinise|look closely at|“Scrutinise” is examining very carefully.
+seclude|keep away from others|One word for keeping apart.
+shatter|smash|“Shatter” is breaking into many tiny pieces.
+shiver|shake with cold|One word for shaking from cold.
+shrink|get smaller|“Shrink” is becoming smaller, like clothes.
+simplify|make simpler|One word for “make simpler”.
+simplify|make easier|“Simplify” is removing what makes it complicated.
+soothe|calm|“Soothe” is calming gently, like a crying baby.
+squander|waste|“Squander” is wasting something valuable carelessly.
+stammer|stutter|“Stammer” and “stutter” mean the same; British uses “stammer”.
+stimulate|boost|“Stimulate” is encouraging activity.
+strengthen|make stronger|One word for “make stronger”.
+strive|try hard|“Strive” is trying very hard for a long time.
+subside|die down|“Subside” is becoming less strong.
+summarise|sum up|“Summarise” is giving the main points.
+supervise|watch over|“Supervise” is watching and directing.
+surpass|do better than|“Surpass” is being better than.
+surpass|go beyond|“Surpass” is going past a level.
+terminate|put an end to|“Terminate” is officially ending.
+thrive|grow well|“Thrive” is growing strong and healthy.
+transform|completely change|One word for a complete change.
+undermine|weaken|“Undermine” is weakening slowly from underneath.
+undertake|take on|“Undertake” is formally accepting a task.
+urge|strongly advise|“Urge” is strongly asking someone to act.
+verify|double check|“Verify” is making sure it is true.
+visualise|picture|“Visualise” is seeing it clearly in your mind.
+withhold|keep back|“Withhold” is refusing to give.
+withstand|stand up to|“Withstand” is resisting without breaking.
+yearn|long for|“Yearn for” is wanting very much.
+exceptionally|very very|“Exceptionally” is more natural than “very very”.
+remarkably|surprisingly|“Remarkably” praises as well as surprises.
+slightly|a little bit|One word for a small amount.
+somewhat|kind of|“Somewhat” is the formal “kind of”.
+somewhat|sort of|“Somewhat” is the formal “sort of”.
+entirely|completely|“Entirely” means in every part; it adds variety.
+entirely|totally|“Entirely” is less casual than “totally”.
+genuinely|truly|“Genuinely” means honestly and sincerely.
+presumably|i suppose|“Presumably” is one word for “I suppose”.
+evidently|clearly|“Evidently” means the facts show it.
+undoubtedly|for sure|“Undoubtedly” is the formal “for sure”.
+undoubtedly|no doubt|One word for “no doubt”.
+primarily|mainly|“Primarily” is a formal “mainly”.
+occasionally|once in a while|One word for “once in a while”.
+occasionally|now and then|One word for “now and then”.
+frequently|often|“Frequently” is a formal “often”.
+rarely|hardly ever|One word for “hardly ever”.
+rarely|almost never|One word for “almost never”.
+constantly|all the time|One word for “all the time”.
+eventually|in the end|“Eventually” means after a long time.
+initially|at first|“Initially” is a formal “at first”.
+subsequently|later on|“Subsequently” is formal: after that.
+currently|right now|“Currently” is good in emails for “right now”.
+currently|at the moment|One word for “at the moment”.
+shortly|soon|“Shortly” is a polite “very soon”.
+promptly|right away|“Promptly” means without delay.
+instantly|straight away|“Instantly” means at that very moment.
+simultaneously|at the same time|One formal word for “at the same time”.
+meanwhile|in the meantime|One word for “in the meantime”.
+furthermore|what is more|“Furthermore” adds a point in formal writing.
+moreover|on top of that|“Moreover” adds a stronger point formally.
+consequently|as a result|“Consequently” is a formal “as a result”.
+therefore|that is why|“Therefore” is the formal “that is why”.
+nonetheless|all the same|“Nonetheless” means despite that.
+likewise|in the same way|One word for “in the same way”.
+otherwise|or else|“Otherwise” is calmer than “or else”.
+namely|that is to say|“Namely” introduces the exact thing.
+overall|all in all|One word for “all in all”.
+overall|on the whole|One word for “on the whole”.
+essentially|basically|“Essentially” is a less casual “basically”.
+specifically|in particular|“Specifically” points at exactly that.
+abroad|in another country|One word for “in another country”.
+colleague|coworker|“Colleague” is the more common word in British English and writing.
+colleague|co-worker|“Colleague” sounds a little more professional.
+acquaintance|someone i know|One word for a person you know a little.
+rival|competitor|A “rival” is a competitor you fight to beat.
+mentor|adviser|A “mentor” guides you personally over time.
+mentor|advisor|A “mentor” guides you personally over time.
+spectator|viewer|A “spectator” watches live, at the event.
+ancestor|forefather|“Ancestor” is the usual, modern word.
+sibling|brother or sister|One word for brother or sister.
+obstacle|barrier|An “obstacle” is anything that blocks your way.
+obstacle|hurdle|“Obstacle” is more formal than “hurdle”.
+drawback|downside|A “drawback” is a bad side of a plan or thing.
+drawback|disadvantage|“Drawback” is a more natural word for one bad point.
+advantage|upside|“Advantage” is the standard word for a good side.
+opportunity|chance|An “opportunity” is a good chance to do something.
+challenge|hard thing|A “challenge” is hard but worth doing.
+ambition|big dream|“Ambition” is a strong wish to succeed.
+determination|strong will|“Determination” is not giving up.
+dilemma|hard choice|A “dilemma” is a choice where both sides are difficult.
+dilemma|tough choice|One word for a choice between two hard things.
+outcome|end result|“Outcome” is how something finishes.
+impact|effect|“Impact” is a strong effect.
+incentive|reason to work harder|One word: something that encourages you.
+priority|main concern|A “priority” is what you do first.
+alternative|other option|An “alternative” is another choice.
+alternative|other choice|One word for another choice.
+strategy|game plan|“Strategy” is the standard word for a plan to win.
+deadline|due date|A “deadline” is the last moment to finish.
+deadline|last date|“Deadline” is the natural English word.
+schedule|timetable|“Schedule” is very common, especially in American English.
+appointment|meeting with the doctor|An “appointment” is an arranged time to see someone.
+venue|place for the event|One word for where an event happens.
+accommodation|place to stay|“Accommodation” is the formal word for where you stay.
+vacancy|job opening|A “vacancy” is a free job or room.
+salary|wage|A “salary” is monthly; a “wage” is often weekly or hourly.
+revenue|money coming in|“Revenue” is the business word for income.
+discount|price cut|A “discount” is a lower price for you.
+discount|money off|One word for “money off”.
+receipt|proof of payment|A “receipt” is the paper that shows you paid.
+refund|money back|A “refund” is your money returned.
+complaint|problem report|A “complaint” says something is wrong.
+enquiry|request for information|One formal word for a question.
+recommendation|suggestion|A “recommendation” is advice from experience.
+perspective|point of view|One word for how you see things.
+evidence|proof|“Evidence” supports; “proof” settles it.
+insight|deep understanding|An “insight” is a clear, deep understanding.
+expertise|expert skill|One word for great skill in an area.
+aptitude|talent|“Aptitude” is natural ability to learn something.
+capability|ability|“Capability” is what someone can do at most.
+quantity|amount|“Quantity” is used for things you count or measure.
+majority|bigger part|“Majority” is more than half.
+fraction|small part|A “fraction” is a very small part.
+shortage|lack|A “shortage” is not enough supply.
+hazard|danger|A “hazard” is something that can cause harm.
+catastrophe|disaster|“Catastrophe” is an even worse disaster.
+dispute|argument|A “dispute” is a serious, formal disagreement.
+compromise|middle ground|One word: both sides give a little.
+affection|fondness|“Affection” is warm love and care.
+enthusiasm|excitement|“Enthusiasm” is excitement about doing something.
+grief|sadness|“Grief” is deep sadness after a loss.
+rage|anger|“Rage” is violent, very strong anger.
+despair|hopelessness|“Despair” is losing all hope.
+nostalgia|missing the old days|One word for warm sadness about the past.
+reputation|good name|“Reputation” is what people think of you.
+integrity|honesty|“Integrity” is honesty with strong principles.
+resilience|toughness|“Resilience” is recovering after difficulty.
+courage|bravery|“Courage” is facing fear; very close to “bravery”.
+courage|guts|“Courage” is the polite word for “guts”.
+imagination|creativity|“Imagination” is picturing new things.
+routine|daily habits|A “routine” is your usual order of things.
+lifestyle|way of living|One word for how you live.
+atmosphere|vibe|“Atmosphere” is the standard word; “vibe” is slang.
+environment|surroundings|“Environment” is everything around you.
+destination|place we are going|One word for where you are going.
+journey|trip|A “journey” is the travelling itself.
+landscape|scenery|“Landscape” is the land you see.
+constantly|non stop|“Constantly” says it goes on without any break.
+# batch 006
+disappointed|let down|“Disappointed” names the sad feeling when something is not as good as you hoped.
+disappointed|not happy with|“Disappointed with” is clearer and more exact than “not happy with”.
+annoyed|a bit angry|“Annoyed” is the usual word for being a little angry.
+annoyed|a little angry|“Annoyed” says it in one word.
+annoyed|a bit mad|“Annoyed” sounds calmer and more natural than “a bit mad”.
+nervous|scared about|“Nervous” is the word for worry before something important; “scared” is stronger fear.
+nervous|shaky|“Nervous” says why you feel shaky: you are worried about what comes next.
+worried|scared that|“Worried” is better when you fear something might happen, not when you are in danger.
+worried|afraid that|“Worried” sounds more natural than “afraid” for everyday problems.
+stressed|under pressure|“Stressed” says how the pressure makes you feel.
+stressed|under a lot of pressure|“Stressed” says it in one word.
+shocked|very surprised|“Shocked” is a very strong surprise, often a bad one.
+shocked|so surprised|“Shocked” shows how strong the surprise was.
+shocked|really surprised|“Shocked” is stronger than “really surprised”.
+envious|jealous of|“Envious” is about wanting what others have; “jealous” is often about losing someone.
+ashamed|feel so bad about|“Ashamed” is the word for feeling bad about your own actions.
+guilty|feel bad about|“Guilty” says you feel it was your fault.
+guilty|felt bad about|“Guilty” says you felt it was your fault.
+fed up|tired of|“Fed up with” shows you are annoyed, not sleepy.
+fed up|sick of|“Fed up with” sounds less harsh than “sick of”.
+relaxed|chilled out|“Relaxed” fits any conversation; “chilled out” is slang.
+frightened|scared|“Frightened” means the same and sounds a bit more serious.
+uncomfortable|not comfortable|One word for “not comfortable”.
+awkward|so uncomfortable|“Awkward” is the word for uncomfortable moments between people.
+awkward|really uncomfortable|“Awkward” describes a social moment that feels strange.
+insecure|not confident about|“Insecure about” says you doubt yourself.
+cheerful|in a good mood|“Cheerful” shows the good mood in one lively word.
+optimistic|positive about|“Optimistic” means you expect good things to happen.
+pessimistic|negative about|“Pessimistic” means you expect bad things to happen.
+resentful|still angry about|“Resentful” is anger that stays because something felt unfair.
+amazing|very good|“Amazing” is much stronger than “very good”.
+amazing|really good|“Amazing” shows you were surprised how good it was.
+amazing|so good|“Amazing” sounds more excited than “so good”.
+brilliant|very clever|“Brilliant” means extremely clever.
+brilliant|really smart|“Brilliant” is higher praise than “really smart”.
+brilliant|so smart|“Brilliant” is higher praise than “so smart”.
+brilliant|very smart|“Brilliant” means extremely clever.
+fantastic|really great|“Fantastic” is stronger and more excited than “really great”.
+fantastic|so great|“Fantastic” is stronger than “so great”.
+impressive|really good|“Impressive” says it is good enough to be admired.
+impressive|very good|“Impressive” shows you admire the result.
+incredible|unbelievable|“Incredible” is the usual positive word; “unbelievable” can sound like doubt.
+terrible|very bad|“Terrible” says it in one strong word.
+terrible|really bad|“Terrible” is stronger than “really bad”.
+terrible|so bad|“Terrible” sounds clearer and stronger than “so bad”.
+horrible|nasty|“Horrible” is a common strong word for very unpleasant things.
+horrible|very unpleasant|“Horrible” is stronger and simpler.
+excellent|very good|“Excellent” is higher praise than “very good”.
+excellent|really well done|“Excellent” praises the quality in one word.
+superior|better than|“Superior to” is a more formal way to say “better than”.
+delightful|very nice|“Delightful” is warmer than “very nice”.
+delightful|really lovely|“Delightful” shows real pleasure.
+adorable|so cute|“Adorable” is stronger than “cute”.
+adorable|very cute|“Adorable” means so cute that you love it.
+massive|very big|“Massive” means very big and heavy.
+massive|really big|“Massive” is stronger than “really big”.
+massive|so big|“Massive” shows the size in one word.
+huge|very big|“Huge” is stronger than “very big”.
+huge|really big|“Huge” is the everyday word for extremely big.
+significant|big difference|“Significant” sounds exact in reports and emails.
+significant|big change|“Significant” is the formal word for an important change.
+significant|an important|“Significant” suits reports better than “important” for changes you can measure.
+substantial|large amount of|“Substantial” is the formal word for a large amount.
+substantial|a lot of money|“A substantial amount of money” sounds professional.
+vital|very important|“Vital” means necessary: you cannot do without it.
+vital|really important|“Vital” is stronger than “really important”.
+vital|so important|“Vital” says it is necessary.
+minor|small problem|“Minor” is the natural word for problems that are not serious.
+minor|small issue|“Minor issue” is common in messages and emails.
+minor|small mistake|“Minor” shows the mistake does not matter much.
+major|big problem|“Major” means serious and important.
+major|big issue|“Major issue” is common at work.
+bland|tasteless|“Bland” is softer than “tasteless” and very common about food.
+bland|not much taste|“Bland” means exactly that.
+stale|not fresh|“Stale” is the word for old bread and old food.
+scorching|very hot|“Scorching” is for extremely hot weather.
+scorching|so hot|“Scorching” shows how strong the heat is.
+scorching|really hot|“Scorching” is stronger than “really hot”.
+mild|not too cold|“Mild” describes pleasant, gentle weather.
+mild|not very cold|“Mild” says it simply.
+breezy|a bit windy|“Breezy” is a pleasant light wind.
+breezy|a little windy|“Breezy” sounds nicer than “a little windy”.
+current|present situation|“Current” is the usual word for what is happening now.
+upcoming|coming|“Upcoming” is common for events and exams.
+valid|still good|“Valid” is the word for tickets and documents that still work.
+frequent|happens a lot|“Frequent” means it happens often.
+rapid|fast growth|“Rapid” is the formal word for very fast change.
+rapid|quick increase|“Rapid” suits reports better than “quick”.
+breathtaking|amazing view|“Breathtaking” is used for views so beautiful they surprise you.
+appreciate|am grateful for|“I appreciate” is short and natural in messages.
+appreciate|am thankful for|“Appreciate” is warm and common in emails.
+recommend|suggest|“Recommend” is the word for saying something is good.
+encounter|run into|“Encounter” is the formal word for “run into”.
+encounter|come across|“Encounter” sounds formal and exact.
+discuss|talk about|“Discuss” is better for serious talks, and it needs no “about”.
+bring up|mention|“Bring up” is common when you start a topic in conversation.
+realise|finally understand|“Realise” is when you suddenly understand.
+recall|remember|“Recall” is the formal word for remembering details.
+reply|write back|“Reply” is shorter and suits messages and emails.
+reschedule|change the time of|“Reschedule” is one word for moving a meeting.
+call off|cancel|“Call off” is the everyday spoken way to say “cancel”.
+receive|got your email|“Received” is more polite than “got” in emails.
+receive|got your message|“Received” sounds more formal than “got”.
+invest|put money into|“Invest” is the word for putting money in to earn more.
+handle|deal with|“Handle” is short and confident.
+solve|fix the problem|“Solve” is the usual verb for problems and questions.
+solve|fix this problem|“Solve” is the usual verb for problems.
+improve|get better at|“Improve” says it in one word.
+prevent|stop it from|“Prevent” sounds more exact than “stop from”.
+prevent|stop people from|“Prevent” is common in rules and reports.
+protect|keep safe|“Protect” means to keep safe from harm.
+motivate|make me want to|“Motivate” is the word for making someone want to act.
+influence|affect|“Influence” is about changing what people think or do.
+quarrel|argue|“Quarrel” is a small angry argument, often between family.
+deny|say it is not true|“Deny” is one word for saying something is false.
+celebrate|have a party for|“Celebrate” fits any special day, with or without a party.
+congratulate|say well done to|“Congratulate” is the word for praising success.
+memorise|learn by heart|“Memorise” is one word for “learn by heart”.
+sign up|register|“Sign up” is the everyday way to say “register”.
+apply for|ask for a job|“Apply for” is the word for asking officially for a job.
+graduate|finish university|“Graduate” is the word for finishing university.
+stop working|retire|“Stop working” is simpler for everyday chat.
+take on|hire|“Take on” is a common spoken way to say “hire”.
+earn|make money|“Earn” is the word for money you get for work.
+quit|give up|“Quit” is short and common in chat.
+praise|say good things about|“Praise” means to say someone did well.
+indicate|shows that|“Indicates” is the formal word for “shows” in reports.
+indicate|show that|“Indicate” suits reports and research.
+benefit|is good for|“Benefits” is a formal way to say something helps.
+oppose|am against|“Oppose” is stronger and more formal than “be against”.
+oppose|are against|“Oppose” is common in news and reports.
+overlook|did not notice|“Overlooked” is polite when you missed something.
+overlook|didn't notice|“Overlooked” sounds professional.
+decrease|go down|“Decrease” is the formal word for going down in amount.
+restore|bring back|“Restore” means to make something as it was before.
+retrieve|get back|“Retrieve” is formal for getting something back.
+seize|grab|“Seize” is formal, and common with “opportunity”.
+undergo|go through|“Undergo” is formal, for surgery, tests and changes.
+look forward to|i can't wait for|“Looking forward to” is polite in emails; “can’t wait” is very informal.
+get along|be friends with|“Get along with” means to have a friendly relationship.
+look after|take care of|“Look after” is the everyday British way to say it.
+run out of|have no more|“Run out of” says you used it all.
+run out of|has no more|“Run out of” says it is all used.
+come up with|think of|“Come up with” is used for new ideas and names.
+get over|recover from|“Get over” is the casual way to say “recover from”.
+achievement|success|An “achievement” is something good you did with effort.
+goal|aim|“Goal” is the most common word for what you want to reach.
+purpose|reason for|“Purpose” is the formal word for why something is done.
+consequence|result of your actions|“Consequence” is used for results of what people do.
+disadvantage|bad side|“Disadvantage” is the clear word for a bad side.
+disadvantage|bad point|“Disadvantage” suits essays and work.
+concern|worry|“Concern” sounds calm and professional.
+conflict|fight between|“Conflict” is used for serious disagreements.
+progress|improvement|“Progress” is about moving forward over time.
+attitude|way of thinking|“Attitude” is one word for how you think and feel.
+effort|hard work|“Effort” is the energy you put into something.
+solution|answer to the problem|A problem has a “solution”.
+solution|answer to this problem|“Solution” is the usual word for solving problems.
+variety|many kinds of|“A variety of” is a natural phrase for many types.
+variety|lots of different|“A variety of” sounds neater.
+knowledge|understanding of|“Knowledge of” is what you have learned about something.
+anxiety|nervousness|“Anxiety” is a stronger, longer-lasting worry.
+warranty|guarantee|“Warranty” is the word for a product’s repair promise.
+feedback|comments on my work|“Feedback” is the word for useful opinions on your work.
+feedback|comments on my essay|“Feedback” is common at school and work.
+assumption|guess|An “assumption” is something believed without proof.
+particularly|especially|“Particularly” is a slightly more formal “especially”.
+definitely|for sure|“Definitely” is the common way to say you are certain.
+absolutely|totally|“Absolutely” is a warm, strong “yes, completely”.
+immediately|right now|“Immediately” sounds polite in work messages.
+immediately|right away|“Immediately” suits emails.
+gradually|little by little|One word for “little by little”.
+apparently|it seems that|“Apparently” shows you heard or saw it, but are not sure.
+fortunately|luckily|“Fortunately” is a more formal “luckily”.
+unfortunately|sadly|“Unfortunately” is the usual word for bad news.
+approximately|around|“Approximately” is the formal word for “around”.
+hardly|barely|“Hardly” means almost not.
+nearly|almost|“Nearly” means almost, and both are very common.
+recently|lately|“Recently” works in any sentence about the past.
+suddenly|all of a sudden|One word for “all of a sudden”.
+barely|only just|“Barely” is shorter than “only just”.
+disappointed|so let down|“Disappointed” names the sad feeling when something is not as good as you hoped.
+disappointed|really let down|“Disappointed” is clearer than “let down”.
+disappointed|feel let down|“Disappointed” is the usual word for this feeling.
+disappointed|felt let down|“Disappointed” is the usual word for this feeling.
+nervous|feel shaky|“Nervous” says why you feel shaky: you are worried about what comes next.
+nervous|so shaky|“Nervous” says why you are shaky.
+awkward|it was so uncomfortable|“Awkward” is the word for uncomfortable moments between people.
+awkward|that was so uncomfortable|“Awkward” describes a social moment that feels strange.
+awkward|so uncomfortable when|“Awkward” is the word for uncomfortable moments between people.
+upcoming|the coming|“Upcoming” is common for events and exams.
+valid|ticket still good|“Valid” is the word for tickets that still work.
+valid|offer still good|“Valid” is the word for offers that still count.
+valid|coupon still good|“Valid” is the word for coupons that still work.
+valid|code still good|“Valid” is the word for codes that still work.
+recall|cannot remember|“Recall” is the formal word for remembering details.
+recall|can't remember|“Recall” is the formal word for remembering details.
+recall|don't remember|“Recall” sounds a bit more formal than “remember”.
+recall|do not remember|“Recall” sounds a bit more formal than “remember”.
+improve|make better|“Improve” says it in one word.
+protect|keep us safe|“Protect us” says it in two words.
+protect|keep me safe|“Protect me” says it in two words.
+protect|keep you safe|“Protect you” says it in two words.
+protect|keep them safe|“Protect them” says it in two words.
+protect|keep her safe|“Protect her” says it in two words.
+protect|keep him safe|“Protect him” says it in two words.
+retire|stop working|“Retire” is the word for stopping work because of age.
+seize|grab this opportunity|“Seize” is the natural word with “opportunity”.
+seize|grab the chance|“Seize the chance” sounds stronger and more formal.
+seize|grab the opportunity|“Seize” is the natural word with “opportunity”.
+goal|aim is|“Goal” is the most common word for what you want to reach.
+goal|my aim|“Goal” is the most common word for what you want to reach.
+goal|our aim|“Goal” is the most common word for what you want to reach.
+approximately|takes around|“Approximately” is the formal word for “around”.
+approximately|costs around|“Approximately” suits formal messages.
+approximately|for around|“Approximately” is the formal word for “around”.
+approximately|in around|“Approximately” is the formal word for “around”.
+absolutely|totally agree|“Absolutely” is a warm, strong way to agree.
+absolutely|totally right|“Absolutely” sounds stronger here.
+absolutely|totally sure|“Absolutely sure” is the natural phrase.
+concern|my main worry|“Concern” sounds calm and professional.
+concern|a worry|“Concern” sounds calm and professional.
+concern|biggest worry|“Concern” sounds calm and professional.
+assumption|a guess|An “assumption” is something believed without proof.
+hardly|almost never|“Hardly ever” is a natural way to say “almost never”.
+warranty|a guarantee|“Warranty” is the word for a product’s repair promise.
+warranty|year guarantee|“Warranty” is the word for a product’s repair promise.
+# rules narrowed after the exam
+relieved|glad it's over|“Relieved” is the word for being glad that something hard has ended.
+relieved|glad that's over|“Relieved” is the word for being glad that something hard has ended.
+relieved|glad it is over|“Relieved” is the word for being glad that something hard has ended.
+relieved|glad that it's over|“Relieved” is the word for being glad that something hard has ended.
+relieved|glad you're safe|“Relieved” shows you were worried and now feel better.
+relieved|glad you're ok|“Relieved” shows you were worried and now feel better.
+relieved|glad to hear|“Relieved” says the news ended a worry.
+crave|really want to eat|“Crave” is wanting something very badly, often food.
+crave|really want some|“Crave” is wanting something very badly, often food.
+crave|really want chocolate|“Crave” is wanting something very badly, often food.
+crave|really want pizza|“Crave” is wanting something very badly, often food.
+crave|really want ice cream|“Crave” is wanting something very badly, often food.
+crave|really want something sweet|“Crave” is wanting something very badly, often food.
+shortage|lack of water|“Shortage” means there is not enough of something people need.
+shortage|lack of food|“Shortage” means there is not enough of something people need.
+shortage|lack of money|“Shortage” means there is not enough of something people need.
+shortage|lack of staff|“Shortage” means there is not enough of something people need.
+shortage|lack of clean water|“Shortage” means there is not enough of something people need.
+shortage|lack of teachers|“Shortage” means there is not enough of something people need.
+shortage|lack of doctors|“Shortage” means there is not enough of something people need.
+shortage|lack of housing|“Shortage” means there is not enough of something people need.
+bring up|want to mention|“Bring up” is common when you start a topic in conversation.
+bring up|wanted to mention|“Bring up” is common when you start a topic in conversation.
+bring up|didn't want to mention|“Bring up” is common when you start a topic in conversation.
+bring up|did not want to mention|“Bring up” is common when you start a topic in conversation.
+bring up|don't want to mention|“Bring up” is common when you start a topic in conversation.
+look after|take care of yourself|“Look after” is the everyday British way to say “take care of” someone.
+look after|take care of urself|“Look after” is the everyday British way to say “take care of” someone.
+look after|take care of my|“Look after” is the everyday British way to say “take care of” someone.
+look after|take care of your|“Look after” is the everyday British way to say “take care of” someone.
+look after|take care of him|“Look after” is the everyday British way to say “take care of” someone.
+look after|take care of her|“Look after” is the everyday British way to say “take care of” someone.
+look after|take care of them|“Look after” is the everyday British way to say “take care of” someone.
+look after|take care of me|“Look after” is the everyday British way to say “take care of” someone.
+look after|take care of us|“Look after” is the everyday British way to say “take care of” someone.
+look after|take care of the kids|“Look after” is the everyday British way to say “take care of” someone.
+look after|take care of the baby|“Look after” is the everyday British way to say “take care of” someone.
+look after|taking care of my|“Look after” is the everyday British way to say “take care of” someone.
+look after|takes care of my|“Look after” is the everyday British way to say “take care of” someone.
+come up with|think of an idea|“Come up with” is used when you create a new idea or answer.
+come up with|think of a good idea|“Come up with” is used when you create a new idea or answer.
+come up with|think of a name|“Come up with” is used when you create a new idea or answer.
+come up with|think of a good name|“Come up with” is used when you create a new idea or answer.
+come up with|think of a solution|“Come up with” is used when you create a new idea or answer.
+come up with|think of a plan|“Come up with” is used when you create a new idea or answer.
+come up with|think of a way|“Come up with” is used when you create a new idea or answer.
+come up with|think of an excuse|“Come up with” is used when you create a new idea or answer.
+come up with|think of something|“Come up with” is used when you create a new idea or answer.
+come up with|thought of an idea|“Come up with” is used when you create a new idea or answer.
+come up with|thought of a great idea|“Come up with” is used when you create a new idea or answer.

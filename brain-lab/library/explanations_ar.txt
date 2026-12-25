@@ -1,0 +1,941 @@
+# The same explanations in Arabic: saved word|plain word|explanation
+exhaust|tired|«exhausted» أقوى بكثير من «tired»: لم تبقَ لديك أي طاقة.
+exhaust|worn out|«exhausted» و«worn out» بالقوة نفسها، لكن «exhausted» تناسب الكتابة أيضًا.
+exhaust|tired out|كلمة واحدة بدل كلمتين، ووقعها أقوى.
+exhaust|knackered|«knackered» عامية بريطانية، أما «exhausted» فتصلح مع أي شخص.
+exhaust|tiring|«exhausting» أقوى من «tiring»: يستنزف كل طاقتك.
+exhaust|tire|«exhaust» تعني أن تُتعب أحدًا جدًا، لا مجرد أن تُتعبه.
+delighted|happy|«delighted» أسعد وأدفأ، خصوصًا عند الأخبار الحلوة والدعوات.
+delighted|glad|«delighted» أقوى بكثير من «glad».
+delighted|pleased|«delighted» تُظهر فرحًا أكبر من «pleased».
+postpone|put off|«postpone» أوضح من «put off» للاجتماعات والمناسبات.
+postpone|push back|«postpone» أكثر شيوعًا في الكتابة من «push back».
+reluctant|unwilling|«reluctant» ألطف: قد تفعل الشيء لكنك لا ترغب فيه.
+reluctant|not willing|كلمة واحدة بمعنى «لا أرغب حقًا».
+reluctant|hesitant|«hesitant» تعني غير متأكد، أما «reluctant» فتعني لا ترغب.
+hilarious|funny|«hilarious» مضحك جدًا إلى حد القهقهة.
+crucial|important|«crucial» أقوى: كل شيء يعتمد عليه.
+crucial|essential|«crucial» تؤكد أن النجاح يتوقف عليه.
+crucial|vital|«crucial» و«vital» متقاربتان جدًا، وتغييرهما ينوّع كلامك.
+eager|excited to|«eager to» تُظهر أنك متشوّق حقًا للبدء.
+eager|keen to|«eager» أقوى قليلًا من «keen».
+purchase|buy|«purchase» هي الكلمة الرسمية لـ «buy».
+enormous|huge|«enormous» بمعنى «huge» وتنوّع أسلوبك.
+enormous|massive|«enormous» أكثر رصانة قليلًا من «massive».
+enormous|big|«enormous» أكبر بكثير من «big».
+enormous|giant|«enormous» هي الأشيع مع الكميات والمشكلات.
+furious|angry|«furious» أشد غضبًا بكثير من «angry».
+furious|mad|«furious» أوضح، لأن «mad» قد تعني مجنونًا.
+reckon|think|«reckon» طريقة عامية لإبداء رأيك أو تخمينك.
+brief|short|«brief» تعني قصيرًا في الوقت: اجتماعات ومكالمات ورسائل.
+brief|quick|«brief» تعني أنه لم يطُل، أما «quick» فغالبًا تعني سريعًا.
+gorgeous|beautiful|«gorgeous» أدفأ وأكثر تعبيرًا من «beautiful».
+gorgeous|lovely|«gorgeous» أقوى بكثير من «lovely».
+gorgeous|pretty|«gorgeous» أقوى بكثير من «pretty».
+overwhelm|stressed out|«overwhelmed» تعني أن الأمر أكبر من قدرتك على التحمل.
+overwhelm|stressed|«overwhelmed» أقوى: لم تعد قادرًا على التعامل مع كل شيء.
+overwhelm|swamped|«overwhelmed» تصف المشاعر أيضًا، لا العمل فقط.
+nevertheless|even so|«nevertheless» صيغة أكثر رصانة من «even so».
+figure out|solve|«figure out» التعبير اليومي لـ «وجدتُ الحل».
+figure out|work out|كلاهما يعني إيجاد الحل، لكن «figure out» لا تلتبس بالتمارين الرياضية.
+thrilled|happy|«thrilled» سعيد جدًا ومتحمس لشيء ما.
+thrilled|excited|«thrilled» تضيف الفرح إلى الحماس.
+grateful|thankful|«grateful» أدفأ وأكثر شيوعًا في الرسائل.
+anxious|worried|«anxious» قلق أشد ومتوتر مما قد يحدث.
+anxious|nervous|«anxious» تشمل القلق لا التوتر فقط.
+terrified|scared|«terrified» خائف إلى أقصى حد.
+terrified|frightened|«terrified» أقوى بكثير من «frightened».
+devastated|very sad|«devastated» صدمة وحزن عميق بعد خبر سيئ.
+devastated|heartbroken|«devastated» تصلح أيضًا للنتائج والخسائر، لا للحب فقط.
+miserable|unhappy|«miserable» أقوى: تعيس وغير مرتاح.
+frustrated|annoyed|«frustrated» منزعج لأنك لا تستطيع تغيير الأمر.
+frustrated|fed up|«frustrated» صيغة أكثر حيادًا من «fed up».
+embarrassed|ashamed|«embarrassed» شعور بالحرج، أما «ashamed» فتخص الخطأ.
+relieved|glad|«relieved» فرحة بزوال القلق.
+confused|mixed up|«confused» الكلمة المعتادة حين لا تفهم.
+curious|interested|«curious» تعني أنك تريد أن تعرف حقًا.
+proud|happy|«proud» فرحة بما أنجزته أنت أو من تحب.
+upset|sad|«upset» حزن مع قلق أو غضب بعد حدوث شيء.
+jealous|envious|«jealous» هي الكلمة اليومية لـ «envious».
+stunned|shocked|«stunned» متفاجئ لدرجة أنك لا تستطيع الرد.
+stunned|surprised|«stunned» أقوى بكثير من «surprised».
+amazed|surprised|«amazed» متفاجئ جدًا، عادةً بشيء جميل.
+hopeful|optimistic|«hopeful» أملٌ في أمر بعينه، و«optimistic» نظرة عامة متفائلة.
+lonely|so alone|«lonely» هو الشعور الحزين بالوحدة.
+lonely|feel alone|«alone» تعني أنه لا أحد معك، و«lonely» هو شعورك بذلك.
+starving|very hungry|«starving» طريقة عامية لقول جائع جدًا.
+starving|hungry|«starving» أقوى بكثير من «hungry».
+freezing|very cold|كلمة قوية واحدة: «freezing» برد شديد جدًا.
+freezing|cold|«freezing» أبرد بكثير من «cold».
+boiling|very hot|«boiling» طريقة عامية لقول حارّ جدًا.
+boiling|hot|«boiling» أقوى بكثير من «hot».
+soaked|very wet|«soaked» مبلّل تمامًا.
+soaked|wet|«soaked» مبلّل حتى العمق.
+filthy|very dirty|كلمة قوية واحدة للقذر جدًا.
+filthy|dirty|«filthy» أسوأ بكثير من «dirty».
+spotless|very clean|«spotless» بلا بقعة واحدة.
+spotless|clean|«spotless» نظيف تمامًا.
+tiny|very small|كلمة واحدة للصغير جدًا.
+tiny|small|«tiny» أصغر بكثير من «small».
+vast|huge|«vast» تُستعمل للمساحات والكميات الشاسعة.
+vast|very large|كلمة واحدة للكبير جدًا، غالبًا للمساحات والكميات.
+spacious|big|«spacious» تعني أن المكان فيه متسع من الداخل.
+spacious|roomy|«spacious» أشيع من «roomy» في الكتابة.
+cramped|crowded|«cramped» تعني لا مكان كافيًا للحركة.
+cramped|small|«cramped» أصغر من أن تكون مريحًا فيه.
+cramped|tight|«cramped» تصف الأماكن، و«tight» غالبًا للملابس.
+crowded|busy|«crowded» تعني مزدحمًا بالناس.
+crowded|full|«crowded» لكثرة الناس في مكان واحد.
+deserted|empty|«deserted» خالٍ من الناس، وغالبًا بهدوء غريب.
+delicious|very tasty|«delicious» أطبع كلمة للطعام الذي أعجبك.
+delicious|tasty|«delicious» مدح أقوى من «tasty».
+delicious|yummy|«yummy» طفولية، و«delicious» تناسب الجميع.
+disgusting|gross|«disgusting» الكلمة المعيارية، و«gross» عامية.
+disgusting|very bad|«disgusting» سيئ لدرجة الغثيان.
+stunning|very beautiful|«stunning» جميل لدرجة تفاجئك.
+stunning|amazing|«stunning» تخص المظهر.
+hideous|very ugly|كلمة قوية واحدة للقبيح جدًا.
+hideous|ugly|«hideous» أقوى بكثير من «ugly».
+fascinating|very interesting|كلمة واحدة للمثير جدًا للاهتمام.
+fascinating|interesting|«fascinating» تشدّ كل انتباهك.
+tedious|boring|«tedious» مملّ لطوله وتكراره.
+awful|very bad|«awful» طريقة طبيعية لقول سيئ جدًا.
+awful|bad|«awful» أقوى من «bad».
+awful|terrible|«awful» و«terrible» متقاربتان، وتنويعهما يثري كلامك.
+superb|very good|«superb» ممتاز من أعلى مستوى.
+superb|excellent|«superb» أكثر حيوية من «excellent».
+outstanding|excellent|«outstanding» أفضل من كل ما سواه.
+decent|not bad|«decent» جيد بما يكفي، بصيغة إيجابية.
+mediocre|average|«mediocre» تعني أنه لم يكن جيدًا، و«average» محايدة.
+mediocre|so so|«mediocre» الكلمة الفصيحة لـ «so-so».
+flawless|perfect|«flawless» بلا أي خطأ إطلاقًا.
+pricey|expensive|«pricey» كلمة عامية للغالي.
+affordable|cheap|«affordable» إيجابية، أما «cheap» فقد تعني رديء الجودة.
+affordable|not expensive|كلمة واحدة: يمكنك دفع ثمنه بسهولة.
+unbearable|too much|«unbearable» تعني أنك لا تطيقه حقًا.
+tough|hard|«tough» شائعة لوصف الأوقات الصعبة.
+tough|difficult|«tough» أقل رسمية وتوحي بالمعاناة.
+challenging|difficult|«challenging» إيجابية: صعب لكنه يختبرك.
+challenging|hard|«challenging» أقل سلبية من «hard».
+straightforward|simple|«straightforward» خطوات واضحة بلا تعقيد.
+straightforward|easy|«straightforward» سهل الفهم أو التنفيذ.
+convenient|easy|«convenient» تعني أنه يناسب وقتك أو مكانك.
+convenient|handy|«convenient» أشيع في الكتابة.
+essential|necessary|«essential» أقوى: لا يمكنك الاستغناء عنه.
+essential|needed|«essential» مطلوب حتمًا.
+obvious|clear|«obvious» واضح لدرجة يراه أي أحد.
+accurate|correct|«accurate» صحيح في كل التفاصيل.
+accurate|exact|«accurate» قريب من الحقيقة، و«exact» مطابق حتى آخر تفصيلة.
+reliable|trustworthy|«reliable» يعمل دائمًا كما تتوقع.
+reliable|dependable|«reliable» هي الأشيع من الاثنتين.
+genuine|real|«genuine» تؤكد أنه ليس مزيفًا.
+genuine|true|«genuine» للأشخاص والمشاعر الصادقة.
+ridiculous|silly|«ridiculous» أقوى من «silly».
+ridiculous|crazy|«ridiculous» تعني أنه غير منطقي.
+outrageous|shocking|«outrageous» صادم وظالم أيضًا.
+gloomy|dark|«gloomy» ظلمة كئيبة.
+gloomy|grey|«gloomy» تضيف كآبة السماء الرمادية.
+gloomy|gray|«gloomy» تضيف كآبة السماء الرمادية.
+chilly|cold|«chilly» برد خفيف لا يصل للتجمد.
+humid|sticky|«humid» الكلمة الدقيقة للهواء الحار الرطب.
+cozy|comfortable|«cozy» دافئ ومريح كالبيت.
+cozy|warm|«cozy» دفء لطيف ومريح.
+noisy|loud|«noisy» تصف الأماكن أو الناس كثيري الضجيج.
+peaceful|quiet|«peaceful» هدوء يبعث على الراحة.
+peaceful|calm|«peaceful» هدوء بلا أي إزعاج.
+hectic|busy|«hectic» مزدحم جدًا ومتسارع.
+hectic|crazy|«hectic» أدق من «crazy» لوصف يوم مزدحم.
+rare|unusual|«rare» لا يحدث كثيرًا.
+rare|uncommon|«rare» أندر من «uncommon».
+weird|strange|«weird» الكلمة العامية للغريب.
+weird|odd|«weird» أقوى وأكثر عامية من «odd».
+ancient|very old|«ancient» عمره آلاف السنين، أو تُقال للمزاح.
+fragile|delicate|«fragile» ينكسر بسهولة.
+fragile|easy to break|كلمة واحدة بمعنى «سهل الكسر».
+sturdy|strong|«sturdy» متين ومصنوع جيدًا، للأشياء.
+sturdy|solid|«sturdy» لن ينكسر ولن يهتز.
+vivid|bright|الألوان «vivid» زاهية ونابضة بالحياة.
+vivid|clear|الذكرى أو الحلم «vivid» واضح جدًا ومفصّل.
+fluent|good|«fluent» تتحدث اللغة بسهولة.
+confident|sure|«confident» واثق من نفسك.
+generous|kind|«generous» كريم بالمال أو الوقت أو الهدايا.
+stubborn|hard headed|«stubborn» الكلمة المعتادة لمن لا يغيّر رأيه.
+polite|nice|«polite» حسن الأدب.
+polite|respectful|«polite» تخص أدب الكلام والتصرف.
+rude|impolite|«rude» هي اليومية، وأقوى.
+rude|not polite|كلمة واحدة بمعنى «غير مهذب».
+honest|truthful|«honest» هي الأشيع.
+patient|calm|«patient» هادئ وأنت تنتظر.
+fierce|strong|«fierce» قوي وعنيف.
+fierce|intense|«fierce» تضيف إحساس الصراع.
+arrange|set up|«arrange» أوضح للاجتماعات والخطط.
+arrange|organise|«arrange» تُستعمل للمواعيد والاجتماعات والرحلات.
+arrange|organize|«arrange» تُستعمل للمواعيد والاجتماعات والرحلات.
+attend|go to|«attend» الكلمة المناسبة للفعاليات والدروس.
+achieve|reach|«achieve» تعني أنك بلغته بالجهد.
+adore|love|«adore» حب شديد جدًا.
+admire|look up to|كلمة واحدة: تحترم شخصًا وتقدّره كثيرًا.
+apologise|say sorry|«apologise» أكمل وأكثر جدية من «say sorry».
+avoid|stay away from|كلمة واحدة للابتعاد عن شيء.
+boost|increase|«boost» ترفع وتقوّي.
+boost|raise|«boost» توحي بمساعدة ترفع الشيء.
+browse|look around|«browse» تصفّح بلا نية محددة للشراء.
+clarify|clear up|«clarify» المعتادة في الرسائل والعمل.
+clarify|explain|«clarify» توضيح ما كان غامضًا.
+collaborate|work together|كلمة واحدة للعمل معًا على مشروع.
+concentrate|focus|«concentrate» و«focus» بمعنى واحد، وتنويعهما مفيد.
+consider|think about|«consider» تفكير متأنٍّ قبل القرار.
+convince|persuade|«convince» أن تجعل أحدًا يصدّق.
+cope with|deal with|«cope with» التعامل مع أمر صعب.
+tackle|deal with|«tackle» مواجهة المشكلة بعزم.
+tackle|handle|«tackle» توحي بجهد حقيقي لحل مشكلة صعبة.
+demolish|knock down|«demolish» الكلمة المناسبة لهدم المباني.
+demolish|tear down|«demolish» الكلمة المناسبة لهدم المباني.
+discover|find out|«discover» تكتشف شيئًا لأول مرة.
+ensure|make sure|«ensure» صيغة أنيقة لـ «make sure» تناسب الإيميلات.
+estimate|guess|«estimate» تقدير مدروس لرقم.
+examine|look at|«examine» فحص دقيق جدًا.
+examine|check|«examine» تدقيق أعمق.
+exceed|go over|«exceed» الصيغة الرسمية لتجاوز الحد.
+explore|walk around|«explore» التجوّل لاكتشاف مكان.
+gather|get together|«gather» تجمّع كمجموعة.
+gather|collect|«gather» جمع الأشياء أو الناس في مكان واحد.
+grab|get|«grab» طريقة عامية لـ «خذ بسرعة»، كالقهوة.
+inform|tell|«inform» إبلاغ رسمي.
+inform|let know|«inform» الصيغة الرسمية لـ «let know».
+install|put in|«install» الكلمة الصحيحة للبرامج والأجهزة.
+install|set up|«install» تثبيت البرنامج في مكانه.
+investigate|look into|«investigate» تحقيق للوصول إلى الحقيقة.
+maintain|keep up|«maintain» إبقاء الشيء بالمستوى نفسه.
+negotiate|discuss|«negotiate» نقاش للوصول إلى اتفاق.
+obtain|get|«obtain» رسمية: تحصل على الشيء بإجراء.
+occur|happen|«occur» الكلمة الرسمية لـ «happen».
+overcome|get over|«overcome» تنتصر على خوف أو مشكلة.
+participate|take part|كلمة واحدة بمعنى يشارك، شائعة في الكتابة.
+predict|guess|«predict» أن تقول ما سيحدث.
+prepare|get ready|«prepare» كلمة واحدة للاستعداد.
+recover|get better|«recover» استعادة الصحة.
+refuse|say no to|«refuse» كلمة واضحة واحدة لرفض الشيء.
+refuse|say no|«refuse» تعني أنك ترفض بحزم.
+reject|turn down|«reject» رفض عرض أو طلب.
+rely on|depend on|«rely on» تُظهر الثقة بمساعدة أحد.
+rely on|count on|«rely on» تناسب الكلام والكتابة.
+renovate|fix up|«renovate» تجديد مبنى أو غرفة قديمة.
+renovate|redo|«renovate» الكلمة المناسبة للغرف والبيوت.
+request|ask for|«request» طلب مؤدب ورسمي.
+resign|quit|«resign» ترك العمل رسميًا.
+resolve|sort out|«resolve» إيجاد حل، تناسب رسائل العمل.
+resolve|fix|«resolve» للمشكلات بين الناس أو القضايا.
+respond|reply|«respond» أكثر رسمية من «reply».
+respond|answer|«respond» تشمل أي رد رسمي.
+revise|go over|«revise» مراجعة قبل الامتحان.
+revise|study|«revise» مراجعة ما درسته سابقًا.
+scold|tell off|«scold» توبيخ غاضب لمن أخطأ.
+struggle|find it hard|كلمة واحدة: تحاول بجهد والأمر صعب.
+submit|hand in|«submit» الكلمة الرسمية لتسليم العمل.
+submit|send in|«submit» الكلمة الرسمية لإرسال نموذج أو عمل.
+succeed|do well|«succeed» أن تبلغ ما أردت.
+tolerate|put up with|«tolerate» كلمة واحدة لتحمّل أمر مزعج.
+tolerate|stand|«tolerate» أدق من «stand».
+vanish|disappear|«vanish» اختفاء مفاجئ وتام.
+wander|walk around|«wander» مشي بطيء بلا وجهة.
+wander|stroll|«wander» بلا اتجاه محدد.
+withdraw|take out|«withdraw» كلمة البنوك لسحب المال.
+boast|show off|«boast» التباهي بنفسك أكثر من اللازم.
+distribute|hand out|«distribute» توزيع الأشياء على أشخاص كثيرين.
+distribute|give out|«distribute» الكلمة المناسبة للكميات الكبيرة.
+commence|start|«commence» صيغة رسمية جدًا لـ «start».
+commence|begin|«commence» صيغة رسمية جدًا لـ «begin».
+demonstrate|show|«demonstrate» أن تُري كيف يعمل الشيء.
+implement|carry out|«implement» تنفيذ خطة على أرض الواقع.
+implement|put in place|«implement» كلمة رسمية واحدة لـ «put in place».
+prohibit|ban|«prohibit» الكلمة الرسمية لـ «ban».
+emphasise|highlight|«emphasise» تُظهر أن الشيء مهم بشكل خاص.
+encourage|push|«encourage» ألطف من «push»: تمنح الثقة.
+encourage|motivate|«encourage» منح أحدهم الثقة ليحاول.
+enhance|improve|«enhance» صيغة رسمية لـ «اجعله أفضل».
+expand|grow|«expand» تُقال عن توسّع الشركات.
+reduce|lower|«reduce» المعتادة مع التكاليف والكميات.
+reduce|cut|«reduce» أوضح وأكثر رسمية من «cut».
+cherish|treasure|«cherish» أن تحب شيئًا وتعتني به بعمق.
+assist|help|«assist» صيغة مؤدبة ورسمية لـ «help».
+anticipate|expect|«anticipate» أن تتوقع وتستعد.
+pursue|go after|«pursue» السعي نحو هدف مع الوقت.
+pursue|follow|«pursue» توحي بجهد حقيقي لحلم أو مسيرة.
+rescue|save|«rescue» إنقاذ أحد من خطر.
+ecstatic|so happy|«ecstatic» سعيد إلى أقصى حد.
+content|satisfied|«content» رضا هادئ بما عندك.
+elated|very happy|«elated» فرح شديد وحماس بعد خبر.
+gloriously|beautifully|«gloriously» بجمال باهر وعظيم.
+heartbroken|very sad|«heartbroken» حزن عميق، غالبًا بعد فقد.
+gutted|very disappointed|«gutted» عامية بريطانية لخيبة الأمل الشديدة.
+sorrowful|sad|«sorrowful» حزن عميق بصيغة رسمية.
+irritated|annoyed|«irritated» منزعج من شيء صغير مستمر.
+livid|very angry|«livid» غاضب جدًا إلى أقصى حد.
+astonished|very surprised|كلمة واحدة للمتفاجئ جدًا.
+speechless|shocked|«speechless» متفاجئ لدرجة أنك لا تنطق.
+petrified|very scared|«petrified» خائف لدرجة لا تتحرك.
+tense|nervous|«tense» متوتر ولا تستطيع الاسترخاء.
+restless|unable to relax|كلمة واحدة لمن لا يهدأ.
+apprehensive|worried|«apprehensive» قلِق من شيء قادم.
+enthusiastic|keen|«enthusiastic» تُظهر حماسًا أكبر من «keen».
+passionate|very interested in|«passionate about» تُظهر اهتمامًا عميقًا.
+exhilarated|very excited|«exhilarated» متحمس ومليء بالطاقة.
+drowsy|sleepy|«drowsy» على وشك النوم، كبعد الدواء.
+refreshed|rested|«refreshed» مليء بطاقة جديدة.
+ravenous|very hungry|«ravenous» جائع جدًا جدًا.
+parched|very thirsty|«parched» عطشان جدًا جدًا.
+composed|calm|«composed» هادئ ومتمالك لأعصابه.
+serene|very calm|«serene» هادئ جدًا وجميل.
+cluttered|messy|«cluttered» مليء بأشياء كثيرة جدًا.
+tidy|neat|«tidy» كل شيء في مكانه.
+immaculate|very clean|«immaculate» نظيف ومرتب تمامًا.
+shabby|old and worn|كلمة واحدة للقديم المتهالك.
+dilapidated|run down|«dilapidated» آيل للسقوط، للمباني.
+charming|lovely|«charming» له طابع جذّاب، كبلدة صغيرة.
+elegant|stylish|«elegant» أناقة رشيقة.
+dull|boring|«dull» بمعنى «boring» تقريبًا، وتنويعهما مفيد.
+monotonous|repetitive|«monotonous» متكرر ومملّ.
+riveting|very interesting|«riveting» مشوّق لدرجة لا تصرف نظرك عنه.
+intriguing|interesting|«intriguing» يجعلك تريد معرفة المزيد.
+captivating|very attractive|«captivating» يأسر انتباهك.
+captivating|very interesting|«captivating» يأسر كل انتباهك.
+amusing|funny|«amusing» يجعلك تبتسم، وهي أخفّ.
+absurd|ridiculous|«absurd» لا منطق فيه إطلاقًا.
+bizarre|very strange|كلمة واحدة للغريب جدًا.
+peculiar|strange|«peculiar» غريب بطريقة خاصة.
+peculiar|odd|«peculiar» أكثر رصانة من «odd».
+ordinary|normal|«ordinary» لا شيء مميز فيه.
+remarkable|amazing|«remarkable» يستحق الملاحظة، ومناسبة للكتابة.
+phenomenal|amazing|«phenomenal» مبهر إلى أقصى حد.
+terrific|great|«terrific» كلمة دافئة وعامية لـ «great».
+splendid|wonderful|«splendid» كلمة بريطانية كلاسيكية لـ «wonderful».
+dreadful|terrible|«dreadful» بمعنى «terrible» تقريبًا، بريطانية.
+appalling|terrible|«appalling» سيئ لدرجة الصدمة.
+appalling|shocking|«appalling» صادم بطريقة سيئة جدًا.
+atrocious|very bad|«atrocious» سيئ للغاية.
+substandard|poor quality|«substandard» دون المستوى المتوقع.
+adequate|enough|«adequate» جيد بما يكفي لا أكثر.
+sufficient|enough|«sufficient» الصيغة الرسمية لـ «enough».
+insufficient|not enough|كلمة رسمية واحدة لـ «not enough».
+scarce|hard to find|كلمة واحدة: لا يوجد منه الكثير.
+plentiful|easy to find|كلمة واحدة: يوجد منه الكثير.
+immense|huge|«immense» حجم يصعب قياسه.
+immense|very big|كلمة واحدة للكبير جدًا.
+minuscule|very small|«minuscule» صغير جدًا جدًا.
+lengthy|long|«lengthy» طويل، وغالبًا أطول مما ينبغي.
+swift|quick|«swift» صيغة رسمية لـ «quick»، شائعة في الردود.
+swift|fast|«swift» كلمة رسمية لما يتم بسرعة.
+punctual|on time|«punctual» لمن لا يتأخر أبدًا.
+imminent|coming soon|«imminent» على وشك الحدوث.
+previous|earlier|«previous» الذي قبله.
+constant|non stop|«constant» لا يتوقف أبدًا.
+temporary|short term|«temporary» لمدة محدودة فقط.
+permanent|lasting|«permanent» يبقى للأبد.
+wealthy|rich|«wealthy» ألطف من «rich».
+broke|out of money|«broke» عامية لمن لا يملك مالًا.
+frugal|careful with money|«frugal» لا يضيّع المال.
+exorbitant|very expensive|«exorbitant» غالٍ أكثر من المعقول.
+complimentary|free of charge|«complimentary» يُقدَّم مجانًا، كفطور الفندق.
+compulsory|required|«compulsory» إلزامي بحكم القانون أو القاعدة.
+compulsory|mandatory|كلاهما يعني أنه لا بد منه، وتنويعهما مفيد.
+optional|not required|«optional» لك أن تختار.
+prohibited|banned|«prohibited» الكلمة الرسمية للممنوع.
+prohibited|not allowed|كلمة رسمية واحدة لـ «not allowed».
+eligible|allowed to apply|«eligible» تستوفي الشروط.
+unavailable|not available|كلمة واحدة بمعنى «غير متوفّر».
+accessible|easy to reach|«accessible» يسهل الوصول إليه أو استخدامه.
+nearby|close by|«nearby» غير بعيد.
+spontaneous|unplanned|«spontaneous» بفكرة مفاجئة، بمعنى إيجابي.
+inevitable|unavoidable|«inevitable» سيحدث لا محالة.
+feasible|doable|«feasible» الصيغة الرسمية لـ «doable».
+viable|workable|«viable» يمكن أن ينجح في الواقع.
+futile|pointless|«futile» لن يأتي بأي نتيجة.
+detrimental|harmful|«detrimental» صيغة رسمية لـ «harmful».
+hazardous|dangerous|«hazardous» تُستعمل للمواد الكيميائية والتحذيرات.
+perilous|very dangerous|«perilous» محفوف بالمخاطر.
+cautious|careful|«cautious» يتجنّب أي مخاطرة.
+reckless|careless|«reckless» يتجاهل الخطر، أقوى من «careless».
+courageous|brave|«courageous» شجاع حين يصعب الأمر.
+timid|shy|«timid» خجول ويخاف بسهولة.
+arrogant|full of himself|«arrogant» يظن نفسه أفضل من غيره.
+humble|modest|«humble» لا يتفاخر بنفسه.
+considerate|thoughtful|«considerate» يراعي راحة الآخرين.
+compassionate|caring|«compassionate» يشعر بألم غيره.
+ruthless|cruel|«ruthless» لا يرحم ليصل إلى ما يريد.
+sincere|heartfelt|«sincere» صادر من القلب بصدق.
+deceitful|dishonest|«deceitful» يتعمّد الخداع.
+gullible|easy to fool|«gullible» يصدّق أي شيء.
+sceptical|doubtful|«sceptical» غير مستعد للتصديق.
+open-minded|open to new ideas|كلمة واحدة لمن يرحّب بالأفكار الجديدة.
+narrow-minded|closed minded|الكلمة المعتادة لمن لا يقبل الأفكار الجديدة.
+diligent|hardworking|«diligent» يعمل بعناية لا بجهد فقط.
+diligent|hard working|«diligent» يعمل بعناية لا بجهد فقط.
+competent|skilled|«competent» قادر على أداء العمل جيدًا.
+inexperienced|new to the job|كلمة واحدة لقليل الخبرة.
+versatile|useful in many ways|كلمة واحدة: يقوم بأشياء كثيرة.
+resourceful|good at solving problems|كلمة واحدة للذكي في إيجاد الحلول.
+articulate|well spoken|«articulate» يعبّر عن أفكاره بوضوح.
+talkative|chatty|«talkative» محايدة، و«chatty» عامية.
+hospitable|welcoming|«hospitable» كريم ولطيف مع الضيوف.
+hostile|unfriendly|«hostile» أقوى بكثير: غاضب أو معادٍ لك.
+reluctantly|unwillingly|«reluctantly» فعلتَه دون رغبة.
+adapt|get used to|«adapt to» التغيّر ليناسبك وضع جديد.
+adjust|change slightly|«adjust» كلمة واحدة لتغيير بسيط.
+admit|own up|«admit» هي الأشيع.
+allocate|set aside|«allocate» تخصيص مال أو وقت لغرض.
+announce|make known|«announce» إخبار الناس رسميًا.
+announce|tell everyone|«announce» كلمة واحدة لإخبار الجميع.
+approve|sign off on|«approve» موافقة رسمية.
+argue|quarrel|«argue» الكلمة اليومية.
+arise|come up|«arise» صيغة رسمية لـ «come up».
+assemble|put together|«assemble» تركيب الأجزاء.
+astonish|really surprise|«astonish» أن تُدهش كثيرًا.
+attempt|try to|«attempt» صيغة رسمية لـ «try».
+authorise|give permission|«authorise» منح إذن رسمي.
+ban|forbid|«ban» المعتادة في القواعد والأخبار.
+bargain|haggle|«bargain» التفاوض على سعر أقل.
+bewilder|confuse|«bewilder» أن تُربك تمامًا.
+broaden|widen|«broaden» تُقال عن العقل والمعرفة.
+collapse|fall down|«collapse» سقوط مفاجئ.
+collide|crash into|«collide» أن يصطدم شيئان.
+commend|praise|«commend» مدح رسمي.
+compensate|make up for|«compensate» تعويض عن خسارة.
+comply|go along with|«comply» الالتزام بقاعدة.
+conceal|hide|«conceal» صيغة رسمية لـ «hide».
+concede|give in|«concede» أن تقرّ بأن الطرف الآخر محق.
+conclude|wrap up|«conclude» طريقة رسمية للإنهاء.
+condemn|speak out against|«condemn» أن تقول إن شيئًا خاطئ جدًا.
+confirm|make certain|«confirm» أن تؤكد أنه صحيح حتمًا.
+confront|face up to|«confront» مواجهة الأمر مباشرة.
+consume|use up|«consume» صيغة رسمية لـ «use up».
+contribute|chip in|«contribute» الكلمة المعيارية لـ «chip in».
+cooperate|help each other|كلمة واحدة للعمل معًا.
+crave|really want|«crave» رغبة شديدة جدًا.
+criticise|find fault with|كلمة واحدة لقول ما هو خاطئ.
+crumble|fall apart|«crumble» يتفتّت إلى قطع صغيرة.
+dash|rush|«dash» الانطلاق بسرعة، عامية.
+deceive|trick|«deceive» جعل أحدهم يصدّق شيئًا كاذبًا.
+decline|turn down|«decline» طريقة مؤدبة للرفض.
+decline|say no to|«decline» أن تقول «لا» بأدب.
+dedicate|devote|«dedicate» أن تمنح وقتك بالكامل.
+defend|stand up for|«defend» حماية شخص أو شيء.
+defer|delay|«defer» تأجيل رسمي لوقت لاحق.
+deliberately|on purpose|كلمة واحدة لـ «on purpose».
+deprive|take away from|«deprive of» حرمان أحد من شيء.
+deserve|have earned|«deserve» أنه من حقك أن تناله.
+detect|notice|«detect» اكتشاف شيء خفي.
+detect|pick up on|«detect» ملاحظة ما يصعب رؤيته.
+deteriorate|get worse|«deteriorate» صيغة رسمية لـ «get worse».
+devise|come up with|«devise» ابتكار خطة بعناية.
+devise|think up|«devise» اختراع خطة.
+diminish|get smaller|«diminish» يصبح أقل.
+diminish|lessen|«diminish» صيغة رسمية لـ «lessen».
+disclose|reveal|«disclose» الكشف رسميًا عن شيء.
+dismiss|sack|«dismiss» الكلمة الرسمية لـ «sack».
+disperse|spread out|«disperse» التفرّق، كالحشود.
+disregard|ignore|«disregard» صيغة رسمية لـ «ignore».
+dread|fear|«dread» الخوف من شيء قادم.
+elaborate|explain more|«elaborate» إعطاء تفاصيل أكثر.
+embark|set out on|«embark on» البدء بأمر كبير.
+emigrate|move abroad|كلمة واحدة للانتقال للعيش في بلد آخر.
+endure|suffer through|«endure» تحمّل شيء بصبر.
+enquire|ask about|«enquire» صيغة مؤدبة ورسمية لـ «ask».
+enrol|sign up|«enrol» التسجيل رسميًا في دورة.
+entail|involve|«entail» أن يتطلّب الأمر شيئًا ضمنه.
+envisage|imagine|«envisage» تخيّل خطة مستقبلية.
+evaluate|rate|«evaluate» تقييم متأنٍّ.
+evolve|change over time|كلمة واحدة للتغيّر البطيء.
+excel|do really well|«excel» أن تتفوّق في شيء.
+exclude|leave out|«exclude» صيغة رسمية لـ «leave out».
+exhibit|display|«exhibit» العرض أمام الناس، كالمتاحف.
+expel|kick out|«expel» إجبار رسمي على المغادرة.
+exploit|take advantage of|«exploit» استغلال كامل، وغالبًا ظالم.
+facilitate|make easier|«facilitate» صيغة رسمية لـ «make easier».
+fade|lose colour|«fade» يفقد اللون أو القوة ببطء.
+flee|run away from|«flee» الهرب من خطر.
+flourish|thrive|«flourish» ينمو بقوة ونجاح.
+foresee|see coming|«foresee» أن تعرف قبل أن يحدث.
+generate|create|«generate» إنتاج، كالطاقة أو الدخل.
+generate|produce|«generate» شائعة مع الكهرباء والمال.
+glance|look quickly at|«glance at» كلمة واحدة لنظرة سريعة.
+glare|stare angrily|«glare» نظرة غاضبة.
+grasp|get the idea of|«grasp» أن تفهم الفكرة.
+grumble|complain|«grumble» تذمّر خافت ومتكرر.
+grumble|moan|«grumble» شكوى أخفت وألطف.
+halt|bring to a stop|«halt» كلمة رسمية واحدة للإيقاف.
+harass|keep bothering|«harass» إزعاج أحد مرارًا.
+hasten|speed up|«hasten» صيغة رسمية لـ «speed up».
+hinder|get in the way of|«hinder» إعاقة التقدم.
+illustrate|show with an example|«illustrate» الشرح بمثال.
+imply|hint at|«imply» أن تلمّح دون تصريح.
+inhabit|live in|«inhabit» صيغة رسمية لـ «live in».
+inhibit|hold back|«inhibit» منع أو إبطاء.
+insist|keep saying|«insist» قول بحزم دون تراجع.
+intend|plan to|«intend to» أن يكون هذا هدفك.
+intervene|step in|«intervene» التدخل لإيقاف شيء.
+linger|stay around|«linger» البقاء أطول من المتوقع.
+loathe|really hate|«loathe» أن تكره بشدة.
+loiter|hang about|«loiter» الانتظار بلا غرض.
+magnify|make bigger|«magnify» جعل الشيء يبدو أكبر.
+migrate|move south|«migrate» الانتقال مع المواسم.
+minimise|keep low|«minimise» جعله أصغر ما يمكن.
+minimise|cut down on|«minimise» التقليل قدر الإمكان.
+mock|make fun of|«mock» السخرية من أحد بقسوة.
+monitor|keep an eye on|«monitor» مراقبة دقيقة مع الوقت.
+narrate|tell the story of|«narrate» رواية قصة.
+neglect|not look after|«neglect» التقصير في العناية.
+neglect|not take care of|«neglect» التقصير في العناية.
+obey|do as told|«obey» فعل ما يُطلب منك.
+offend|hurt feelings|«offend» جعل أحد يشعر بالإهانة.
+omit|leave out|«omit» صيغة رسمية لـ «leave out».
+outweigh|matter more than|«outweigh» أن يكون أهم من غيره.
+oversee|be in charge of|«oversee» الإشراف على العمل.
+perceive|see as|«perceive as» فهم الشيء بطريقة معينة.
+persevere|keep trying|«persevere» ألا تستسلم حين يصعب الأمر.
+plead|beg|«plead» طلب قوي مليء بالمشاعر.
+plunge|drop sharply|«plunge» هبوط سريع وكبير.
+ponder|think over|«ponder» تفكير عميق ومتأنٍّ.
+possess|own|«possess» صيغة رسمية لـ «own» أو «have».
+precede|come before|«precede» أن يحدث قبل.
+presume|suppose|«presume» أن تظنه صحيحًا دون دليل.
+presume|assume|«presume» قريبة جدًا من «assume».
+prevail|win in the end|«prevail» أن تنتصر بعد صراع.
+proceed|go ahead|«proceed» صيغة رسمية لـ «go ahead».
+procrastinate|keep putting off|كلمة واحدة لتأجيل ما يجب عليك فعله.
+procure|get supplies of|«procure» الحصول على البضائع رسميًا.
+prolong|make longer|«prolong» جعل الشيء يدوم أطول.
+prolong|drag out|«prolong» صيغة محايدة لـ «drag out».
+provoke|stir up|«provoke» إثارة الغضب أو ردّ فعل.
+ration|share out|«ration» توزيع كميات محدودة.
+rebuild|build again|كلمة واحدة للبناء من جديد.
+recede|go back down|«recede» التراجع، كمياه الفيضان.
+reckon with|take into account|«reckon with» أن تأخذ أمرًا صعبًا بجدية.
+reconcile|make up with|«reconcile with» العودة إلى الصداقة.
+rectify|put right|«rectify» تصحيح خطأ رسميًا.
+refine|fine tune|«refine» تحسين بتغييرات صغيرة.
+refrain|hold back from|«refrain from» الامتناع بأدب.
+rejoice|be very happy|«rejoice» الشعور بفرح عظيم وإظهاره.
+relish|really enjoy|«relish» الاستمتاع الشديد.
+reminisce|talk about old times|كلمة واحدة لاستعادة الذكريات الحلوة.
+repay|pay back|«repay» ردّ المال أو المعروف.
+replenish|fill up again|«replenish» إعادة تعبئة المخزون.
+reprimand|tell off|«reprimand» توبيخ رسمي.
+resemble|look like|«resemble» صيغة رسمية لـ «look like».
+resent|feel bitter about|«resent» الغضب من ظلم.
+restrain|hold back|«restrain» إيقاف أحد أو كبح نفسك.
+restrict|limit|«restrict» الإبقاء ضمن حدود صارمة.
+resume|start again|«resume» البدء من جديد بعد توقف.
+retain|hold on to|«retain» صيغة رسمية لـ «keep».
+retaliate|hit back|«retaliate» الهجوم ردًّا.
+retaliate|get back at|«retaliate» الصيغة الرسمية لـ «get back at».
+revive|bring back to life|«revive» إعادة الحياة أو النشاط.
+safeguard|protect|«safeguard» حماية من ضرر مستقبلي.
+saunter|stroll|«saunter» المشي باسترخاء تام.
+scatter|throw around|«scatter» نثر في كل اتجاه.
+scrutinise|look closely at|«scrutinise» فحص دقيق للغاية.
+seclude|keep away from others|كلمة واحدة للعزل عن الآخرين.
+shatter|smash|«shatter» يتحطم إلى شظايا صغيرة.
+shiver|shake with cold|كلمة واحدة للارتجاف من البرد.
+shrink|get smaller|«shrink» يصغر، كالملابس.
+simplify|make simpler|كلمة واحدة لـ «make simpler».
+simplify|make easier|«simplify» إزالة ما يعقّد الشيء.
+soothe|calm|«soothe» تهدئة برفق، كطفل يبكي.
+squander|waste|«squander» تضييع شيء ثمين بإهمال.
+stammer|stutter|«stammer» و«stutter» بمعنى واحد، والبريطانيون يقولون «stammer».
+stimulate|boost|«stimulate» تشجيع النشاط.
+strengthen|make stronger|كلمة واحدة لـ «make stronger».
+strive|try hard|«strive» المحاولة بجد لوقت طويل.
+subside|die down|«subside» تهدأ شدّته.
+summarise|sum up|«summarise» ذكر النقاط الرئيسية.
+supervise|watch over|«supervise» المراقبة والتوجيه.
+surpass|do better than|«surpass» أن تكون أفضل من.
+surpass|go beyond|«surpass» تجاوز مستوى معين.
+terminate|put an end to|«terminate» الإنهاء رسميًا.
+thrive|grow well|«thrive» ينمو قويًا وسليمًا.
+transform|completely change|كلمة واحدة للتغيير الكامل.
+undermine|weaken|«undermine» إضعاف تدريجي من الأساس.
+undertake|take on|«undertake» قبول مهمة رسميًا.
+urge|strongly advise|«urge» حثّ أحد بقوة على التصرف.
+verify|double check|«verify» التأكد من صحته.
+visualise|picture|«visualise» أن تراه بوضوح في ذهنك.
+withhold|keep back|«withhold» الامتناع عن الإعطاء.
+withstand|stand up to|«withstand» الصمود دون انكسار.
+yearn|long for|«yearn for» أن تشتاق بشدة.
+exceptionally|very very|«exceptionally» أطبع من «very very».
+remarkably|surprisingly|«remarkably» تمدح وتُظهر الدهشة معًا.
+slightly|a little bit|كلمة واحدة للمقدار الصغير.
+somewhat|kind of|«somewhat» الصيغة الرسمية لـ «kind of».
+somewhat|sort of|«somewhat» الصيغة الرسمية لـ «sort of».
+entirely|completely|«entirely» أي في كل جزء، وتنويعها مفيد.
+entirely|totally|«entirely» أقل عامية من «totally».
+genuinely|truly|«genuinely» بصدق وإخلاص.
+presumably|i suppose|«presumably» كلمة واحدة لـ «I suppose».
+evidently|clearly|«evidently» أي أن الحقائق تدل عليه.
+undoubtedly|for sure|«undoubtedly» صيغة رسمية لـ «for sure».
+undoubtedly|no doubt|كلمة واحدة لـ «no doubt».
+primarily|mainly|«primarily» صيغة رسمية لـ «mainly».
+occasionally|once in a while|كلمة واحدة لـ «once in a while».
+occasionally|now and then|كلمة واحدة لـ «now and then».
+frequently|often|«frequently» صيغة رسمية لـ «often».
+rarely|hardly ever|كلمة واحدة لـ «hardly ever».
+rarely|almost never|كلمة واحدة لـ «almost never».
+constantly|all the time|كلمة واحدة لـ «all the time».
+constantly|non stop|«constantly» تعني بلا أي توقف.
+eventually|in the end|«eventually» أي بعد وقت طويل.
+initially|at first|«initially» صيغة رسمية لـ «at first».
+subsequently|later on|«subsequently» رسمية بمعنى «بعد ذلك».
+currently|right now|«currently» مناسبة في الإيميلات بدل «right now».
+currently|at the moment|كلمة واحدة لـ «at the moment».
+shortly|soon|«shortly» طريقة مؤدبة لقول «قريبًا جدًا».
+promptly|right away|«promptly» دون تأخير.
+instantly|straight away|«instantly» في اللحظة نفسها.
+simultaneously|at the same time|كلمة رسمية واحدة لـ «at the same time».
+meanwhile|in the meantime|كلمة واحدة لـ «in the meantime».
+furthermore|what is more|«furthermore» تضيف نقطة في الكتابة الرسمية.
+moreover|on top of that|«moreover» تضيف نقطة أقوى بصيغة رسمية.
+consequently|as a result|«consequently» صيغة رسمية لـ «as a result».
+therefore|that is why|«therefore» الصيغة الرسمية لـ «that is why».
+nonetheless|all the same|«nonetheless» أي رغم ذلك.
+likewise|in the same way|كلمة واحدة لـ «in the same way».
+otherwise|or else|«otherwise» أهدأ من «or else».
+namely|that is to say|«namely» تقدّم الشيء المقصود تحديدًا.
+overall|all in all|كلمة واحدة لـ «all in all».
+overall|on the whole|كلمة واحدة لـ «on the whole».
+essentially|basically|«essentially» أقل عامية من «basically».
+specifically|in particular|«specifically» تشير إلى الشيء بعينه.
+abroad|in another country|كلمة واحدة لـ «in another country».
+colleague|coworker|«colleague» أشيع في الإنجليزية البريطانية والكتابة.
+colleague|co-worker|«colleague» أكثر مهنية قليلًا.
+acquaintance|someone i know|كلمة واحدة لشخص تعرفه قليلًا.
+rival|competitor|«rival» منافس تسعى للتغلب عليه.
+mentor|adviser|«mentor» يوجّهك شخصيًا مع الوقت.
+mentor|advisor|«mentor» يوجّهك شخصيًا مع الوقت.
+spectator|viewer|«spectator» يشاهد مباشرة في مكان الحدث.
+ancestor|forefather|«ancestor» هي الكلمة المعتادة الحديثة.
+sibling|brother or sister|كلمة واحدة لأخ أو أخت.
+obstacle|barrier|«obstacle» أي شيء يعترض طريقك.
+obstacle|hurdle|«obstacle» أكثر رسمية من «hurdle».
+drawback|downside|«drawback» جانب سيئ لخطة أو شيء.
+drawback|disadvantage|«drawback» أطبع لنقطة سلبية واحدة.
+advantage|upside|«advantage» الكلمة المعيارية للجانب الإيجابي.
+opportunity|chance|«opportunity» فرصة جيدة لفعل شيء.
+challenge|hard thing|«challenge» أمر صعب لكنه يستحق.
+ambition|big dream|«ambition» رغبة قوية في النجاح.
+determination|strong will|«determination» ألا تستسلم.
+dilemma|hard choice|«dilemma» خيار طرفاه صعبان.
+dilemma|tough choice|كلمة واحدة للاختيار بين أمرين صعبين.
+outcome|end result|«outcome» كيف ينتهي الأمر.
+impact|effect|«impact» تأثير قوي.
+incentive|reason to work harder|كلمة واحدة: شيء يشجّعك.
+priority|main concern|«priority» ما تقوم به أولًا.
+alternative|other option|«alternative» خيار آخر.
+alternative|other choice|كلمة واحدة للخيار الآخر.
+strategy|game plan|«strategy» الكلمة المعيارية لخطة الفوز.
+deadline|due date|«deadline» آخر لحظة للإنجاز.
+deadline|last date|«deadline» هي الكلمة الإنجليزية الطبيعية.
+schedule|timetable|«schedule» شائعة جدًا، خاصة في الإنجليزية الأمريكية.
+appointment|meeting with the doctor|«appointment» موعد محدد لمقابلة أحد.
+venue|place for the event|كلمة واحدة لمكان الحدث.
+accommodation|place to stay|«accommodation» الكلمة الرسمية لمكان إقامتك.
+vacancy|job opening|«vacancy» وظيفة أو غرفة شاغرة.
+salary|wage|«salary» شهرية، و«wage» غالبًا أسبوعية أو بالساعة.
+revenue|money coming in|«revenue» كلمة الأعمال للدخل.
+discount|price cut|«discount» سعر أقل لك.
+discount|money off|كلمة واحدة لـ «money off».
+receipt|proof of payment|«receipt» الورقة التي تثبت أنك دفعت.
+refund|money back|«refund» إعادة مالك إليك.
+complaint|problem report|«complaint» قول إن هناك خطأ.
+enquiry|request for information|كلمة رسمية واحدة للسؤال.
+recommendation|suggestion|«recommendation» نصيحة عن تجربة.
+perspective|point of view|كلمة واحدة لطريقة رؤيتك للأمور.
+evidence|proof|«evidence» تدعم، و«proof» تحسم.
+insight|deep understanding|«insight» فهم عميق وواضح.
+expertise|expert skill|كلمة واحدة للمهارة العالية في مجال.
+aptitude|talent|«aptitude» قدرة طبيعية على التعلّم.
+capability|ability|«capability» أقصى ما يستطيع المرء.
+quantity|amount|«quantity» لما يُعدّ أو يُقاس.
+majority|bigger part|«majority» أكثر من النصف.
+fraction|small part|«fraction» جزء صغير جدًا.
+shortage|lack|«shortage» نقص في المتوفر.
+hazard|danger|«hazard» شيء قد يسبب ضررًا.
+catastrophe|disaster|«catastrophe» كارثة أشد.
+dispute|argument|«dispute» خلاف جدي ورسمي.
+compromise|middle ground|كلمة واحدة: كل طرف يتنازل قليلًا.
+affection|fondness|«affection» حب وعناية دافئة.
+enthusiasm|excitement|«enthusiasm» حماس للقيام بشيء.
+grief|sadness|«grief» حزن عميق بعد فقد.
+rage|anger|«rage» غضب عنيف وشديد جدًا.
+despair|hopelessness|«despair» فقدان كل أمل.
+nostalgia|missing the old days|كلمة واحدة للحنين الدافئ إلى الماضي.
+reputation|good name|«reputation» رأي الناس فيك.
+integrity|honesty|«integrity» صدق ومبادئ ثابتة.
+resilience|toughness|«resilience» التعافي بعد الصعوبات.
+courage|bravery|«courage» مواجهة الخوف، وهي قريبة جدًا من «bravery».
+courage|guts|«courage» الكلمة المهذبة بدل «guts».
+imagination|creativity|«imagination» تخيّل أشياء جديدة.
+routine|daily habits|«routine» ترتيبك المعتاد للأمور.
+lifestyle|way of living|كلمة واحدة لطريقة عيشك.
+atmosphere|vibe|«atmosphere» الكلمة المعيارية، و«vibe» عامية.
+environment|surroundings|«environment» كل ما حولك.
+destination|place we are going|كلمة واحدة للمكان الذي تقصده.
+journey|trip|«journey» السفر نفسه.
+landscape|scenery|«landscape» الأرض التي تراها.
+disappointed|so let down|«disappointed» تسمّي الحزن حين لا يكون الأمر بالجودة التي تمنيتها.
+disappointed|really let down|«disappointed» أوضح من «let down».
+disappointed|feel let down|«disappointed» الكلمة المعتادة لهذا الشعور.
+disappointed|felt let down|«disappointed» الكلمة المعتادة لهذا الشعور.
+disappointed|not happy with|«disappointed with» أوضح وأدق من «not happy with».
+annoyed|a bit angry|«annoyed» الكلمة المعتادة للغضب الخفيف.
+annoyed|a little angry|«annoyed» تقولها في كلمة واحدة.
+annoyed|a bit mad|«annoyed» أهدأ وأطبع من «a bit mad».
+nervous|scared about|«nervous» هي القلق قبل أمر مهم، أما «scared» فخوف أقوى.
+nervous|feel shaky|«nervous» تقول سبب ارتجافك: القلق مما سيأتي.
+nervous|so shaky|«nervous» تقول سبب ارتجافك.
+worried|scared that|«worried» أنسب حين تخشى أن يحدث شيء لا حين تكون في خطر.
+worried|afraid that|«worried» أطبع من «afraid» لمشكلات كل يوم.
+stressed|under pressure|«stressed» تقول كيف يجعلك الضغط تشعر.
+stressed|under a lot of pressure|«stressed» تقولها في كلمة واحدة.
+shocked|very surprised|«shocked» مفاجأة قوية جدًا، وغالبًا سيئة.
+shocked|so surprised|«shocked» تُظهر قوة المفاجأة.
+shocked|really surprised|«shocked» أقوى من «really surprised».
+envious|jealous of|«envious» أن تتمنى ما عند غيرك، و«jealous» غالبًا خوف من خسارة أحد.
+ashamed|feel so bad about|«ashamed» كلمة الشعور بالسوء من تصرفك.
+guilty|feel bad about|«guilty» تقول إنك تشعر أن الخطأ خطؤك.
+guilty|felt bad about|«guilty» تقول إنك شعرت أن الخطأ خطؤك.
+fed up|tired of|«fed up with» تُظهر الضيق لا النعاس.
+fed up|sick of|«fed up with» أخف حدة من «sick of».
+relaxed|chilled out|«relaxed» تصلح لأي حديث، و«chilled out» عامية.
+frightened|scared|«frightened» بالمعنى نفسه وأكثر جدية قليلًا.
+uncomfortable|not comfortable|كلمة واحدة لـ «not comfortable».
+awkward|it was so uncomfortable|«awkward» كلمة المواقف المحرجة بين الناس.
+awkward|that was so uncomfortable|«awkward» تصف موقفًا اجتماعيًا غريبًا.
+awkward|so uncomfortable when|«awkward» كلمة المواقف المحرجة بين الناس.
+insecure|not confident about|«insecure about» تقول إنك تشك في نفسك.
+cheerful|in a good mood|«cheerful» تُظهر المزاج الحلو في كلمة حيوية.
+optimistic|positive about|«optimistic» أي تتوقع أشياء جيدة.
+pessimistic|negative about|«pessimistic» أي تتوقع أشياء سيئة.
+resentful|still angry about|«resentful» غضب يبقى لأن شيئًا بدا ظالمًا.
+amazing|very good|«amazing» أقوى بكثير من «very good».
+amazing|really good|«amazing» تُظهر أن جودته فاجأتك.
+amazing|so good|«amazing» أكثر حماسًا من «so good».
+brilliant|very clever|«brilliant» ذكي جدًا جدًا.
+brilliant|really smart|«brilliant» مدح أعلى من «really smart».
+brilliant|so smart|«brilliant» مدح أعلى من «so smart».
+brilliant|very smart|«brilliant» ذكي جدًا جدًا.
+fantastic|really great|«fantastic» أقوى وأكثر حماسًا من «really great».
+fantastic|so great|«fantastic» أقوى من «so great».
+impressive|really good|«impressive» جيد لدرجة الإعجاب.
+impressive|very good|«impressive» تُظهر إعجابك بالنتيجة.
+incredible|unbelievable|«incredible» المدح المعتاد، و«unbelievable» قد توحي بالشك.
+terrible|very bad|«terrible» تقولها في كلمة قوية.
+terrible|really bad|«terrible» أقوى من «really bad».
+terrible|so bad|«terrible» أوضح وأقوى من «so bad».
+horrible|nasty|«horrible» كلمة قوية شائعة للمزعج جدًا.
+horrible|very unpleasant|«horrible» أقوى وأبسط.
+excellent|very good|«excellent» مدح أعلى من «very good».
+excellent|really well done|«excellent» تمدح الجودة في كلمة.
+superior|better than|«superior to» طريقة رسمية لقول «better than».
+delightful|very nice|«delightful» أدفأ من «very nice».
+delightful|really lovely|«delightful» تُظهر متعة حقيقية.
+adorable|so cute|«adorable» أقوى من «cute».
+adorable|very cute|«adorable» أي لطيف لدرجة أنك تحبه.
+massive|very big|«massive» ضخم وثقيل.
+massive|really big|«massive» أقوى من «really big».
+massive|so big|«massive» تُظهر الحجم في كلمة.
+huge|very big|«huge» أقوى من «very big».
+huge|really big|«huge» الكلمة اليومية للكبير جدًا.
+significant|big difference|«significant» دقيقة في التقارير والإيميلات.
+significant|big change|«significant» الكلمة الرسمية للتغيير المهم.
+significant|an important|«significant» أنسب من «important» لتغيير يمكن قياسه.
+substantial|large amount of|«substantial» الكلمة الرسمية للكمية الكبيرة.
+substantial|a lot of money|«a substantial amount of money» تعبير مهني.
+vital|very important|«vital» ضروري: لا تستغني عنه.
+vital|really important|«vital» أقوى من «really important».
+vital|so important|«vital» تقول إنه ضروري.
+minor|small problem|«minor» الكلمة الطبيعية للمشكلات غير الخطيرة.
+minor|small issue|«minor issue» شائعة في الرسائل والإيميلات.
+minor|small mistake|«minor» تُظهر أن الخطأ لا يهم كثيرًا.
+major|big problem|«major» أي خطير ومهم.
+major|big issue|«major issue» شائعة في العمل.
+bland|tasteless|«bland» ألطف من «tasteless» وشائعة جدًا للطعام.
+bland|not much taste|«bland» تعني ذلك بالضبط.
+stale|not fresh|«stale» كلمة الخبز والطعام القديم.
+scorching|very hot|«scorching» للطقس الحار جدًا.
+scorching|so hot|«scorching» تُظهر شدة الحر.
+scorching|really hot|«scorching» أقوى من «really hot».
+mild|not too cold|«mild» تصف طقسًا لطيفًا معتدلًا.
+mild|not very cold|«mild» تقولها ببساطة.
+breezy|a bit windy|«breezy» نسيم لطيف خفيف.
+breezy|a little windy|«breezy» ألطف من «a little windy».
+current|present situation|«current» الكلمة المعتادة لما يحدث الآن.
+upcoming|the coming|«upcoming» شائعة للمناسبات والاختبارات.
+valid|ticket still good|«valid» كلمة التذاكر التي ما زالت صالحة.
+valid|offer still good|«valid» كلمة العروض السارية.
+valid|coupon still good|«valid» كلمة القسائم السارية.
+valid|code still good|«valid» كلمة الأكواد السارية.
+frequent|happens a lot|«frequent» أي يحدث كثيرًا.
+rapid|fast growth|«rapid» الكلمة الرسمية للتغير السريع جدًا.
+rapid|quick increase|«rapid» أنسب للتقارير من «quick».
+breathtaking|amazing view|«breathtaking» للمناظر الجميلة لدرجة تدهشك.
+appreciate|am grateful for|«I appreciate» قصيرة وطبيعية في الرسائل.
+appreciate|am thankful for|«appreciate» دافئة وشائعة في الإيميلات.
+recommend|suggest|«recommend» كلمة قول إن الشيء جيد.
+encounter|run into|«encounter» الصيغة الرسمية لـ «run into».
+encounter|come across|«encounter» رسمية ودقيقة.
+discuss|talk about|«discuss» أنسب للحديث الجاد، ولا تحتاج «about».
+realise|finally understand|«realise» حين تفهم فجأة.
+recall|cannot remember|«recall» الكلمة الرسمية لتذكّر التفاصيل.
+recall|can't remember|«recall» الكلمة الرسمية لتذكّر التفاصيل.
+recall|don't remember|«recall» أكثر رسمية قليلًا من «remember».
+recall|do not remember|«recall» أكثر رسمية قليلًا من «remember».
+reply|write back|«reply» أقصر وتناسب الرسائل والإيميلات.
+reschedule|change the time of|«reschedule» كلمة واحدة لتغيير موعد اجتماع.
+bring up|mention|«bring up» شائعة حين تبدأ موضوعًا في الحديث.
+call off|cancel|«call off» طريقة يومية محكية لقول «cancel».
+receive|got your email|«received» أكثر أدبًا من «got» في الإيميلات.
+receive|got your message|«received» أكثر رسمية من «got».
+invest|put money into|«invest» كلمة وضع المال لكسب المزيد.
+handle|deal with|«handle» قصيرة وواثقة.
+solve|fix the problem|«solve» الفعل المعتاد للمشكلات والمسائل.
+solve|fix this problem|«solve» الفعل المعتاد للمشكلات.
+improve|get better at|«improve» تقولها في كلمة.
+improve|make better|«improve» تقولها في كلمة.
+prevent|stop it from|«prevent» أدق من «stop from».
+prevent|stop people from|«prevent» شائعة في القواعد والتقارير.
+protect|keep us safe|«protect us» تقولها في كلمتين.
+protect|keep me safe|«protect me» تقولها في كلمتين.
+protect|keep you safe|«protect you» تقولها في كلمتين.
+protect|keep them safe|«protect them» تقولها في كلمتين.
+protect|keep her safe|«protect her» تقولها في كلمتين.
+protect|keep him safe|«protect him» تقولها في كلمتين.
+motivate|make me want to|«motivate» كلمة جعل أحد يريد أن يتحرك.
+influence|affect|«influence» تخص تغيير أفكار الناس أو أفعالهم.
+deny|say it is not true|«deny» كلمة واحدة لقول إن الشيء غير صحيح.
+celebrate|have a party for|«celebrate» تصلح لأي يوم مميز، بحفلة أو بدونها.
+congratulate|say well done to|«congratulate» كلمة التهنئة بالنجاح.
+memorise|learn by heart|«memorise» كلمة واحدة لـ «learn by heart».
+sign up|register|«sign up» الطريقة اليومية لقول «register».
+apply for|ask for a job|«apply for» كلمة التقديم الرسمي لوظيفة.
+graduate|finish university|«graduate» كلمة إنهاء الجامعة.
+retire|stop working|«retire» كلمة ترك العمل بسبب السن.
+earn|make money|«earn» المال الذي تحصل عليه من العمل.
+quit|give up|«quit» قصيرة وشائعة في المحادثة.
+praise|say good things about|«praise» أن تقول إن أحدًا أحسن.
+indicate|shows that|«indicates» الكلمة الرسمية لـ «shows» في التقارير.
+indicate|show that|«indicate» تناسب التقارير والأبحاث.
+benefit|is good for|«benefits» طريقة رسمية لقول إنه مفيد.
+oppose|am against|«oppose» أقوى وأكثر رسمية من «be against».
+oppose|are against|«oppose» شائعة في الأخبار والتقارير.
+overlook|did not notice|«overlooked» مؤدبة حين يفوتك شيء.
+overlook|didn't notice|«overlooked» مهنية.
+decrease|go down|«decrease» الكلمة الرسمية لانخفاض الكمية.
+restore|bring back|«restore» إعادة الشيء كما كان.
+retrieve|get back|«retrieve» رسمية لاسترجاع شيء.
+seize|grab this opportunity|«seize» الكلمة الطبيعية مع «opportunity».
+seize|grab the chance|«seize the chance» أقوى وأكثر رسمية.
+seize|grab the opportunity|«seize» الكلمة الطبيعية مع «opportunity».
+undergo|go through|«undergo» رسمية للعمليات والفحوص والتغييرات.
+look forward to|i can't wait for|«looking forward to» مهذبة في الإيميلات، و«can’t wait» غير رسمية.
+get along|be friends with|«get along with» أي علاقتكما ودّية.
+look after|take care of|«look after» الطريقة البريطانية اليومية.
+run out of|have no more|«run out of» أي استهلكته كله.
+run out of|has no more|«run out of» أي نفد كله.
+come up with|think of|«come up with» تُستعمل للأفكار والأسماء الجديدة.
+get over|recover from|«get over» الطريقة العامية لـ «recover from».
+achievement|success|«achievement» شيء جيد أنجزته بجهد.
+achievement|successes|«achievement» شيء جيد أنجزته بجهد.
+goal|aim is|«goal» أشيع كلمة لما تريد بلوغه.
+goal|my aim|«goal» أشيع كلمة لما تريد بلوغه.
+goal|our aim|«goal» أشيع كلمة لما تريد بلوغه.
+purpose|reason for|«purpose» الكلمة الرسمية لسبب فعل الشيء.
+consequence|result of your actions|«consequence» تُقال لنتائج أفعال الناس.
+disadvantage|bad side|«disadvantage» الكلمة الواضحة للجانب السلبي.
+disadvantage|bad point|«disadvantage» تناسب المقالات والعمل.
+concern|my main worry|«concern» هادئة ومهنية.
+concern|a worry|«concern» هادئة ومهنية.
+concern|biggest worry|«concern» هادئة ومهنية.
+conflict|fight between|«conflict» للخلافات الجدية.
+progress|improvement|«progress» التقدم مع الوقت.
+attitude|way of thinking|«attitude» كلمة واحدة لطريقة تفكيرك وشعورك.
+effort|hard work|«effort» الطاقة التي تبذلها.
+solution|answer to the problem|لكل مشكلة «solution».
+solution|answer to this problem|«solution» الكلمة المعتادة لحل المشكلات.
+variety|many kinds of|«a variety of» تعبير طبيعي لأنواع كثيرة.
+variety|lots of different|«a variety of» أكثر أناقة.
+knowledge|understanding of|«knowledge of» ما تعلمته عن شيء.
+anxiety|nervousness|«anxiety» قلق أقوى وأطول.
+warranty|a guarantee|«warranty» وعد الشركة بإصلاح المنتج.
+warranty|year guarantee|«warranty» وعد الشركة بإصلاح المنتج.
+feedback|comments on my work|«feedback» كلمة الآراء المفيدة على عملك.
+feedback|comments on my essay|«feedback» شائعة في الدراسة والعمل.
+assumption|a guess|«assumption» أمر تصدقه دون دليل.
+particularly|especially|«particularly» أكثر رسمية قليلًا من «especially».
+definitely|for sure|«definitely» الطريقة الشائعة لقول إنك متأكد.
+absolutely|totally agree|«absolutely» موافقة قوية ودافئة.
+absolutely|totally right|«absolutely» أقوى هنا.
+absolutely|totally sure|«absolutely sure» التعبير الطبيعي.
+immediately|right away|«immediately» تناسب الإيميلات.
+gradually|little by little|كلمة واحدة لـ «little by little».
+apparently|it seems that|«apparently» سمعته أو رأيته ولست متأكدًا.
+fortunately|luckily|«fortunately» صيغة أكثر رسمية من «luckily».
+unfortunately|sadly|«unfortunately» الكلمة المعتادة للأخبار السيئة.
+approximately|takes around|«approximately» الكلمة الرسمية لـ «around».
+approximately|costs around|«approximately» تناسب الرسائل الرسمية.
+approximately|for around|«approximately» الكلمة الرسمية لـ «around».
+approximately|in around|«approximately» الكلمة الرسمية لـ «around».
+hardly|almost never|«hardly ever» طريقة طبيعية لقول «almost never».
+nearly|almost|«nearly» بمعنى «almost»، وكلاهما شائع.
+recently|lately|«recently» تصلح لأي جملة عن الماضي.
+suddenly|all of a sudden|كلمة واحدة لـ «all of a sudden».
+barely|only just|«barely» أقصر من «only just».
+relieved|glad it's over|«relieved» هي الفرحة بانتهاء أمر صعب.
+relieved|glad that's over|«relieved» هي الفرحة بانتهاء أمر صعب.
+relieved|glad it is over|«relieved» هي الفرحة بانتهاء أمر صعب.
+relieved|glad that it's over|«relieved» هي الفرحة بانتهاء أمر صعب.
+relieved|glad you're safe|«relieved» تُظهر أنك كنت قلقًا ثم ارتحت.
+relieved|glad you're ok|«relieved» تُظهر أنك كنت قلقًا ثم ارتحت.
+relieved|glad to hear|«relieved» تقول إن الخبر أزال قلقك.
+crave|really want to eat|«crave» رغبة شديدة، وغالبًا في الطعام.
+crave|really want some|«crave» رغبة شديدة، وغالبًا في الطعام.
+crave|really want chocolate|«crave» رغبة شديدة، وغالبًا في الطعام.
+crave|really want pizza|«crave» رغبة شديدة، وغالبًا في الطعام.
+crave|really want ice cream|«crave» رغبة شديدة، وغالبًا في الطعام.
+crave|really want something sweet|«crave» رغبة شديدة، وغالبًا في الطعام.
+shortage|lack of water|«shortage» نقص في شيء يحتاجه الناس.
+shortage|lack of food|«shortage» نقص في شيء يحتاجه الناس.
+shortage|lack of money|«shortage» نقص في شيء يحتاجه الناس.
+shortage|lack of staff|«shortage» نقص في شيء يحتاجه الناس.
+shortage|lack of clean water|«shortage» نقص في شيء يحتاجه الناس.
+shortage|lack of teachers|«shortage» نقص في شيء يحتاجه الناس.
+shortage|lack of doctors|«shortage» نقص في شيء يحتاجه الناس.
+shortage|lack of housing|«shortage» نقص في شيء يحتاجه الناس.
+bring up|want to mention|«bring up» شائعة حين تبدأ موضوعًا في الحديث.
+bring up|wanted to mention|«bring up» شائعة حين تبدأ موضوعًا في الحديث.
+bring up|didn't want to mention|«bring up» شائعة حين تبدأ موضوعًا في الحديث.
+bring up|did not want to mention|«bring up» شائعة حين تبدأ موضوعًا في الحديث.
+bring up|don't want to mention|«bring up» شائعة حين تبدأ موضوعًا في الحديث.
+look after|take care of yourself|«look after» الطريقة البريطانية اليومية للعناية بأحد.
+look after|take care of urself|«look after» الطريقة البريطانية اليومية للعناية بأحد.
+look after|take care of my|«look after» الطريقة البريطانية اليومية للعناية بأحد.
+look after|take care of your|«look after» الطريقة البريطانية اليومية للعناية بأحد.
+look after|take care of him|«look after» الطريقة البريطانية اليومية للعناية بأحد.
+look after|take care of her|«look after» الطريقة البريطانية اليومية للعناية بأحد.
+look after|take care of them|«look after» الطريقة البريطانية اليومية للعناية بأحد.
+look after|take care of me|«look after» الطريقة البريطانية اليومية للعناية بأحد.
+look after|take care of us|«look after» الطريقة البريطانية اليومية للعناية بأحد.
+look after|take care of the kids|«look after» الطريقة البريطانية اليومية للعناية بأحد.
+look after|take care of the baby|«look after» الطريقة البريطانية اليومية للعناية بأحد.
+look after|taking care of my|«look after» الطريقة البريطانية اليومية للعناية بأحد.
+look after|takes care of my|«look after» الطريقة البريطانية اليومية للعناية بأحد.
+come up with|think of an idea|«come up with» تُستعمل حين تبتكر فكرة أو جوابًا.
+come up with|think of a good idea|«come up with» تُستعمل حين تبتكر فكرة أو جوابًا.
+come up with|think of a name|«come up with» تُستعمل حين تبتكر فكرة أو جوابًا.
+come up with|think of a good name|«come up with» تُستعمل حين تبتكر فكرة أو جوابًا.
+come up with|think of a solution|«come up with» تُستعمل حين تبتكر فكرة أو جوابًا.
+come up with|think of a plan|«come up with» تُستعمل حين تبتكر فكرة أو جوابًا.
+come up with|think of a way|«come up with» تُستعمل حين تبتكر فكرة أو جوابًا.
+come up with|think of an excuse|«come up with» تُستعمل حين تبتكر فكرة أو جوابًا.
+come up with|think of something|«come up with» تُستعمل حين تبتكر فكرة أو جوابًا.
+come up with|thought of an idea|«come up with» تُستعمل حين تبتكر فكرة أو جوابًا.
+come up with|thought of a great idea|«come up with» تُستعمل حين تبتكر فكرة أو جوابًا.

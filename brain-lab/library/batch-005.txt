@@ -1,0 +1,137 @@
+# Batch 005: adverbs, linking words and nouns. Format: word|kind|replaces (;)|meaning|test sentence
+approximately|rf|about @0.3;around @0.3|close to a number|The trip takes about two hours.
+exceptionally|r*|very very|more than usual|She is very very talented.
+remarkably|r|surprisingly|in a way that is worth noticing|The test was surprisingly easy.
+considerably|rf|a lot @0.3|by a large amount|Prices have risen a lot this year.
+significantly|rf|a lot @0.3|in an important amount|His English has improved a lot.
+slightly|r|a little bit|by a small amount|The blue one is a little bit bigger.
+somewhat|rf|kind of @0.4;sort of @0.4|to some degree|I was kind of surprised.
+merely|rf|just @0.25|only|It is merely a suggestion, just a small one.
+solely|rf|only @0.3|and nothing else|This decision is based only on cost.
+entirely|rs|completely @0.45;totally @0.4|in every way|I completely agree with you.
+utterly|r*|totally @0.35|completely, for strong feelings|I was totally exhausted.
+genuinely|r|truly @0.45|honestly and really|I am truly sorry.
+literally|r|actually @0.2|exactly as the words say|I actually ran all the way home.
+apparently|r|it seems that @0.3;i heard @0.3|from what people say|I heard they are moving.
+presumably|rf|i suppose|probably, as far as you know|He is at work, I suppose.
+evidently|rf|clearly @0.4|it is easy to see that|Clearly he did not read the email.
+undoubtedly|rf|for sure;no doubt|certainly|She is for sure the best player.
+notably|rf|especially @0.35|in particular|Many countries, especially Japan, use it.
+primarily|rf|mainly|mostly|The course is mainly for beginners.
+occasionally|r|once in a while;now and then|sometimes|I eat fast food once in a while.
+frequently|rf|often @0.4|many times|This question is often asked.
+rarely|r|hardly ever;almost never|not often|I hardly ever watch television.
+constantly|r|all the time;non stop|without stopping|My phone rings all the time.
+eventually|r|in the end @0.45|after a long time|We found the keys in the end.
+ultimately|rf|in the end @0.3|finally, after everything|In the end, the choice is yours.
+initially|rf|at first|in the beginning|At first I did not like the job.
+subsequently|rf|after that @0.35;later on|afterwards|He studied law and later on became a judge.
+previously|rf|before @0.3|at an earlier time|As I mentioned before, the office is closed.
+currently|rf|right now;at the moment|at this time|I am at the moment working on it.
+shortly|rf|soon @0.45|in a short time|We will contact you soon.
+promptly|rf|right away @0.45|without delay|Please reply right away.
+instantly|r|immediately @0.3;straight away|at once|The medicine worked straight away.
+simultaneously|rf|at the same time|together in time|Both events happened at the same time.
+meanwhile|r|in the meantime|while that happens|I will cook, in the meantime you can rest.
+furthermore|rf|also @0.2;what is more|in addition|What is more, the price is fair.
+moreover|rf|on top of that|also, and more importantly|On top of that, it is free.
+consequently|rf|as a result|because of this|As a result, the flight was cancelled.
+therefore|rf|so @0.2;that is why|for that reason|That is why we need your help.
+however|r|but then @0.3|in contrast|I wanted to go, but then it rained.
+nonetheless|rf|all the same|despite that|It was hard, but all the same we enjoyed it.
+likewise|rf|in the same way|also, similarly|In the same way, children learn by playing.
+regardless|r|anyway @0.3|without being affected|I will go anyway.
+otherwise|r|or else|if not|Hurry up or else we will be late.
+namely|rf|that is to say|used to give exact details|One person, that is to say Omar, was absent.
+overall|r|all in all;on the whole|considering everything|All in all, it was a good year.
+essentially|rf|basically|in the most important way|Basically, we need more money.
+specifically|rf|in particular|exactly this one|We need help in particular with math.
+abroad|r|in another country|in a foreign country|He is studying in another country.
+occupation|nf|job @0.35|the work a person does|Please write your job on the form.
+colleague|n|coworker;co-worker|a person you work with|My coworker helped me with the report.
+acquaintance|nf|someone i know|a person you know a little|He is just someone i know from the gym.
+companion|nf|friend @0.2|someone who spends time with you|A dog is a loyal friend.
+rival|n|competitor|a person you compete against|Our biggest competitor lowered prices.
+mentor|n|adviser;advisor|an experienced person who guides you|My adviser taught me a lot.
+spectator|n|viewer @0.4|a person who watches an event|Every viewer in the stadium cheered.
+resident|n|local @0.35|a person who lives in a place|Every local must register.
+ancestor|n|forefather|a family member from long ago|His forefather built this house.
+sibling|n|brother or sister|a brother or sister|Do you have a brother or sister?
+obstacle|n|barrier @0.45;hurdle|something that blocks you|Money is a big hurdle for students.
+drawback|n|downside;disadvantage|a bad side of something|The only downside is the price.
+advantage|n|good side @0.3;upside|something that helps you|The upside is that we save time.
+opportunity|n|chance @0.4|a time when you can do something|This job is a great chance.
+challenge|n|hard thing|something difficult that tests you|Learning to drive was a hard thing for me.
+achievement|n|success @0.3|something done successfully|Finishing university is a real success.
+ambition|n|big dream|a strong wish to succeed|My big dream is to open a clinic.
+determination|nf|strong will|not giving up|Her strong will impressed everyone.
+dilemma|n|hard choice;tough choice|a difficult choice between two things|I am facing a hard choice.
+consequence|n|result @0.3|what happens because of an action|You must accept the result of your actions.
+outcome|n|end result|how something ends|We are waiting for the end result.
+impact|n|effect @0.45|a strong effect|Phones have a big effect on sleep.
+influence|n|effect on people @0.3|power to change people|Parents have a great effect on people around them.
+incentive|n|reason to work harder|something that encourages action|A bonus is a reason to work harder.
+priority|n|main concern|the most important thing|Your health is my main concern.
+alternative|n|other option;other choice|a different possibility|Is there any other option?
+strategy|n|game plan|a plan to reach a goal|We need a new game plan.
+procedure|nf|process @0.35|the official way of doing something|What is the process for renewing a visa?
+assignment|n|homework @0.3;task @0.3|a piece of work you are given|I have to finish my homework tonight.
+deadline|n|due date;last date|the latest time to finish|The due date is on Sunday.
+schedule|n|timetable|a plan of times|The timetable has changed again.
+appointment|n|meeting with the doctor|an arranged time to see someone|I have a meeting with the doctor at five.
+venue|n|place for the event|where an event happens|We are still looking for a place for the event.
+accommodation|nf|place to stay|where you live for a time|I need a place to stay near the university.
+vacancy|nf|job opening|a free position|There is a job opening at the bank.
+salary|n|pay @0.35;wage @0.45|money paid for work each month|The wage is quite good.
+expense|n|cost @0.35;spending @0.3|money you spend|Rent is my biggest cost.
+revenue|nf|money coming in|money a business receives|The shop needs more money coming in.
+discount|n|price cut;money off|a lower price|They gave us money off.
+purchase|n|thing i bought|something bought|The thing i bought has not arrived.
+receipt|n|proof of payment|a paper showing you paid|Keep your proof of payment.
+refund|n|money back|money returned to you|I want my money back.
+complaint|n|problem report @0.4|a statement that something is wrong|I sent a problem report to the hotel.
+enquiry|nf|question @0.2;request for information|a question to get information|Thank you for your request for information.
+recommendation|n|suggestion @0.45|advice about what to choose|Do you have any suggestion for dinner?
+perspective|n|point of view;view @0.2|a way of seeing something|Try to see it from my point of view.
+evidence|n|proof @0.45|facts that show something is true|There is no proof that he did it.
+insight|n|deep understanding|a clear understanding|This book gives a deep understanding of history.
+expertise|nf|expert skill|great skill in one area|We need her expert skill.
+aptitude|nf|talent @0.4;gift @0.2|natural ability|He has a talent for languages.
+capability|nf|ability @0.45|power to do something|This is beyond my ability.
+capacity|nf|space @0.25|the amount something can hold|The hall has space for two hundred.
+quantity|nf|amount @0.45|how much there is|A small amount of salt is enough.
+majority|n|most part @0.3;bigger part|more than half|The bigger part of the class passed.
+fraction|n|small part|a small amount of a whole|Only a small part of the money was used.
+shortage|n|lack of water => shortage of water;lack of food => shortage of food;lack of money => shortage of money;lack of staff => shortage of staff;lack of clean water => shortage of clean water;lack of teachers => shortage of teachers;lack of doctors => shortage of doctors;lack of housing => shortage of housing|not enough of something|There is a lack of clean water.
+surplus|nf|extra @0.3|more than needed|We have a surplus of food, extra for everyone.
+abundance|nf|plenty @0.3|a very large amount|There is plenty of fruit in summer.
+hazard|n|danger @0.4;risk @0.3|something that can hurt|Wet floors are a danger.
+incident|nf|event @0.3|something that happens, often bad|The police are looking into the event.
+catastrophe|n*|disaster @0.45|a terrible event|The flood was a disaster.
+dispute|nf|argument @0.45;fight @0.3|a serious disagreement|They settled the argument in court.
+compromise|n|middle ground|an agreement where both give a little|We must find a middle ground.
+agreement|n|deal @0.35|a decision both sides accept|We finally made a deal.
+commitment|n|promise @0.35|a firm promise to do something|Marriage is a big promise.
+dedication|n|hard work @0.3|great effort and loyalty|Her hard work to her patients is amazing.
+gratitude|nf|thanks @0.35|the feeling of being thankful|Please accept my thanks.
+affection|n|fondness|a feeling of love and care|He has a great fondness for animals.
+enthusiasm|n|excitement @0.45|great interest and energy|The team showed a lot of excitement.
+grief|n*|sadness @0.4|deep sadness after a loss|He could not hide his sadness after the death.
+rage|n*|anger @0.4|very strong anger|His face was full of anger.
+bliss|n*|happiness @0.3|perfect happiness|A day at the beach is pure happiness.
+despair|n*|hopelessness|loss of all hope|A feeling of hopelessness came over him.
+relief|n|feeling better @0.3|the end of worry or pain|What a feeling better that was.
+nostalgia|n|missing the old days|warm sadness about the past|Old songs make me feel like missing the old days.
+reputation|n|name @0.15;good name|what people think of you|The scandal hurt his good name.
+integrity|nf|honesty @0.45|being honest and fair|He is a man of great honesty.
+resilience|nf|toughness|ability to recover|Her toughness helped her through.
+courage|n|bravery;guts|not being afraid to act|It takes guts to say that.
+curiosity|n|interest @0.2|wishing to know|Out of interest, how old is it?
+imagination|n|creativity|the ability to create pictures in the mind|Children have so much creativity.
+routine|n|daily habits|the usual order of things|I need to change my daily habits.
+lifestyle|n|way of living|how a person lives|A healthy way of living matters.
+atmosphere|n|mood @0.35;vibe @0.45|the feeling in a place|The cafe has a nice vibe.
+environment|n|surroundings|the things around you|Children need safe surroundings.
+destination|n|place we are going|where you are going|The place we are going is still far.
+journey|n|trip @0.4|travel from one place to another|The trip took all night.
+landscape|n|scenery|what the land looks like|The scenery here is beautiful.

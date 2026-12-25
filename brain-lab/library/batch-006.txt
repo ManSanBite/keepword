@@ -1,0 +1,130 @@
+# Batch 006: more everyday words learners save. Format: word|kind|replaces (;)|meaning|test sentence
+# feelings
+disappointed|a|so let down => so disappointed;really let down => really disappointed;feel let down => feel disappointed;felt let down => felt disappointed;not happy with => disappointed with|sad because something was not as good as you hoped|I felt really let down by the result.
+annoyed|a|a bit angry;a little angry;a bit mad|a little angry|I am a bit angry that he is late again.
+nervous|a|scared about => nervous about;feel shaky => feel nervous;so shaky => so nervous|worried before something important|I am scared about my interview tomorrow.
+worried|a|scared that => worried that;afraid that => worried that|thinking that something bad may happen|I am scared that I will miss the bus.
+stressed|a|under pressure;under a lot of pressure|worried because of too much to do|I have been under a lot of pressure at work.
+shocked|a*|very surprised;so surprised;really surprised|very surprised, often by something bad|I was so surprised when I saw the bill.
+envious|a|jealous of => envious of|wanting what someone else has|I am jealous of your new phone.
+ashamed|a|feel so bad about => feel so ashamed of|feeling bad about something you did|I feel so bad about what I said to her.
+guilty|a|feel bad about => feel guilty about;felt bad about => felt guilty about|feeling that you did something wrong|I feel bad about forgetting your birthday.
+fed up|a|tired of => fed up with;sick of => fed up with|annoyed and bored with something that goes on too long|I am sick of waiting for the bus every day.
+relaxed|a|chilled out|calm and not worried|After the holiday I feel really chilled out.
+frightened|a|scared|afraid|The dog was scared of the loud noise.
+uncomfortable|a|not comfortable|feeling physically or socially uneasy|This chair is not comfortable at all.
+awkward|a|it was so uncomfortable => it was so awkward;that was so uncomfortable => that was so awkward;so uncomfortable when => so awkward when|making people feel embarrassed and unsure|It was so uncomfortable when he asked about my salary.
+insecure|a|not confident about => insecure about|not sure of yourself|I am not confident about my accent.
+cheerful|a|in a good mood|happy and lively|She is always in a good mood in the morning.
+optimistic|a|positive about => optimistic about|expecting good things to happen|I am positive about the new job.
+pessimistic|a|negative about => pessimistic about|expecting bad things to happen|He is always negative about the future.
+resentful|a|still angry about => still resentful about|still angry because you feel treated unfairly|She is still angry about what he did last year.
+# qualities
+amazing|a*|very good;really good;so good;!to|extremely good, surprisingly good|The movie last night was really good.
+brilliant|a*|very clever;really smart;so smart;very smart|extremely clever|Your idea is really smart.
+fantastic|a*|really great;so great|extremely good|We had a really great time at the beach.
+impressive|a|really good;very good;!to|so good that people admire it|Her English after one year is very good.
+incredible|a*|unbelievable|hard to believe because it is so great|The view from the top was unbelievable.
+terrible|a*|very bad;really bad;so bad|extremely bad|I had a really bad headache all day.
+horrible|a*|nasty;very unpleasant|very unpleasant|There is a nasty smell in the kitchen.
+excellent|a*|very good;really well done;!to|of very high quality|The food at that place is very good.
+superior|af|better than => superior to|better in quality than something else|This camera is better than the old one.
+delightful|a*|very nice;really lovely|very pleasant and charming|It was very nice to meet your family.
+adorable|a*|so cute;very cute|very attractive and lovable, usually small|Your baby is so cute.
+massive|a*|very big;really big;so big|extremely large and heavy|They live in a really big house.
+huge|a*|very big;really big|extremely large|We have a very big problem.
+significant|af|big difference => significant difference;big change => significant change;an important => a significant|large or important enough to notice|There has been a big change in our sales.
+substantial|af|large amount of => substantial amount of;a lot of money => a substantial amount of money|large in amount or size|The project needs a large amount of funding.
+vital|a*|very important;really important;so important|necessary and extremely important|Water is very important for your health.
+minor|a|small problem => minor problem;small issue => minor issue;small mistake => minor mistake|not important or serious|There is a small problem with my order.
+major|a|big problem => major problem;big issue => major issue|very important or serious|Traffic is a big problem in this city.
+bland|a|tasteless;not much taste => bland|without a strong taste|This soup is tasteless.
+stale|a|not fresh|old and no longer good to eat|The bread is not fresh anymore.
+scorching|a*|very hot;so hot;really hot|extremely hot, about weather|It is so hot outside today.
+mild|a|not too cold;not very cold|not strong or extreme, about weather|The winter here is not too cold.
+breezy|a|a bit windy;a little windy|with a light, pleasant wind|It is a bit windy by the sea.
+current|a|present situation => current situation|happening or used now|What is the present situation at work?
+upcoming|a|the coming => the upcoming|happening soon|I am studying for the coming exam.
+valid|a|ticket still good => ticket still valid;offer still good => offer still valid;coupon still good => coupon still valid;code still good => code still valid|legally or officially acceptable|Is this ticket still good for tomorrow?
+frequent|a|happens a lot => is frequent|happening often|Rain here happens a lot in winter.
+rapid|af|fast growth => rapid growth;quick increase => rapid increase|happening very quickly|The city has seen fast growth in recent years.
+breathtaking|a*|amazing view => breathtaking view|so beautiful that it surprises you|There is an amazing view from our window.
+# verbs
+appreciate|v|am grateful for => appreciate;am thankful for => appreciate|to be grateful for something|I am grateful for your help.
+recommend|verb|neutral||~suggest @0.7||restaurant film book place app|to|ينصح بـ|to say something is good and worth trying|Can you suggest| a good restaurant?=>recommend
+encounter|vf|~run into;~come across|to meet or find, often a problem|We may run into some difficulties.
+discuss|v|~talk about|to talk seriously about something|We need to talk about the plan.
+realise|v|~finally understand|to suddenly understand|I finally understand why she was upset.
+recall|vf|cannot remember => cannot recall;can't remember => can't recall;don't remember => don't recall;do not remember => do not recall|to bring something back to your memory|I cannot remember the exact date.
+reply|v|~write back|to answer a message|Please write back when you can.
+reschedule|v|~change the time of => reschedule|to move to a different time|Can we change the time of our meeting?
+bring up|v|want to mention => want to bring up;wanted to mention => wanted to bring up;didn't want to mention => didn't want to bring up;did not want to mention => did not want to bring up;don't want to mention => don't want to bring up|to start talking about something|I did not want to mention the money.
+call off|v|~cancel|to decide that something will not happen|They had to cancel the match.
+receive|vf|got your email => received your email;got your message => received your message|to get something that was sent|I got your email yesterday.
+invest|v|~put money into => invest in|to use money to make more money|I want to put money into a small business.
+handle|v|~deal with|to manage a problem or task|Don't worry, I can deal with it.
+solve|v|fix the problem => solve the problem;fix this problem => solve this problem|to find the answer to a problem|We need to fix this problem today.
+improve|v|~get better at => improve;~make better => improve|to become or make something better|I want to get better at English.
+prevent|v|~stop it from => prevent it from;stop people from => prevent people from|to stop something from happening|We should stop people from parking here.
+protect|v|keep us safe => protect us;keep me safe => protect me;keep you safe => protect you;keep them safe => protect them;keep her safe => protect her;keep him safe => protect him|to keep someone or something from harm|A good coat will keep us safe.
+motivate|v|~make me want to => motivate me to|to make someone want to do something|Good teachers make me want to study.
+influence|v|~affect|to have an effect on what someone does|Friends can affect your choices.
+deny|vf|~say it is not true => deny it|to say something is not true|He will say it is not true.
+celebrate|v|~have a party for|to do something special for a happy day|We will have a party for her birthday.
+congratulate|v|~say well done to|to tell someone you are happy about their success|I want to say well done to the winners.
+memorise|v|~learn by heart|to learn something so you remember it exactly|I need to learn by heart all these words.
+sign up|v|~register|to put your name on a list|I want to register for the English course.
+apply for|v=|~ask for a job => apply for a job|to ask officially for a job or place|I will ask for a job at the bank.
+graduate|v|~finish university => graduate from university|to complete studies at a school or university|I will finish university next year.
+retire|v|~stop working|to leave your job because of age|My father will stop working next year.
+earn|v|~make money => earn money|to get money for work|I want to make money from my hobby.
+quit|vc|~give up|to stop doing something|I will never give up learning.
+praise|v|~say good things about => praise|to say someone did well|My boss likes to say good things about the team.
+indicate|vf|shows that => indicates that;show that => indicate that|to show or suggest something|The results show that the plan works.
+benefit|vf|is good for => benefits|to help or be good for someone|Regular exercise is good for your heart.
+oppose|vf|am against => oppose;are against => oppose|to disagree strongly and try to stop|Many people are against the new law.
+overlook|vf|did not notice => overlooked;didn't notice => overlooked|to fail to see or think about something|I am sorry, I did not notice the error.
+decrease|vf|~go down|to become smaller in number or amount|Prices will go down next month.
+restore|vf|~bring back|to make something as it was before|The team worked to bring back the old building.
+retrieve|vf|~get back|to get something back from somewhere|Can you help me get back my files?
+seize|vf|grab this opportunity => seize this opportunity;grab the chance => seize the chance;grab the opportunity => seize the opportunity|to take quickly and firmly|You should grab this opportunity.
+undergo|vf|~go through|to experience something, often difficult|He will go through surgery next week.
+look forward to|v=|i can't wait for => i'm looking forward to|to feel happy about something that will happen|I can't wait for the weekend.
+get along|v=|~be friends with => get along with|to have a friendly relationship|She can be friends with anyone.
+look after|v=|take care of yourself => look after yourself;take care of urself => look after urself;take care of my => look after my;take care of your => look after your;take care of him => look after him;take care of her => look after her;take care of them => look after them;take care of me => look after me;take care of us => look after us;take care of the kids => look after the kids;take care of the baby => look after the baby;taking care of my => looking after my;takes care of my => looks after my|to take care of someone or something|I have to take care of my little sister.
+run out of|v=|have no more => have run out of;has no more => has run out of|to use all of something so none is left|We have no more milk.
+come up with|v=|think of an idea => come up with an idea;think of a good idea => come up with a good idea;think of a name => come up with a name;think of a good name => come up with a good name;think of a solution => come up with a solution;think of a plan => come up with a plan;think of a way => come up with a way;think of an excuse => come up with an excuse;think of something => come up with something;thought of an idea => came up with an idea;thought of a great idea => came up with a great idea|to think of an idea or answer|I cannot think of a good name.
+get over|vc=|~recover from|to feel better after an illness or bad event|It took me weeks to recover from the flu.
+# nouns
+achievement|n|success|something good done with effort|Finishing the course was a real success.
+goal|n|aim is => goal is;my aim => my goal;our aim => our goal|something you want to achieve|My aim is to speak English well.
+purpose|nf|reason for => purpose of|why something is done|What is the reason for this meeting?
+consequence|nf|result of your actions => consequence of your actions|what happens because of something|You must accept the result of your actions.
+disadvantage|n|bad side;bad point|a problem that makes something worse|The bad side of this job is the long hours.
+concern|nf|my main worry => my main concern;a worry => a concern;biggest worry => biggest concern|something that makes you worried|My main worry is the cost.
+conflict|nf|fight between => conflict between|a serious disagreement|There is a fight between the two teams.
+progress|n|improvement|moving forward or getting better|I can see some improvement in my writing.
+attitude|n|way of thinking|how you think and feel about something|I like his way of thinking about work.
+effort|n|hard work|energy put into something|Thank you for all your hard work.
+solution|n|answer to the problem => solution to the problem;answer to this problem => solution to this problem|a way to solve a problem|I think I found the answer to the problem.
+variety|n|many kinds of => a variety of;lots of different => a variety of|many different types of something|The shop sells many kinds of cheese.
+knowledge|n|understanding of => knowledge of|what you know about something|She has a good understanding of computers.
+anxiety|nf|nervousness|a strong feeling of worry|The doctor helped with my nervousness before the test.
+warranty|n|a guarantee => a warranty;year guarantee => year warranty|a promise to repair or replace a product|Does this phone have a guarantee?
+feedback|n|comments on my work => feedback on my work;comments on my essay => feedback on my essay|opinions that help you improve|Can you give me some comments on my essay?
+assumption|nf|a guess => an assumption|something you believe without proof|That is just a guess, not a fact.
+# adverbs
+particularly|r|especially|more than usual or more than others|I love fruit, especially mangoes.
+definitely|r|for sure|without any doubt|I will be there for sure.
+absolutely|r|totally agree => absolutely agree;totally right => absolutely right;totally sure => absolutely sure|completely, without doubt|I totally agree with you.
+immediately|r|right away|without waiting|Please call me right away.
+gradually|r|little by little|slowly, over a long time|Little by little, my English is getting better.
+apparently|r|it seems that => apparently|based on what you heard or saw|it seems that the shop is closed today.
+fortunately|r|luckily|by good luck|Luckily, nobody was hurt.
+unfortunately|r|sadly|by bad luck, sorry to say|Sadly, I cannot come to the party.
+approximately|rf|takes around => takes approximately;costs around => costs approximately;for around => for approximately;in around => in approximately|not exactly, close to|The trip takes around two hours.
+hardly|r|almost never => hardly ever|almost not|I almost never eat meat.
+nearly|r|almost|not quite|We are almost there.
+recently|r|lately|not long ago|I have been very busy lately.
+suddenly|r|all of a sudden|quickly and without warning|All of a sudden the lights went out.
+barely|r|only just|almost not, with little to spare|We only just caught the train.
