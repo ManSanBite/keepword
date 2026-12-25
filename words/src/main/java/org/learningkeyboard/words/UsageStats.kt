@@ -10,7 +10,7 @@ import android.content.SharedPreferences
  *
  * It also remembers swaps the learner said no to twice ("tired" → "exhausted"), so they are not offered again.
  */
-class UsageStats private constructor(private val prefs: SharedPreferences) {
+class UsageStats internal constructor(private val prefs: SharedPreferences) {
 
     enum class Event { OFFERED, USED, CLOSED, EXPLAINED }
 

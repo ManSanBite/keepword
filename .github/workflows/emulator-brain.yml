@@ -48,6 +48,10 @@ jobs:
           set -o pipefail
           ./tools/check-apk-permissions.sh 2>&1 | tee apk.txt
 
+      # the build tool keeps gigabytes of memory otherwise, which the emulator needs
+      - name: Stop the build tool
+        run: ./gradlew --stop
+
       - name: Free disk space for the emulator
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift
@@ -62,8 +66,8 @@ jobs:
       - name: Try the keyboard on an emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
-          target: default
+          api-level: "37.0" # Android 17, the version of the phone it is made on
+          target: google_apis
           arch: x86_64
           profile: pixel_6
           cores: 4

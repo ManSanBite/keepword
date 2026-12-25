@@ -58,6 +58,10 @@ jobs:
           unzip -l dist/keepword-unsigned.apk | awk '/lib\// {print $4}' >> dist/permissions.txt
           ls -l dist
 
+      # the build tool keeps gigabytes of memory otherwise, which the emulator needs
+      - name: Stop the build tool
+        run: ./gradlew --stop
+
       - name: Free disk space for the emulator
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift

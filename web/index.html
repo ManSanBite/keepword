@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keepword keyboard</title>
+<meta name="claude:search" content="Keepword is a free Android keyboard for Arabic speakers learning English. It offers your saved words when they fit what you are writing, with a short explanation in English or Arabic. The page has a typing demo, install steps and a download, in English and Arabic.">
+<meta name="description" content="A free Android keyboard that brings your new English words back when they fit. لوحة مفاتيح تعيد إليك كلماتك الإنجليزية الجديدة حين تناسب.">
+<meta name="theme-color" content="#10131F">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC857" d="M13 0h22c7.2 0 13 5.8 13 13v22c0 7.2-5.8 13-13 13H13C5.8 48 0 42.2 0 35V13C0 5.8 5.8 0 13 0Z"/><path fill="none" stroke="#10131F" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" d="M15 13v23M15 27l13-14M20 22l10 14"/><path fill="#fff" d="M31 0h9v17l-4.5-3.6L31 17Z"/></svg>
+    <span>Keepword</span>
+  </a>
+  <button id="lang" type="button" class="lang" lang="ar">العربية</button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="pitch">
+      <h1 data-t="heroTitle">Your new words, back the moment you need them</h1>
+      <p class="lead" data-t="heroSub">Save an English word once. Later, while you chat, Keepword offers it where it fits and tells you why. Made first for Arabic speakers.</p>
+      <div class="actions">
+        <a class="btn primary" id="download" href="keepword.apk" download data-t="download">Download for Android</a>
+        <a class="btn" href="#try" data-t="tryIt">Try it here</a>
+      </div>
+      <p class="facts"><span data-t="facts">Free · No internet permission · Android 7 or newer</span><span id="size"></span></p>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="chat">
+          <div class="bubble them">How was your day?</div>
+          <div class="draft"><span id="heroText">I am so tired today</span><span class="caret"></span></div>
+        </div>
+        <div class="bar" id="heroBar"><span class="chip" id="heroChip">so tired → exhausted</span><span class="sugg">today</span><span class="sugg">tonight</span></div>
+        <div class="why" id="heroWhy" dir="ltr">“Exhausted” is much stronger than “tired”: you have no energy left.</div>
+        <div class="keys" id="heroKeys"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="try" class="try">
+    <h2 data-t="tryTitle">Try the real thing</h2>
+    <p class="sub" data-t="trySub">This runs the same model as the phone app, inside your browser. Nothing you type is sent anywhere.</p>
+    <div class="demo">
+      <div class="saved">
+        <span class="label" data-t="savedLabel">Your saved words</span>
+        <div id="words" class="words"></div>
+        <form id="addForm" class="add" autocomplete="off">
+          <input id="addWord" list="library" data-ph="addPh" placeholder="Add another word" aria-label="Add another word">
+          <datalist id="library"></datalist>
+          <button type="submit" data-t="add">Add</button>
+        </form>
+        <p id="addNote" class="note" role="status"></p>
+      </div>
+      <div class="type">
+        <textarea id="msg" rows="3" dir="ltr" lang="en" spellcheck="false" autocorrect="off" autocapitalize="off" aria-label="Message" data-ph="msgPh" placeholder="Write a message in English"></textarea>
+        <div class="kbar" id="bar" aria-live="polite"></div>
+        <div class="explain" id="explain" hidden><p id="explainText"></p><button type="button" id="explainLang" class="lang">ع</button></div>
+        <div class="samples">
+          <span class="label" data-t="samples">Try one</span>
+          <button type="button" data-msg="I am so tired after work today.">I am so tired after work today.</button>
+          <button type="button" data-msg="im so hangry since yesterday.">im so hangry since yesterday.</button>
+          <button type="button" data-msg="The meeting was short and useful.">The meeting was short and useful.</button>
+          <button type="button" data-msg="Thank you so much, I am very happy.">Thank you so much, I am very happy.</button>
+          <button type="button" data-msg="I am tired of this argument.">I am tired of this argument.</button>
+        </div>
+        <p class="status" id="status" role="status"><button type="button" id="start" class="btn" data-t="start">Start the demo (about 15 MB)</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <h2 data-t="howTitle">How it works</h2>
+    <ol class="steps">
+      <li><img src="img/save.png" alt="" width="540" height="330" loading="lazy"><h3 data-t="step1">Save a word</h3><p data-t="step1Text">Tap “+ word” while you type, or pick from sets like Feelings or Formal emails.</p></li>
+      <li><img src="img/offer.png" alt="" width="540" height="330" loading="lazy"><h3 data-t="step2">It comes back</h3><p data-t="step2Text">When your word fits, it shows in gold in the suggestion bar. Tap it to use it. It stays quiet when it would be wrong.</p></li>
+      <li><img src="img/why.png" alt="" width="540" height="330" loading="lazy"><h3 data-t="step3">You learn why</h3><p data-t="step3Text">One short line explains the difference, in English or Arabic.</p></li>
+    </ol>
+  </section>
+
+  <section id="inside" class="inside">
+    <h2 data-t="insideTitle">What is inside</h2>
+    <ul class="features">
+      <li><h3 data-t="f1">668 words, with Arabic</h3><p data-t="f1t">Meanings and explanations in Arabic, themed sets, and search in either language.</p></li>
+      <li><h3 data-t="f2">Spots typos that hide a word</h3><p data-t="f2t">“hangry” becomes “hungry”, and then your word “starving”. Nothing changes without a tap.</p></li>
+      <li><h3 data-t="f3">Your progress</h3><p data-t="f3t">How often you use your words, counted on your phone. Share the numbers only if you want to.</p></li>
+      <li><h3 data-t="f4">A full keyboard</h3><p data-t="f4t">Arabic and English, glide typing, voice typing, clipboard, emoji, your own colours and height.</p></li>
+      <li><h3 data-t="f5">Save from any app</h3><p data-t="f5t">Select a word anywhere and choose “Save to Keepword”.</p></li>
+      <li><h3 data-t="f6">Never pushy</h3><p data-t="f6t">No pop-ups or notifications. Pause it, or ask for fewer suggestions.</p></li>
+    </ul>
+  </section>
+
+  <section id="install" class="install">
+    <h2 data-t="installTitle">Install it on your Android phone</h2>
+    <ol>
+      <li data-t="i1">Tap Download for Android and open the file.</li>
+      <li data-t="i2">If your phone asks, allow installs from your browser, then tap Install.</li>
+      <li data-t="i3">Open Keepword and follow the three steps. Android warns about every new keyboard; this one cannot use the internet.</li>
+      <li data-t="i4">Type “I am so tired today” in any chat and watch the gold suggestion.</li>
+    </ol>
+    <a class="btn primary" href="keepword.apk" download data-t="download">Download for Android</a>
+  </section>
+
+  <section id="privacy" class="privacy">
+    <h2 data-t="privacyTitle">Your messages never leave your phone</h2>
+    <p data-t="privacyText">The keyboard has no internet permission, so it cannot send anything. Your saved words and counts stay on the phone. Two features you choose to use work through other apps: voice typing uses Google’s voice input, which sends your speech to Google, and “Say aloud” uses your phone’s speech engine.</p>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://github.com/ManSanBite/learning-keyboard" data-t="source">Source code on GitHub</a></p>
+  <p data-t="credits">Free software (GPL-3.0), built on HeliBoard. The words and model work fully offline.</p>
+</footer>
+
+<script src="engine.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

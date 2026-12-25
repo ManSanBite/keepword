@@ -5,6 +5,7 @@ package org.learningkeyboard.learning.brain
 
 import java.io.File
 import kotlin.math.abs
+import kotlin.math.ln
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -96,6 +97,28 @@ class BrainTest {
         assertEquals("hungry", offer.typo)
         assertEquals("hangry", offer.typed)
         assertEquals("starving", offer.swap!!.display)
+    }
+
+    /** A judge that is always [sure] about a swap, so the bars can be tested without the model. */
+    private fun brainSure(sure: Double): Brain {
+        val model = LanguageModel { rows -> ModelAnswer(FloatArray(rows.size), FloatArray(rows.size) { ln(sure / (1 - sure)).toFloat() }) }
+        val settings = JudgeSettings.from("""{"names":["judge"],"mu":[0],"sd":[1],"w":[0,1],"threshold":0.7}""")
+        val pieces = WordPieces(asset("vocab.txt").readText().split('\n'))
+        return Brain(library, Judge(model, pieces, frequencies, settings), spelling) { it in frequencies }
+    }
+
+    @Test fun learnedWordsAndFewerSuggestionsNeedASurerJudge() {
+        val message = "I am so tired after work today."
+        val saved = setOf("exhausted")
+        assertEquals(1, brainSure(0.8).offers(message, saved).size)
+        assertEquals(0, brainSure(0.8).offers(message, saved, learned = saved).size)
+        assertEquals(0, brainSure(0.8).offers(message, saved, extraSure = 0.15).size)
+        assertEquals(1, brainSure(0.9).offers(message, saved, extraSure = 0.15, learned = saved).size)
+    }
+
+    @Test fun everyWordAndPairHasArabic() {
+        val missing = library.filter { it.arabic.isBlank() || !it.whyForArabic.keys.containsAll(it.whyFor.keys) }.map { it.word }
+        assertEquals(emptyList<String>(), missing)
     }
 
     @Test fun aWordOutsideTheLibraryIsNeverOffered() {

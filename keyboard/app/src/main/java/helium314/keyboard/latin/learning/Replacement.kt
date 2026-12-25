@@ -195,8 +195,8 @@ object Replacement {
             connection.setSelection(cursor, cursor)
         }
         connection.endBatchEdit()
-        UsageStats.get(context).count(UsageStats.Event.USED)
         if (swap != null) {
+            UsageStats.get(context).count(UsageStats.Event.USED) // a spelling fix alone does not use a saved word
             val store = QuickSave.store(context)
             // count the use against the word the learner saved, which may be another form of the card's word
             store.snapshot().firstOrNull { BrainHost.cardFor(context, it)?.id == swap.cardId }?.let(store::recordUse)
