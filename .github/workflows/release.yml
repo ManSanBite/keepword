@@ -3,13 +3,13 @@ name: Release build
 # Run by hand (Actions > Release build > Run workflow).
 # "build" makes the download, unsigned: it is signed with the app's permanent key outside GitHub, which never
 # sees that key. A copy with the emulator's processor type, signed with a throwaway key, is tried on an emulator.
-# "try-signed" tries the signed download itself, from the page's branch (gh-pages), through the emulator's ARM
-# translation. The APK and test results are kept on a draft release, which only people who can push see.
+# "try-signed" checks the published page, then tries the signed download taken from it, through the emulator's
+# ARM translation. The APK and test results are kept on a draft release, which only people who can push see.
 on:
   workflow_dispatch:
     inputs:
       what:
-        description: "Build the download, or try the signed one on the page's branch"
+        description: "Build the download, or try the published page and its signed download"
         type: choice
         options: [build, try-signed]
         default: build
@@ -56,13 +56,14 @@ jobs:
           unzip -l dist/keepword-unsigned.apk | awk '/lib\// {print $4}' >> dist/permissions.txt
           ls -l dist
 
-      - name: Get the signed download and build the practice app
+      - name: Get the published download and build the practice app
         if: inputs.what == 'try-signed'
         run: |
           set -euo pipefail
+          page="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
+          echo "PAGE=$page" >> "$GITHUB_ENV"
           mkdir -p dist
-          git fetch -q --depth=1 origin gh-pages
-          git show FETCH_HEAD:keepword.apk > dist/test.apk
+          curl -fsSL --retry 30 --retry-delay 10 --retry-all-errors "${page}keepword.apk" -o dist/test.apk
           ./gradlew :app:assembleDebug
 
       # the build tool keeps gigabytes of memory otherwise, which the emulator needs
@@ -97,6 +98,14 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: bash tools/emulator-brain.sh
 
+      - name: Check the published page in a browser
+        if: always() && inputs.what == 'try-signed'
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pw
+          (cd /tmp/pw && npm init -y > /dev/null && npm install --silent playwright@1 && npx playwright install --with-deps chromium > /dev/null)
+          NODE_PATH=/tmp/pw/node_modules node tools/check-live.js "$PAGE" live-test | tee live.txt
+
       - name: Keep the APK and the test results on a draft release
         if: always()
         env:
@@ -104,6 +113,7 @@ jobs:
         run: |
           mkdir -p out
           if [ -d brain-test ]; then (cd brain-test && zip -qr ../out/test-results.zip .); fi
+          if [ -d live-test ]; then (cd live-test && zip -qr ../out/page-check.zip .); cp live.txt out/; fi
           cp dist/keepword-unsigned.apk dist/permissions.txt out/ 2>/dev/null || true
           if [ -f dist/test.apk ]; then (cd dist && sha256sum test.apk) > out/tested.sha256; fi
           gh release create "ci-$GITHUB_RUN_ID" --draft --target "$GITHUB_SHA" \

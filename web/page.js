@@ -37,13 +37,13 @@
       empty: 'Suggestions appear here.', quiet: 'Quiet: none of your words fits better here.', thinking: 'Thinking…',
       loading: 'Loading the model: {n} of {t}', ready: 'Ready. It runs in your browser; nothing is sent.',
       failed: 'The demo could not load in this browser.', unknown: '“{w}” is not in the built-in library yet.', added: 'Saved “{w}”.',
-      skip: 'Skip', why: '“Exhausted” is much stronger than “tired”: you have no energy left.', mb: '{n} MB',
+      skip: 'Skip', why: '“Exhausted” is much stronger than “tired”: you have no energy left.', mb: '{n}\u00a0MB',
     },
     ar: {
       empty: 'تظهر الاقتراحات هنا.', quiet: 'صامت: لا كلمة من كلماتك أنسب هنا.', thinking: 'يفكّر…',
       loading: 'تحميل النموذج: {n} من {t}', ready: 'جاهز. يعمل في متصفحك ولا يُرسل شيئًا.',
       failed: 'تعذّر تحميل التجربة في هذا المتصفح.', unknown: '«{w}» ليست في المكتبة المدمجة بعد.', added: 'حُفظت «{w}».',
-      skip: 'تخطَّ', why: '«exhausted» أقوى بكثير من «tired»: لم تبقَ لديك أي طاقة.', mb: '{n} ميغابايت',
+      skip: 'تخطَّ', why: '«exhausted» أقوى بكثير من «tired»: لم تبقَ لديك أي طاقة.', mb: '{n}\u00a0ميغابايت',
     },
   };
   const say = (key, values = {}) => SAY[lang][key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
