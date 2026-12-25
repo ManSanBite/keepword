@@ -8,7 +8,7 @@ object Links {
     const val DICTIONARY_EMOJI_CLDR_SUFFIX = "emoji_cldr_signal_dictionaries/"
     const val GITHUB = "https://github.com/HeliBorg/HeliBoard"
     // learning-keyboard: this app's own code and licence; the wiki and community links stay HeliBoard's
-    const val KEEPWORD = "https://github.com/ManSanBite/learning-keyboard"
+    const val KEEPWORD = "https://github.com/ManSanBite/keepword"
     const val LICENSE = "$KEEPWORD/blob/main/LICENSE"
     const val WIKI_URL = "$GITHUB/wiki"
     const val LAYOUT_WIKI_URL = "$WIKI_URL/2.-Layouts"

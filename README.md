@@ -2,7 +2,7 @@
 
 A free Android keyboard that helps you actually use the English words you learn. Made first for Arabic speakers.
 
-**[Try it in your browser and download it](https://mansanbite.github.io/learning-keyboard/)**
+**[Try it in your browser and download it](https://mansanbite.github.io/keepword/)**
 
 You save a new word. Later, while you type, the keyboard offers it in the suggestion bar when it fits what you
 are saying, in the right form ("I am so tired" → **exhausted**), with one short line on why, in English or
@@ -50,7 +50,7 @@ as one opinion, not a study). The word cards, the training scripts and the measu
 ```
 
 Set-up of Android Studio and SDK versions: [docs/dev-setup.md](docs/dev-setup.md). Release APKs are built by the
-`Release build` workflow (a commit message containing `[release]`) and signed outside CI.
+`Release build` workflow (run by hand from the Actions tab) and signed outside CI.
 
 ## Licence and credits
 
