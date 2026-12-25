@@ -294,7 +294,6 @@
     clearTimeout(timer);
     timer = setTimeout(check, 300);
   });
-  msg.addEventListener('focus', start);
   $('start').addEventListener('click', () => { start(); msg.focus(); });
   for (const b of document.querySelectorAll('.samples button')) {
     b.addEventListener('click', () => {
@@ -311,7 +310,8 @@
     const w = $('addWord').value.trim().toLowerCase();
     if (!w) return;
     start();
-    if (byForm && !byForm.has(w)) { $('addNote').textContent = say('unknown', { w }); return; }
+    if (!byForm) { $('addNote').textContent = say('loading', progress || { n: 0, t: 5 }); return; } // the word stays in the box
+    if (!byForm.has(w)) { $('addNote').textContent = say('unknown', { w }); return; }
     saved.add(w);
     stored('kw-words', [...saved]);
     $('addWord').value = '';
