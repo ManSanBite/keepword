@@ -16,7 +16,7 @@ concurrency:
 jobs:
   check:
     # a release commit is tried by the Release build workflow instead, with the release APK
-    if: ${{ !contains(github.event.head_commit.message, '[release]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[release]') && !contains(github.event.head_commit.message, '[try-signed]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
