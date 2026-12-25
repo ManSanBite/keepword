@@ -204,7 +204,9 @@
     if (!ready || !text.trim()) return render(null);
     const cursor = msg.selectionStart ?? text.length;
     const found = E.scan(text, compiled, { all: true, skip });
-    if (found.length) bar.replaceChildren(quiet(say('thinking')));
+    const suspects = E.findTypos(text, compiled, dict, { known: (w) => freq.has(w), typing: cursor })
+      .filter((t) => !skip.has('typo:' + t.typed.toLowerCase()));
+    if (found.length || suspects.length) bar.replaceChildren(quiet(say('thinking')));
     const passed = [];
     for (const h of found) {
       const p = await score(text, h);
@@ -213,8 +215,7 @@
     }
     const swaps = E.pick(passed, (h) => h.p).map((use) => ({ start: use.start, end: use.end, typed: text.slice(use.start, use.end), use, text }));
     const typos = [];
-    for (const t of E.findTypos(text, compiled, dict, { known: (w) => freq.has(w), typing: cursor })) {
-      if (skip.has('typo:' + t.typed.toLowerCase())) continue;
+    for (const t of suspects) {
       const { pick } = await ask({ text, start: t.start, end: t.end, candidates: t.candidates });
       if (token !== latest) return null;
       if (!pick || !(pick.value >= bars.typoBar || (pick.cost <= 0.5 && pick.value >= bars.likelyTypoBar))) continue;

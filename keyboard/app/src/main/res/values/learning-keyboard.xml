@@ -156,7 +156,7 @@
     <string name="learning_progress_speed">Time to check a message</string>
     <string name="learning_progress_millis">%d ms</string>
     <string name="learning_progress_none">No checks yet</string>
-    <string name="learning_progress_note">Only numbers are counted, never what you type. They stay on your phone unless you share them.</string>
+    <string name="learning_progress_note">Only numbers are counted, never your messages. They stay on your phone unless you share them.</string>
     <string name="learning_progress_share">Share my numbers</string>
     <string name="learning_progress_share_text">Keepword: %1$d words saved, %2$d learned.\nLast 7 days: %3$d suggestions shown, %4$d used, %5$d closed.\nLast 30 days: %6$d shown, %7$d used, %8$d closed.\nTime to check a message: %9$s ms.</string>
     <!-- "Save to Keepword" from other apps -->

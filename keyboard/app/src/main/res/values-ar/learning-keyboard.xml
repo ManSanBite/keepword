@@ -137,7 +137,7 @@
     <string name="learning_progress_speed">زمن فحص الرسالة</string>
     <string name="learning_progress_millis">%d مللي ثانية</string>
     <string name="learning_progress_none">لا فحوص بعد</string>
-    <string name="learning_progress_note">تُحسب الأرقام فقط، لا ما تكتبه أبدًا. وتبقى على هاتفك ما لم تشاركها.</string>
+    <string name="learning_progress_note">تُحسب الأرقام فقط، ولا تُحفظ رسائلك أبدًا. وتبقى على هاتفك ما لم تشاركها.</string>
     <string name="learning_progress_share">شارك أرقامي</string>
     <string name="learning_progress_share_text">Keepword: %1$d كلمة محفوظة، أتقنت %2$d.\nآخر 7 أيام: %3$d اقتراحًا ظهر، استخدمت %4$d وأغلقت %5$d.\nآخر 30 يومًا: ظهر %6$d، استخدمت %7$d وأغلقت %8$d.\nزمن فحص الرسالة: %9$s مللي ثانية.</string>
     <string name="learning_save_to_app">احفظ في Keepword</string>
