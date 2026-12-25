@@ -61,10 +61,13 @@ android {
             //isDefault = true // would be nice as default, but breaks unit test handling in Android Studio
         }
 
+        // learning-keyboard: the app is for Arabic speakers learning English, so only the English, Arabic and French
+        // (common in North Africa) dictionaries are built in: about 12 MB smaller. Others can be added in settings.
+        val otherDictionaries = listOf("bg", "bn", "de", "el", "es", "hu", "it", "nl", "pl", "pt-BR", "pt-PT", "ro", "ru", "sv", "tr")
+            .map { "main_$it.dict" }
         androidComponents.onVariants { variant: ApplicationVariant ->
+            variant.androidResources.ignoreAssetsPatterns = otherDictionaries
             if (variant.buildType == "debug") {
-                // got a little too big for GitHub after some dependency upgrades, so we remove the largest dictionary
-                variant.androidResources.ignoreAssetsPatterns = listOf("main_ro.dict")
                 variant.proguardFiles = emptyList()
                 //noinspection ProguardAndroidTxtUsage we intentionally use the "normal" file here
                 variant.proguardFiles.add(project.layout.buildDirectory.file(project.buildFile.parent + "/dontoptimize.pro"))
