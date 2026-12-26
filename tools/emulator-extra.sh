@@ -129,7 +129,10 @@ else
   say "  English after Arabic: nothing offered, text '$(field_text)'"
 fi
 
-# 3. a long message
+# 3. a long message, typed with the English keyboard
+practice
+type_text "hello"
+case "$(field_text)" in *[a-z]*) ;; *) globe ;; esac
 practice
 for _ in 1 2 3 4 5 6 7; do adb shell input text "Yesterday%swe%shad%sa%smeeting%swith%sthe%snew%smanager%sabout%sthe%ssummer%splans.%s"; done
 sleep 3

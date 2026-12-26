@@ -110,7 +110,7 @@ jobs:
 
       - name: Keyboard language tests
         if: always() && inputs.what == 'build-extra'
-        run: ./gradlew :keyboard:testRunTestsUnitTest --tests helium314.keyboard.SubtypeTest
+        run: ./gradlew :keyboard:testDebugUnitTest --tests helium314.keyboard.SubtypeTest
 
       - name: Keep the APK and the test results on a draft release
         if: always()

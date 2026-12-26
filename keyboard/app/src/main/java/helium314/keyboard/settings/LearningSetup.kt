@@ -43,11 +43,14 @@ object LearningSetup {
     /** Adds the Arabic layout and keeps the keyboards the user already has. */
     fun addArabicKeyboard(context: Context) {
         val prefs = context.prefs()
+        // adding a language must not switch to it: remember the keyboard that is open now
+        val current = SubtypeSettings.getSelectedSubtype(prefs)
         // With nothing saved yet, the enabled list falls back to the system languages.
         // Save those first, or adding Arabic would replace them.
         if (SubtypeSettings.getEnabledSubtypes(false).isEmpty())
             SubtypeSettings.getEnabledSubtypes(true).forEach { SubtypeSettings.addEnabledSubtype(prefs, it) }
         val arabic = SubtypeSettings.getResourceSubtypesForLocale(ARABIC.constructLocale()).firstOrNull() ?: return
+        SubtypeSettings.setSelectedSubtype(prefs, current)
         SubtypeSettings.addEnabledSubtype(prefs, arabic)
         // Learners switch between the two languages often, so show the globe key.
         prefs.edit { putBoolean(Settings.PREF_SHOW_LANGUAGE_SWITCH_KEY, true) }
