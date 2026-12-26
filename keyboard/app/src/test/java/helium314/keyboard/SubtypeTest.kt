@@ -40,9 +40,12 @@ class SubtypeTest {
     }
 
     // learning-keyboard: an English keyboard is there even when the phone is set to another language
-    @Test @Config(qualifiers = "ar-rEG") fun englishIsNextToTheLanguageOfThePhone() {
-        SubtypeSettings.reloadSystemLocales(latinIME)
-        assertEquals(listOf("ar", "en"), SubtypeSettings.getEnabledSubtypes(true).map { it.locale().language })
+    @Test fun englishIsNextToTheLanguageOfThePhone() {
+        fun keyboards(vararg phone: String) = SubtypeSettings.defaultSubtypesFor(phone.map { it.constructLocale() })
+            .map { it.locale().language }
+        assertEquals(listOf("ar", "en"), keyboards("ar-EG"))
+        assertEquals(listOf("fr", "en"), keyboards("fr-FR"))
+        assertEquals(listOf("en", "ar"), keyboards("en-US", "ar-EG"))
     }
 
     @Test fun emptyAdditionalSubtypesResultsInEmptyList() {

@@ -215,21 +215,23 @@ object SubtypeSettings {
         loadEnabledSubtypes(context)
     }
 
-    @Suppress("SameReturnValue")
     private fun getDefaultEnabledSubtypes(): List<InputMethodSubtype> {
-        if (systemSubtypes.isNotEmpty()) return systemSubtypes
-        val subtypes = systemLocales.mapNotNull { locale ->
+        if (systemSubtypes.isEmpty()) systemSubtypes.addAll(defaultSubtypesFor(systemLocales))
+        return systemSubtypes
+    }
+
+    /** The keyboards of a phone set to [locales], while the user has not chosen any. */
+    internal fun defaultSubtypesFor(locales: List<Locale>): List<InputMethodSubtype> {
+        val subtypes = locales.mapNotNull { locale ->
             val subtypesOfLocale = resourceSubtypesByLocale[locale]
             // get best match
                 ?: LocaleUtils.getBestMatch(locale, resourceSubtypesByLocale.keys) {it}?.let { resourceSubtypesByLocale[it] }
             subtypesOfLocale?.firstOrNull()
         }
-        systemSubtypes.addAll(subtypes)
         // learning-keyboard: the app is for writing English, so there is always an English keyboard,
         // whatever the phone is set to (an Arabic or French phone would otherwise have none)
-        if (subtypes.none { it.locale().language == Locale.ENGLISH.language })
-            systemSubtypes.add(resourceSubtypesByLocale[Locale.US]!!.first())
-        return systemSubtypes
+        if (subtypes.any { it.locale().language == Locale.ENGLISH.language }) return subtypes
+        return subtypes + resourceSubtypesByLocale[Locale.US]!!.first()
     }
 
     private fun loadResourceSubtypes(resources: Resources) {

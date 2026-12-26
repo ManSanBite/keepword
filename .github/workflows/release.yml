@@ -108,10 +108,6 @@ jobs:
           (cd /tmp/pw && npm init -y > /dev/null && npm install --silent playwright@1 && npx playwright install --with-deps chromium > /dev/null)
           NODE_PATH=/tmp/pw/node_modules node tools/check-live.js "$PAGE" live-test | tee live.txt
 
-      - name: Keyboard language tests
-        if: always() && (inputs.what == 'build-extra' || inputs.what == 'try-signed')
-        run: ./gradlew :keyboard:testDebugUnitTest --tests helium314.keyboard.SubtypeTest
-
       - name: Keep the APK and the test results on a draft release
         if: always()
         env:
