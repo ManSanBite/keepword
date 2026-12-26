@@ -179,7 +179,7 @@ private fun ColumnScope.Steps(
                 Box(Modifier.weight(1f).height(6.dp).clip(CircleShape).background(
                     if (n <= step) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant))
         }
-        Text(stringResource(R.string.learning_setup_step_of, step), Modifier.padding(top = 10.dp),
+        Text(stringResource(R.string.learning_setup_step_of, step, 3), Modifier.padding(top = 10.dp),
             style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(
             stringResource(when (step) { 1 -> R.string.learning_setup_on_title; 2 -> R.string.learning_setup_choose_title

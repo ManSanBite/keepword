@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Checks beyond the main test, on a running emulator: a phone set to Arabic, typing in Arabic and in
-# English, a long message, and a long run of random taps looking for crashes. Results go to brain-test/.
+# English, a long message, and a long run of random taps looking for crashes. Results go to extra-test/.
 set -u
-OUT=brain-test
+OUT=${OUT:-extra-test}
 mkdir -p "$OUT"
 IME_PKG=${IME_PKG:-io.github.mansanbite.keepword}
 IME_ID="$IME_PKG/helium314.keyboard.latin.LatinIME"
@@ -78,6 +78,8 @@ adb logcat -c
 KEYBOARD_APK=${KEYBOARD_APK:-$(ls keyboard/app/build/outputs/apk/debug/*.apk)}
 
 # 1. a phone that is set to Arabic only
+adb shell ime reset >/dev/null
+adb uninstall "$IME_PKG" >/dev/null 2>&1
 set_language ar-EG
 install
 say "ARABIC PHONE (language $(adb shell getprop persist.sys.locale | tr -d '\r'))"
@@ -85,11 +87,25 @@ welcome "بدء الاستخدام" "تفعيل في الإعدادات" arabic-
 adb shell input keyevent KEYCODE_HOME; sleep 2
 practice; shot arabic-phone-keyboard
 type_text "hello"
-say "  tapping where h e l l o are on an English keyboard gives: '$(field_text)'"
-globe; type_text "hello"; shot arabic-phone-after-globe
-say "  after the globe key's place, the same taps add up to: '$(field_text)'"
+say "  the places of h e l l o type, at first: '$(field_text)'"
+globe; practice; shot arabic-phone-after-globe
+type_text "hello"
+say "  and after the globe key: '$(field_text)'"
+case "$(field_text)" in *[a-z]*) ;; *) globe ;; esac   # English for the next check
+practice
+type_text "i am so tired today"; sleep 3; shot arabic-phone-typed
+if tap_yellow offer && tap_yellow confirm; then
+  sleep 1; shot arabic-phone-replaced
+  say "  offer in English on the Arabic phone -> '$(field_text)'"
+else
+  say "  nothing offered in English on the Arabic phone: '$(field_text)'"
+fi
+globe; practice; type_ar "انا تعبان"; shot arabic-phone-arabic-typed
+say "  Arabic typing (expect انا تعبان): '$(field_text)'"
+if tap_yellow offer; then say "  FAILED? something was offered for Arabic words"; else say "  nothing offered for Arabic words"; fi
 
 # 2. a phone set to English, with the Arabic keyboard added from the welcome screen
+adb shell ime reset >/dev/null
 adb uninstall "$IME_PKG" >/dev/null
 set_language en-US
 install

@@ -51,7 +51,7 @@
     <string name="learning_feature_why">You learn why</string>
     <string name="learning_feature_why_text">One short line after you use it</string>
     <string name="learning_privacy">Your messages never leave your phone.</string>
-    <string name="learning_setup_step_of">Step %d of 3</string>
+    <string name="learning_setup_step_of">Step %1$d of %2$d</string>
     <string name="learning_setup_on_title">Turn on %s</string>
     <string name="learning_setup_on_text">In the list that opens, switch on %s. Android warns about every new keyboard. This one has no internet access.</string>
     <string name="learning_setup_choose_title">Choose %s</string>
@@ -62,6 +62,7 @@
     <string name="learning_setup_open_settings">Open settings</string>
     <string name="learning_setup_add_arabic">Add the Arabic keyboard</string>
     <string name="learning_setup_arabic_added">Arabic keyboard added. Tap the globe key to switch between English and Arabic.</string>
+    <string name="learning_setup_switch_languages">Tap the globe key to switch between English and Arabic.</string>
     <string name="learning_setup_swipe_typing_on">Glide typing is on: slide over the letters of a word</string>
     <!-- Settings: where the language switch is (Basic page) -->
     <string name="learning_language_switch">Switch language</string>

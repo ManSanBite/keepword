@@ -12,6 +12,7 @@ import helium314.keyboard.latin.utils.LayoutType
 import helium314.keyboard.latin.utils.POPUP_KEYS_LAYOUT
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.SubtypeUtilsAdditional
+import helium314.keyboard.latin.utils.locale
 import helium314.keyboard.latin.utils.prefs
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -36,6 +37,12 @@ class SubtypeTest {
         params.mId = KeyboardLayoutSet.getFakeKeyboardId(KeyboardElement.ALPHABET)
         params.mPopupKeyOrder.add(POPUP_KEYS_LAYOUT)
         LocaleKeyboardInfos.addLocaleKeyTextsToParams(latinIME, params, LocaleKeyboardInfos.POPUP_KEYS_NORMAL)
+    }
+
+    // learning-keyboard: an English keyboard is there even when the phone is set to another language
+    @Test @Config(qualifiers = "ar-rEG") fun englishIsNextToTheLanguageOfThePhone() {
+        SubtypeSettings.reloadSystemLocales(latinIME)
+        assertEquals(listOf("ar", "en"), SubtypeSettings.getEnabledSubtypes(true).map { it.locale().language })
     }
 
     @Test fun emptyAdditionalSubtypesResultsInEmptyList() {

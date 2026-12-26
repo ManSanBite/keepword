@@ -66,6 +66,8 @@ fun LearningSetupExtraSteps() {
             LearningSetup.addArabicKeyboard(ctx)
             arabicAdded = true
         }
+    else // the phone's own languages include Arabic; say how to get to the other keyboard
+        SetupRow(stringResource(R.string.learning_setup_switch_languages), R.drawable.ic_settings_languages, null)
     SetupRow(stringResource(R.string.learning_setup_swipe_typing_on), R.drawable.ic_settings_gesture, null)
 }
 

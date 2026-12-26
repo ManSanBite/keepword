@@ -224,12 +224,11 @@ object SubtypeSettings {
                 ?: LocaleUtils.getBestMatch(locale, resourceSubtypesByLocale.keys) {it}?.let { resourceSubtypesByLocale[it] }
             subtypesOfLocale?.firstOrNull()
         }
-        if (subtypes.isEmpty()) {
-            // hardcoded fallback to en-US for weird cases
+        systemSubtypes.addAll(subtypes)
+        // learning-keyboard: the app is for writing English, so there is always an English keyboard,
+        // whatever the phone is set to (an Arabic or French phone would otherwise have none)
+        if (subtypes.none { it.locale().language == Locale.ENGLISH.language })
             systemSubtypes.add(resourceSubtypesByLocale[Locale.US]!!.first())
-        } else {
-            systemSubtypes.addAll(subtypes)
-        }
         return systemSubtypes
     }
 

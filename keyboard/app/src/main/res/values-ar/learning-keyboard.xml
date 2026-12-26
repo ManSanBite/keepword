@@ -41,7 +41,7 @@
     <string name="learning_feature_why">تعرف السبب</string>
     <string name="learning_feature_why_text">سطر قصير بعد استخدامها</string>
     <string name="learning_privacy">رسائلك لا تغادر هاتفك أبدًا.</string>
-    <string name="learning_setup_step_of">الخطوة %d من 3</string>
+    <string name="learning_setup_step_of">الخطوة %1$d من %2$d</string>
     <string name="learning_setup_on_title">فعّل %s</string>
     <string name="learning_setup_on_text">في القائمة التي ستفتح، فعّل %s. يحذّرك أندرويد من أي لوحة مفاتيح جديدة، وهذه لا تتصل بالإنترنت أصلًا.</string>
     <string name="learning_setup_choose_title">اختر %s</string>
@@ -52,6 +52,7 @@
     <string name="learning_setup_open_settings">افتح الإعدادات</string>
     <string name="learning_setup_add_arabic">أضف لوحة المفاتيح العربية</string>
     <string name="learning_setup_arabic_added">أُضيفت العربية. اضغط زر الكرة الأرضية للتبديل بين الإنجليزية والعربية.</string>
+    <string name="learning_setup_switch_languages">اضغط زر الكرة الأرضية للتبديل بين الإنجليزية والعربية.</string>
     <string name="learning_setup_swipe_typing_on">الكتابة بالتمرير مفعّلة: مرّر إصبعك على حروف الكلمة</string>
     <string name="learning_language_switch">تبديل اللغة</string>
     <string name="learning_language_switch_summary">الضغط المطوّل على المسافة يفتح قائمة اللغات دائمًا.</string>

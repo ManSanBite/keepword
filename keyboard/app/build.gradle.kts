@@ -14,8 +14,8 @@ android {
         applicationId = "io.github.mansanbite.keepword" // learning-keyboard: the app's own ID
         minSdk = 21
         targetSdk = 37
-        versionCode = 4302 // learning-keyboard: kept above HeliBoard's, whose settings upgrades look at it
-        versionName = "1.0"
+        versionCode = 4303 // learning-keyboard: kept above HeliBoard's, whose settings upgrades look at it
+        versionName = "1.0.1"
         ndk {
             abiFilters.clear()
             // learning-keyboard: no 32-bit x86 (old emulators only): the model runtime is large for every processor type
