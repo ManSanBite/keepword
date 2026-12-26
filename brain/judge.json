@@ -1,0 +1,1 @@
+{"names": ["judge", "rarity"], "mu": [0, -2.8997637638406144], "sd": [1, 1.9603346810616742], "w": [0, 1, -0.0831897960777684], "threshold": 0.68, "typoBar": -13.1, "likelyTypoBar": -17.1, "slipCost": 4.0, "commonWordWeight": 0.25}
