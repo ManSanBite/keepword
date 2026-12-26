@@ -4,14 +4,15 @@ name: Release build
 # "build" makes the download, unsigned: it is signed with the app's permanent key outside GitHub, which never
 # sees that key. A copy with the emulator's processor type, signed with a throwaway key, is tried on an emulator.
 # "try-signed" checks the published page, then tries the signed download taken from it, through the emulator's
-# ARM translation. The APK and test results are kept on a draft release, which only people who can push see.
+# ARM translation. "try-extra" runs more checks on that download: Arabic, a long message, random taps.
+# The APK and test results are kept on a draft release, which only people who can push see.
 on:
   workflow_dispatch:
     inputs:
       what:
         description: "Build the download, or try the published page and its signed download"
         type: choice
-        options: [build, try-signed]
+        options: [build, try-signed, try-extra]
         default: build
       api:
         description: "Android version for the test (API level, e.g. 37.0 for Android 17)"
@@ -57,7 +58,7 @@ jobs:
           ls -l dist
 
       - name: Get the published download and build the practice app
-        if: inputs.what == 'try-signed'
+        if: inputs.what != 'build'
         run: |
           set -euo pipefail
           page="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
@@ -96,7 +97,7 @@ jobs:
           disk-size: 4096M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: bash tools/emulator-brain.sh
+          script: bash tools/${{ inputs.what == 'try-extra' && 'emulator-extra.sh' || 'emulator-brain.sh' }}
 
       - name: Check the published page in a browser
         if: always() && inputs.what == 'try-signed'
